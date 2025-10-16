@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Informe de Testing - Proyecto v1.0</title>
 </head>
 <body>
 
