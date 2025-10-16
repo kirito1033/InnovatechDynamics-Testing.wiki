@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h1 data-start="177" data-end="228"><strong data-start="179" data-end="228">Informe de Testing - Innovatech Dynamics v1.0</strong></h1>
+</h1>
 <h2 data-start="230" data-end="254"><strong data-start="233" data-end="254">Resumen Ejecutivo</strong></h2>
 <ul data-start="255" data-end="434">
 <li data-start="255" data-end="304">
