@@ -1,6 +1,6 @@
 <html>
 <body>
-</h1>
+<!--StartFragment--><h1 data-start="177" data-end="228"><strong data-start="179" data-end="228">Informe de Testing - Innovatech Dynamics v1.0</strong></h1>
 <h2 data-start="230" data-end="254"><strong data-start="233" data-end="254">Resumen Ejecutivo</strong></h2>
 <ul data-start="255" data-end="434">
 <li data-start="255" data-end="304">
@@ -167,8 +167,8 @@ Próximos Pasos
 
 Anexos
 
-[Reporte detallado de testing](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/_new#)
+[Reporte detallado de testing](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-%E2%80%90-Innovatech-Dynamics-v1.0/_edit#)
 
-[Dashboard de métricas](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/_new#)
+[Dashboard de métricas](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-%E2%80%90-Innovatech-Dynamics-v1.0/_edit#)
 
-[Evidencias de pruebas: capturas, logs y videos](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/_new#)
+[Evidencias de pruebas: capturas, logs y videos](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-%E2%80%90-Innovatech-Dynamics-v1.0/_edit#)
