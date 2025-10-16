@@ -1,6 +1,0 @@
-| Tipo      | Total | Resueltos | Pendientes |
-| --------- | ----- | --------- | ---------- |
-| Críticos  | 2     | 1         | 1          |
-| Mayores   | 3     | 3         | 0          |
-| Moderados | 2     | 1         | 1          |
-| Menores   | 1     | 0         | 1          |
