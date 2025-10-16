@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Detallado de Testing - Plataforma Web Innovatech Dynamics v1.0</title>
+</head>
+<body>
+    <h1>Informe Detallado de Testing - Plataforma Web Innovatech Dynamics v1.0</h1>
+ 
+    <table>
+        <tr><th>Campo</th><th>Descripción</th></tr>
+        <tr><td>Nombre del Proyecto</td><td>Plataforma Web Innovatech Dynamics</td></tr>
+        <tr><td>Versión Probada</td><td>v1.0</td></tr>
+        <tr><td>Período de Testing</td><td>28/09/2025 - 03/01/2025</td></tr>
+        <tr><td>Fecha del Informe</td><td>16/10/2025</td></tr>
+        <tr><td>Tester Responsable</td><td>Equipo QA Innovatech Dynamics</td></tr>
+        <tr><td>Área</td><td>Calidad y Testing (QA)</td></tr>
+        <tr><td>Tipos de Prueba</td><td>Funcional, Regresión, Integración, Sistema, Aceptación, Seguridad</td></tr>
+    </table>
+
+    <h2>2. Resumen Ejecutivo</h2>
+    <p><strong>Estado General:</strong> CON OBSERVACIONES</p>
+    <p><strong>Conclusión:</strong> El sistema presenta funcionalidades críticas con defectos pendientes que impiden el despliegue completo a producción. Se requiere resolución de defectos críticos antes de proceder.</p>
+    
+    <h3>Métricas Principales</h3>
+    <table>
+        <tr><th>Métrica</th><th>Valor</th><th>Porcentaje</th></tr>
+        <tr><td>Total Casos de Prueba</td><td>33</td><td>100%</td></tr>
+        <tr><td>Casos Pasados</td><td>23</td><td>70%</td></tr>
+        <tr><td>Casos Fallidos</td><td>10</td><td>30%</td></tr>
+        <tr><td>Defectos Críticos</td><td>5</td><td>-</td></tr>
+    </table>
+    
+    <p><strong>Módulos Críticos Verificados:</strong> Autenticación, Gestión de Productos, Inventarios, Pedidos, Seguridad</p>
+    <p><strong>Recomendación:</strong> NO desplegar a producción hasta resolución de defectos críticos</p>
+
+    <h2>3. Objetivos del Testing</h2>
+    <ul>
+        <li>Validar la correcta operación de módulos funcionales: Home, Autenticación, Productos, Inventarios, Pedidos, Carrito, PQRS</li>
+        <li>Confirmar efectividad de correcciones implementadas en sprint anterior</li>
+        <li>Garantizar integración entre módulos: Login → Roles → Gestión de Productos → Carrito → Pedidos</li>
+        <li>Evaluar seguridad: Autenticación 2FA, validaciones de campos, protección contra inyecciones</li>
+        <li>Verificar cumplimiento de criterios de aceptación RE_001 a RE_022 del RFP</li>
+    </ul>
+
+    <h2>4. Alcance del Testing</h2>
+    
+    <h3>Funcionalidades Cubiertas</h3>
+    <ul>
+        <li><strong>Módulo Home:</strong> RE_001 Productos, RE_002 Gestión Productos, RE_003 Ofertas, RE_005 Categorías</li>
+        <li><strong>Módulo Autenticación:</strong> RE_009 Login, RE_010 Registro, RE_011 Recuperación, RE_012 2FA</li>
+        <li><strong>Módulo Roles:</strong> RE_008 Control de Acceso con Roles</li>
+        <li><strong>Módulo Productos:</strong> CRUD completo, validaciones, gestión de categorías</li>
+        <li><strong>Módulo Inventarios:</strong> RE_013 Gestión, RE_014 Informes</li>
+        <li><strong>Módulo Pedidos:</strong> RE_015 Gestión, RE_016 Actualización</li>
+        <li><strong>Módulo Carrito:</strong> RE_020 Funcionalidades completas</li>
+        <li><strong>Módulo PQRS:</strong> RE_021 Envío, RE_022 Atención</li>
+        <li><strong>Seguridad:</strong> Validaciones, autenticación, roles y permisos</li>
+    </ul>
+
+    <h3>Funcionalidades Excluidas</h3>
+    <ul>
+        <li>Integración con sistemas externos de pago</li>
+        <li>Generación de informes avanzados (RE_014, RE_017, RE_019) - Pendiente desarrollo</li>
+        <li>Gestión de transportistas y logística completa</li>
+        <li>Análisis de tendencias y dashboard ejecutivo</li>
+    </ul>
+
+    <h2>5. Entorno y Configuración de Pruebas</h2>
+    <table>
+        <tr><th>Componente</th><th>Configuración</th></tr>
+        <tr><td>Entorno</td><td>QA / Preproducción</td></tr>
+        <tr><td>Servidor</td><td>Apache 2.4, PHP 8.1, MySQL 8.0</td></tr>
+        <tr><td>Navegadores</td><td>Chrome 120+, Firefox 115+, Edge 120+</td></tr>
+        <tr><td>Sistema Operativo</td><td>Windows 11</td></tr>
+        <tr><td>Configuración Especial</td><td>SMTP de prueba, tokens JWT, variables de entorno seguras</td></tr>
+    </table>
+
+    <h2>6. Tipos de Pruebas Realizadas</h2>
+    <ul>
+        <li><strong>Funcionales:</strong> Validación de RE_001 a RE_022 y criterios de aceptación</li>
+        <li><strong>Regresión:</strong> Verificación de funcionalidades existentes tras nuevas implementaciones</li>
+        <li><strong>Integración:</strong> Comunicación entre módulos (Login → Roles → Productos → Carrito)</li>
+        <li><strong>Sistema:</strong> Funcionamiento end-to-end del sistema web</li>
+        <li><strong>Aceptación:</strong> Cumplimiento de RFP y expectativas del negocio</li>
+        <li><strong>Seguridad:</strong> OWASP Top 10, validaciones de entrada, autenticación 2FA</li>
+        <li><strong>Automatizadas:</strong> 60% de casos críticos con Selenium y API testing</li>
+    </ul>
+
+    <h2>7. Resumen de Ejecución</h2>
+    <table>
+        <tr><th>Métrica</th><th>Cantidad</th><th>Porcentaje</th></tr>
+        <tr><td>Casos Totales</td><td>33</td><td>100%</td></tr>
+        <tr><td>Casos Ejecutados</td><td>33</td><td>100%</td></tr>
+        <tr><td>Casos Aprobados</td><td>23</td><td>70%</td></tr>
+        <tr><td>Casos Fallidos</td><td>10</td><td>30%</td></tr>
+        <tr><td>Casos Bloqueados</td><td>0</td><td>0%</td></tr>
+        <tr><td>% Éxito</td><td>-</td><td>70%</td></tr>
+    </table>
+
+    <h2>8. Detalle de Casos de Prueba</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Descripción</th><th>Resultado Esperado</th><th>Resultado Obtenido</th>
+            <th>Estado</th><th>RE Asociado</th><th>Evidencia</th><th>Observaciones</th>
+        </tr>
+        <tr>
+            <td>TC-001</td><td>Login válido con credenciales correctas</td>
+            <td>Acceso exitoso al dashboard según rol</td><td>Acceso exitoso, rol asignado correctamente</td>
+            <td>PASS</td><td>RE_009</td><td>Captura1.png</td><td>Funciona correctamente</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>TC-004</td><td>Recuperación de contraseña - Envío de correo</td>
+            <td>Correo con token enviado exitosamente</td><td>No se envía correo</td>
+            <td>FAIL</td><td>RE_011</td><td>Captura4.png</td><td>Configuración SMTP fallida</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>TC-010</td><td>Registro con correo duplicado</td>
+            <td>Error "Correo ya registrado"</td><td>Permite registro duplicado</td>
+            <td>FAIL</td><td>RE_010</td><td>Captura10.png</td><td>Falla validación BD</td>
+        </tr>
+        <tr>
+            <td>TC-002</td><td>Visualización productos Home</td>
+            <td>Lista completa de productos con detalles</td><td>Productos mostrados correctamente</td>
+            <td>PASS</td><td>RE_001</td><td>Captura2.png</td><td>-</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>TC-020</td><td>Validación stock negativo en inventario</td>
+            <td>Error al permitir stock negativo</td><td>Permite stock negativo</td>
+            <td>FAIL</td><td>RE_013</td><td>Captura20.png</td><td>CRÍTICO - Integridad datos</td>
+        </tr>
+        <tr>
+            <td>TC-007</td><td>CRUD Producto - Crear (Admin)</td>
+            <td>Producto creado y visible en lista</td><td>Producto creado exitosamente</td>
+            <td>PASS</td><td>RE_002</td><td>Captura7.png</td><td>-</td>
+        </tr>
+        <tr><td colspan="8">... 26 casos adicionales detallados en anexos ...</td></tr>
+    </table>
+
+    <h2>9. Defectos Reportados</h2>
+    <table>
+        <tr><th>ID Bug</th><th>Descripción</th><th>Severidad</th><th>Estado</th><th>Responsable</th><th>Fecha Reporte</th><th>RE Asociado</th></tr>
+        <tr style="background-color: #ffebee;">
+            <td>BUG-001</td><td>Recuperación contraseña no envía correo</td><td>Crítica</td><td>Abierto</td><td>Dev Backend</td><td>28/09/2025</td><td>RE_011</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>BUG-002</td><td>Registro permite correos duplicados</td><td>Alta</td><td>Abierto</td><td>Dev Backend</td><td>28/09/2025</td><td>RE_010</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>BUG-003</td><td>Stock negativo permitido en inventario</td><td>Crítica</td><td>Abierto</td><td>Dev Backend</td><td>28/09/2025</td><td>RE_013</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>BUG-004</td><td>Validación débil contraseñas en registro</td><td>Alta</td><td>Abierto</td><td>Dev Frontend</td><td>03/01/2025</td><td>RE_010</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>BUG-005</td><td>Subida archivos maliciosos sin validación</td><td>Crítica</td><td>Abierto</td><td>Dev Backend</td><td>03/01/2025</td><td>RE_002</td>
+        </tr>
+    </table>
+    <p><strong>Sistema de Seguimiento:</strong> JIRA Project: INNO-TEST-001</p>
+
+    <h2>10. Cobertura de Requisitos (Matriz de Trazabilidad)</h2>
+    <table>
+        <tr><th>Requisito</th><th>Descripción</th><th>Casos Asociados</th><th>Resultado</th></tr>
+        <tr>
+            <td>RE_001</td><td>Productos - Visualización y compra</td><td>TC-002, TC-003</td><td>PASS</td>
+        </tr>
+        <tr>
+            <td>RE_009</td><td>Inicio de sesión con roles</td><td>TC-001, TC-006</td><td>PASS</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>RE_010</td><td>Registro de usuarios</td><td>TC-003, TC-010</td><td>FAIL</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>RE_011</td><td>Métodos de recuperación</td><td>TC-004, TC-005</td><td>FAIL</td>
+        </tr>
+        <tr style="background-color: #ffebee;">
+            <td>RE_013</td><td>Gestión de inventarios</td><td>TC-020, TC-021</td><td>FAIL</td>
+        </tr>
+        <tr>
+            <td>RE_002</td><td>Gestión de productos (Admin)</td><td>TC-007, TC-008, TC-009</td><td>PASS</td>
+        </tr>
+    </table>
+    <p><strong>Cobertura Total:</strong> 22/22 RE cubiertos | <strong>Éxito:</strong> 68% | <strong>Pendientes:</strong> 5 RE críticos</p>
+
+    <h2>11. Métricas y Estadísticas</h2>
+    <table>
+        <tr><th>Métrica</th><th>Valor</th><th>Objetivo</th><th>Estado</th></tr>
+        <tr><td>Tasa de Éxito</td><td>70%</td><td>>85%</td><td>NO CUMPLE</td></tr>
+        <tr><td>Tasa de Defectos</td><td>30%</td><td><5%</td><td>NO CUMPLE</td></tr>
+        <tr><td>Severidad Promedio</td><td>Alta (3.8/5)</td><td>Baja</td><td>NO CUMPLE</td></tr>
+        <tr><td>Cobertura RE</td><td>100%</td><td>100%</td><td>CUMPLE</td></tr>
+        <tr><td>Pruebas Automatizadas</td><td>60%</td><td>>80%</td><td>NO CUMPLE</td></tr>
+    </table>
+
+    <h2>12. Riesgos, Limitaciones y Desviaciones</h2>
+    
+    <h3>Riesgos Críticos Identificados</h3>
+    <ul>
+        <li><strong>Integridad de Datos:</strong> Stock negativo permitido (BUG-003) puede causar pérdidas financieras</li>
+        <li><strong>Seguridad Autenticación:</strong> Recuperación contraseña no funcional (BUG-001) expone cuentas</li>
+        <li><strong>Duplicidad Usuarios:</strong> Registro duplicado (BUG-002) compromete unicidad</li>
+        <li><strong>Seguridad Archivos:</strong> Sin validación subida archivos (BUG-005) riesgo de malware</li>
+    </ul>
+    
+    <h3>Limitaciones</h3>
+    <ul>
+        <li>Retrasos en configuración SMTP para testing de correos</li>
+        <li>Entorno QA con datos limitados vs producción</li>
+        <li>Funcionalidades de informes no implementadas aún</li>
+    </ul>
+
+    <h2>13. Conclusiones y Recomendaciones</h2>
+    
+    <h3>Estado General del Sistema</h3>
+    <p><strong>NO RECOMENDADO para despliegue completo</strong> hasta resolución de defectos críticos.</p>
+    
+    <h3>Módulos Listos para Despliegue</h3>
+    <ul>
+        <li>Módulo Home: Visualización productos y navegación</li>
+        <li>CRUD Productos: Funcionalidades administrativas básicas</li>
+        <li>Carrito: Funcional pero necesita validaciones adicionales</li>
+    </ul>
+
+    <h3>Funcionalidades Críticas Inestables</h3>
+    <ul>
+        <li>Autenticación: Recuperación contraseña y validaciones débiles</li>
+        <li>Inventarios: Control stock negativo</li>
+        <li>Seguridad: Validación subida archivos y contraseñas</li>
+    </ul>
+
+    <h3>Recomendaciones Prioritarias</h3>
+    <ol>
+        <li><strong>CRÍTICO:</strong> Resolver BUG-001, BUG-003 antes de 10/10/2025</li>
+        <li><strong>ALTO:</strong> Implementar validaciones de seguridad completas</li>
+        <li><strong>MEDIA:</strong> Configurar SMTP production y testing</li>
+        <li><strong>BAJO:</strong> Aumentar cobertura automatización >80%</li>
+        <li><strong>Testing Adicional:</strong> Regresión completa post-fixes críticos</li>
+    </ol>
+
+    <h3>Próximos Pasos</h3>
+    <ul>
+        <li><strong>10/10/2025:</strong> Resolución defectos críticos</li>
+        <li><strong>15/10/2025:</strong> Nueva ronda testing y validación fixes</li>
+        <li><strong>20/10/2025:</strong> Approval UAT y preparación producción</li>
+    </ul>
+
+    <h2>14. Anexos y Evidencias</h2>
+    <ul>
+        <li><strong>Reporte Detallado:</strong> <a href="https://docs.google.com/spreadsheets/d/1dix3__aJ0P9GfUeQQltv-KM4-3Al2-NxKeHDmZHbgZY/edit?gid=0#gid=0" target="_blank">Excel completo 33 casos</a></li>
+
+        <li><strong>Dashboard Métricas:</strong> JIRA Dashboard</li>
+    </ul>
+
+    <hr>
+    <p style="text-align: center; font-size: 0.9em; color: #666;">
+        <strong>Innovatech Dynamics QA Team</strong> | Plataforma Web v1.0 | 16 Octubre 2025<br>
+        Documento confidencial - Para uso interno del proyecto
+    </p>
+</body>
+</html>
