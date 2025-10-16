@@ -1,0 +1,6 @@
+| Módulo     | Funciones probadas                           |
+| ---------- | -------------------------------------------- |
+| Inventario | Agregar, actualizar, eliminar productos      |
+| Ventas     | Gestión de pedidos, facturación, seguimiento |
+| PQRS       | Recepción y seguimiento de solicitudes       |
+| Login      | Inicio de sesión, recuperación de contraseña |
