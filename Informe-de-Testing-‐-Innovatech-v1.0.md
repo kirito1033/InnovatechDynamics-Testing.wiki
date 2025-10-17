@@ -83,7 +83,7 @@
 <h2>Anexos</h2>
 <ul>
   <li><a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Reporte-detallado-de-testing-Plataforma-Web-v1.0">Reporte detallado de testing</a></li>
-  <li><a href="#">Dashboard de métricas</a></li>
+  <li><a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Dashboard-de-M%C3%A9tricas-de-Calidad">Dashboard de métricas</a></li>
   <li><a href="https://docs.google.com/spreadsheets/d/1dix3__aJ0P9GfUeQQltv-KM4-3Al2-NxKeHDmZHbgZY/edit?gid=0#gid=0">Evidencia de testing (capturas, logs, videos)</a></li>
 </ul>
 </div>
