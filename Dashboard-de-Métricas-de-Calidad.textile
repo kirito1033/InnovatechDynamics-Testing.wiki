@@ -1,0 +1,234 @@
+<body>
+
+    <header>
+        <h1>Dashboard de Métricas de Calidad – Plataforma Web Innovatech Dynamics v1.0</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Métricas por Sprint / Release</h2>
+            <table border="1" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Sprint</th>
+                        <th>Defectos Encontrados</th>
+                        <th>Defectos Resueltos</th>
+                        <th>Tasa de Defectos</th>
+                        <th>Code Coverage</th>
+                        <th>Deuda Técnica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sprint 1</td>
+                        <td>18</td>
+                        <td>15</td>
+                        <td>4.5 %</td>
+                        <td>68 %</td>
+                        <td>6 días</td>
+                    </tr>
+                    <tr>
+                        <td>Sprint 2</td>
+                        <td>14</td>
+                        <td>13</td>
+                        <td>3.2 %</td>
+                        <td>74 %</td>
+                        <td>4 días</td>
+                    </tr>
+                    <tr>
+                        <td>Sprint 3</td>
+                        <td>10</td>
+                        <td>9</td>
+                        <td>2.8 %</td>
+                        <td>79 %</td>
+                        <td>3 días</td>
+                    </tr>
+                    <tr>
+                        <td>Sprint 4</td>
+                        <td>8</td>
+                        <td>7</td>
+                        <td>2.1 %</td>
+                        <td>82 %</td>
+                        <td>2 días</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td><strong>Promedio General</strong></td>
+                        <td><strong>12.5</strong></td>
+                        <td><strong>11</strong></td>
+                        <td><strong>3.15 %</strong></td>
+                        <td><strong>75.7 %</strong></td>
+                        <td><strong>3.75 días</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            <p><strong>Tendencia positiva:</strong> reducción progresiva de defectos y mejora de cobertura del código por pruebas automatizadas.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Tendencia de Defectos</h2>
+            <h3>Indicadores de evolución semanal:</h3>
+            <ul>
+                <li><strong>Defectos nuevos:</strong> tendencia a la baja desde 18 → 8.</li>
+                <li><strong>Defectos resueltos:</strong> mejora continua, alcanzando 87 % en el último sprint.</li>
+                <li><strong>Defectos pendientes:</strong> reducción del 50 % respecto al inicio del ciclo.</li>
+            </ul>
+
+            <h3>gráfico de líneas:</h3>
+            <pre>
+<img width="760" height="471" alt="{E298FE8F-C0C9-47B0-A3C1-45B839DB7968}" src="https://github.com/user-attachments/assets/a31dda6a-932f-4164-a2fb-269f60dd27bf" />
+
+
+            </pre>
+        </section>
+
+        <hr>
+        
+        <section>
+            <h2>Distribución de Defectos por Severidad</h2>
+            <table border="1" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Severidad</th>
+                        <th>Cantidad</th>
+                        <th>Porcentaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Crítico</td>
+                        <td>5</td>
+                        <td>15 %</td>
+                    </tr>
+                    <tr>
+                        <td>Mayor</td>
+                        <td>8</td>
+                        <td>25 %</td>
+                    </tr>
+                    <tr>
+                        <td>Moderado</td>
+                        <td>12</td>
+                        <td>35 %</td>
+                    </tr>
+                    <tr>
+                        <td>Menor</td>
+                        <td>9</td>
+                        <td>25 %</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Nota:</strong> El 40 % de los defectos son de severidad alta o crítica, afectando principalmente módulos de autenticación, inventario y seguridad.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Métricas de Performance</h2>
+            <table border="1" style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Transacción</th>
+                        <th>Tiempo Respuesta (ms)</th>
+                        <th>Objetivo (ms)</th>
+                        <th>Cumple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Login</td>
+                        <td>1200</td>
+                        <td>2000</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Registro</td>
+                        <td>1500</td>
+                        <td>2000</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Búsqueda de Productos</td>
+                        <td>900</td>
+                        <td>1200</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Carga de Reportes</td>
+                        <td>2500</td>
+                        <td>3000</td>
+                        <td>✅</td>
+                    </tr>
+                    <tr>
+                        <td>Actualización Inventario</td>
+                        <td>3100</td>
+                        <td>2500</td>
+                        <td>❌</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Promedio general de rendimiento:</strong> 88 % de cumplimiento de objetivos de respuesta.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Estado Actual del Proyecto</h2>
+            <table border="1" style="width:100%; border-collapse: collapse;">
+                <tbody>
+                    <tr>
+                        <td><strong>Indicador</strong></td>
+                        <td><strong>Valor</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Casos Totales</td>
+                        <td>33</td>
+                    </tr>
+                    <tr>
+                        <td>Casos Aprobados</td>
+                        <td>23 (70 %)</td>
+                    </tr>
+                    <tr>
+                        <td>Casos Fallidos</td>
+                        <td>10 (30 %)</td>
+                    </tr>
+                    <tr>
+                        <td>Defectos Críticos Pendientes</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Defectos Mayores Pendientes</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>SLA de Resolución Cumplido</td>
+                        <td>85 %</td>
+                    </tr>
+                    <tr>
+                        <td>Satisfacción de Usuario QA</td>
+                        <td>8.6 / 10</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Estado general: CON OBSERVACIONES</strong></p>
+            <p>Se recomienda no desplegar a producción hasta corregir defectos críticos <strong>BUG-001, BUG-003 y BUG-005</strong>.</p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Conclusión del Dashboard</h2>
+            <ul>
+                <li>La tendencia general es positiva, con mejora constante en estabilidad y cobertura de pruebas.</li>
+                <li>Persisten 3 defectos críticos relacionados con seguridad y validaciones.</li>
+                <li>Los tiempos de respuesta cumplen con los estándares definidos.</li>
+                <li>Se proyecta una liberación estable tras aplicar los fixes planificados para v1.0.1.</li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>
