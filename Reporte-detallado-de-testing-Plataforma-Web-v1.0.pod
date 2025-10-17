@@ -249,8 +249,6 @@
     <ul>
         <li><strong>Reporte Detallado:</strong> <a href="https://docs.google.com/spreadsheets/d/1dix3__aJ0P9GfUeQQltv-KM4-3Al2-NxKeHDmZHbgZY/edit?gid=0#gid=0" target="_blank">Excel completo 33 casos</a></li>
 <li><strong>Errores Detallados:</strong> <a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-Detallado-%E2%80%93-Errores-Detectados" target="_blank">Informe Completo Errores Detectados</a></li>
-
-        <li><strong>Dashboard Métricas:</strong> JIRA Dashboard</li>
     </ul>
 
     <hr>
