@@ -1,0 +1,327 @@
+<body>
+
+    <h1>Reporte de Bugs</h1>
+
+    <hr>
+
+    <h2>BUG-001 – Recuperación de contraseña no envía correo</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-001</li>
+        <li><strong>Título:</strong> Recuperación de contraseña no envía correo de restablecimiento</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Crítica</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> Equipo QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+
+    <h3>Descripción del Defecto</h3>
+    <p>El correo de recuperación no se envía al usuario registrado. Los logs del servidor muestran error SMTP: “Connection refused / 535 Authentication failed”.</p>
+
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder al login.</li>
+        <li>Hacer clic en “¿Olvidaste tu contraseña?”.</li>
+        <li>Ingresar un correo válido.</li>
+        <li>Presionar “Enviar correo de recuperación”.</li>
+    </ol>
+
+    <p><strong>Comportamiento esperado:</strong> Se debe enviar un correo con enlace de restablecimiento.</p>
+    <p><strong>Comportamiento actual:</strong> No se recibe ningún correo.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11 / Apache 2.4 / PHP 8.1</p>
+    <p><strong>Causa raíz:</strong> Credenciales SMTP inválidas o variables de entorno faltantes.</p>
+    <p><strong>Workaround:</strong> Ninguno disponible.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+
+    <hr>
+
+    <h2>BUG-002 – Recuperación de contraseña con correo no registrado redirige sin validar</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-002</li>
+        <li><strong>Título:</strong> Redirección al login sin mostrar alerta de “correo no encontrado”</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Alta</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> Equipo QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+
+    <h3>Descripción del Defecto</h3>
+    <p>Al intentar recuperar contraseña con un correo inexistente, el sistema redirige al login sin mostrar mensaje de error o validación.</p>
+
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a “Recuperar contraseña”.</li>
+        <li>Ingresar un correo no registrado.</li>
+        <li>Presionar “Enviar”.</li>
+    </ol>
+
+    <p><strong>Comportamiento esperado:</strong> Mostrar mensaje “Correo no encontrado”.</p>
+    <p><strong>Comportamiento actual:</strong> Redirige al login sin mostrar alerta.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Falta de validación en backend del correo ingresado.</p>
+    <p><strong>Workaround:</strong> Ninguno disponible.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+
+    <hr>
+    
+    <h2>BUG-003 – Validación de correo duplicado no muestra mensaje</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-003</li>
+        <li><strong>Título:</strong> Registro con correo existente no muestra error “Correo ya registrado”</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Media</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Team Innovatech</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+
+    <h3>Descripción del Defecto</h3>
+    <p>Al registrar un usuario con un correo existente, se muestra un mensaje genérico o falla sin validación visible.</p>
+
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a “Registro”.</li>
+        <li>Ingresar correo ya registrado.</li>
+        <li>Presionar “Registrar”.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Mostrar mensaje “Correo ya registrado”.</p>
+    <p><strong>Comportamiento actual:</strong> Error interno o sin mensaje visible.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> No se maneja la excepción de duplicado en el modelo de usuario.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+
+    <hr>
+    
+    <h2>BUG-004 – Creación de producto con campos vacíos no valida correctamente</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-004</li>
+        <li><strong>Título:</strong> Falta de validación de campos requeridos al crear producto</li>
+        <li><strong>Prioridad:</strong> Media</li>
+        <li><strong>Severidad:</strong> Alta</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Frontend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>El sistema permite enviar formulario de creación de producto sin campos obligatorios, sin mostrar mensaje de error.</p>
+
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a módulo de productos.</li>
+        <li>Dejar nombre y precio vacíos.</li>
+        <li>Presionar “Guardar”.</li>
+    </ol>
+
+    <p><strong>Comportamiento esperado:</strong> Mostrar error y evitar creación.</p>
+    <p><strong>Comportamiento actual:</strong> Formulario se procesa sin advertencia.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Validación ausente en frontend y backend.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+
+    <h2>BUG-005 – Pedido automático al proveedor no se ejecuta</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-005</li>
+        <li><strong>Título:</strong> Pedido al proveedor no se genera automáticamente sin stock</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Alta</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>Cuando un producto queda sin existencias, el pedido automático al proveedor no se genera.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Ingresar como admin.</li>
+        <li>Cambiar stock del producto a 0.</li>
+        <li>Revisar pedidos de proveedor.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Insertar registro automático en pedido_proveedor.</p>
+    <p><strong>Comportamiento actual:</strong> No se genera ningún pedido.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Condición lógica no implementada o trigger inactivo.</p>
+    <p><strong>Workaround:</strong> Manualmente crear pedido.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+    
+    <h2>BUG-006 – Validación de stock negativo no funciona</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-006</li>
+        <li><strong>Título:</strong> Permite ingresar stock negativo sin advertencia</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Crítica</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>El sistema permite guardar valores negativos en el campo de stock.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Editar un producto.</li>
+        <li>Cambiar stock a -5.</li>
+        <li>Guardar cambios.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Mostrar error “No se permite stock negativo”.</p>
+    <p><strong>Comportamiento actual:</strong> Se guarda valor negativo sin error.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Falta de restricción en capa de validación o BD.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+    
+    <h2>BUG-007 – Longitud de nombre de producto no validada</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-007</li>
+        <li><strong>Título:</strong> Permite guardar nombres de producto con más de 255 caracteres</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Media</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>No se realiza validación de límite de caracteres en el campo nombre del producto.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a formulario de producto.</li>
+        <li>Ingresar texto de más de 255 caracteres.</li>
+        <li>Guardar producto.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Mostrar error de validación.</p>
+    <p><strong>Comportamiento actual:</strong> Guarda el producto sin advertencia.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Validación de longitud no implementada.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+    
+    <h2>BUG-008 – Validación de contraseña débil no implementada</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-008</li>
+        <li><strong>Título:</strong> Se permite registrar contraseñas débiles</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Crítica</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 03/01/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>El sistema acepta contraseñas simples (ej. “123”) sin mostrar advertencia ni bloquear el registro.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a formulario de registro.</li>
+        <li>Ingresar contraseña débil.</li>
+        <li>Presionar “Registrar”.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Mostrar error “Contraseña débil” y no registrar usuario.</p>
+    <p><strong>Comportamiento actual:</strong> Usuario se registra sin restricción.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> No existen validaciones de fortaleza de contraseña.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+    
+    <h2>BUG-009 – Carga de imagen inválida no muestra error</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-009</li>
+        <li><strong>Título:</strong> No se valida el tipo de archivo al subir imagen de producto</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Crítica</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>El sistema permite subir archivos no permitidos (por ejemplo, .exe) como imágenes.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder al formulario de producto.</li>
+        <li>Subir archivo virus.exe.</li>
+        <li>Presionar “Guardar”.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Mostrar error “Formato de imagen inválido”.</p>
+    <p><strong>Comportamiento actual:</strong> No se muestra ningún mensaje y el archivo se guarda.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Validación MIME type y extensión ausente.</p>
+    <p><strong>Workaround:</strong> Ninguno.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+    
+    <hr>
+    
+    <h2>BUG-010 – Recuperación con correo válido pero token no generado</h2>
+    <ul>
+        <li><strong>ID:</strong> BUG-010</li>
+        <li><strong>Título:</strong> Token de recuperación no se genera correctamente</li>
+        <li><strong>Prioridad:</strong> Alta</li>
+        <li><strong>Severidad:</strong> Crítica</li>
+        <li><strong>Estado:</strong> Abierto</li>
+        <li><strong>Reportado por:</strong> QA Innovatech Dynamics</li>
+        <li><strong>Fecha reporte:</strong> 28/09/2025</li>
+        <li><strong>Asignado a:</strong> Dev Backend</li>
+    </ul>
+    
+    <h3>Descripción del Defecto</h3>
+    <p>El sistema no genera ni almacena token de recuperación tras solicitud válida, imposibilitando el restablecimiento.</p>
+    
+    <h3>Pasos para Reproducir</h3>
+    <ol>
+        <li>Acceder a “Olvidé mi contraseña”.</li>
+        <li>Ingresar correo válido.</li>
+        <li>Revisar BD o correo recibido.</li>
+    </ol>
+    
+    <p><strong>Comportamiento esperado:</strong> Generar y enviar token único al correo.</p>
+    <p><strong>Comportamiento actual:</strong> No se genera ni envía token.</p>
+    
+    <p><strong>Entorno de Prueba:</strong> Chrome 120 / Windows 11</p>
+    <p><strong>Causa raíz:</strong> Fallo en función de generación y guardado del token.</p>
+    <p><strong>Workaround:</strong> Ninguno disponible.</p>
+    <p><strong>Versión fix:</strong> v1.0.1 (pendiente)</p>
+
+</body>
+</html>
