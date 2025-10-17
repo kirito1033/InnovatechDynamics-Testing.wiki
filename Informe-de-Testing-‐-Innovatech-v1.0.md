@@ -82,7 +82,7 @@
 <div class="section">
 <h2>Anexos</h2>
 <ul>
-  <li><a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Eeporte-detallado-de-testing-Plataforma-Web-v1.0">Reporte detallado de testing</a></li>
+  <li><a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Reporte-detallado-de-testing-Plataforma-Web-v1.0">Reporte detallado de testing</a></li>
   <li><a href="#">Dashboard de métricas</a></li>
   <li><a href="#">Evidencia de testing (capturas, logs, videos)</a></li>
 </ul>
