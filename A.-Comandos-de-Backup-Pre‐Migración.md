@@ -1,6 +1,4 @@
-## A. Comandos de Backup Pre-Migración
-
-Descripción: backups lógicos de esquema y datos con preservación de procedimientos, funciones, triggers y eventos; verificación rápida y restauración de contingencia.
+backups lógicos de esquema y datos con preservación de procedimientos, funciones, triggers y eventos; verificación rápida y restauración de contingencia.
 
 ### Variables de entorno
 
