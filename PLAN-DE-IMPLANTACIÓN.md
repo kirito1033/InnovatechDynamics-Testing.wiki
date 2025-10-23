@@ -1,5 +1,3 @@
-# PLAN DE IMPLANTACIÓN - CRONOGRAMA
-
 **Propósito:** Definir las fases, tareas, responsables y plazos necesarios para la exitosa puesta en marcha del nuevo sistema de software.
 
 **Proyecto:** Sistema E-Commerce Innovatech 
