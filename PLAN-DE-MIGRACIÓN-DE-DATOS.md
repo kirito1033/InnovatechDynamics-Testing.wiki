@@ -242,17 +242,15 @@ mysql -h servidor-destino.com \
 
 ## Anexos
 
-### A. Comandos de Backup Pre-Migración
-Incluye scripts completos de mysqldump con todas las opciones necesarias para preservar procedimientos almacenados, triggers y datos.
+<a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/A.-Comandos-de-Backup-Pre%E2%80%90Migraci%C3%B3n">A. Comandos de Backup Pre-Migración
 
-### B. Scripts ETL Completos
-Scripts PHP para extracción, transformación y carga de datos entre servidores MySQL.
+<a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/B.-Scripts-ETL-Completos-(PHP,-PDO)">B. Scripts ETL Completos
 
-### C. Matrices de Validación
-Hojas de verificación para cada fase de validación con criterios de aceptación.
 
-### D. Certificaciones y Aprobaciones
-Formularios de aprobación para cada fase crítica del proceso de migración.
+<a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/C.-Matrices-de-Validaci%C3%B3n">C. Matrices de Validación
+
+
+<a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/D.-Certificaciones-y-Aprobaciones">D. Certificaciones y Aprobaciones
 
 ---
 
