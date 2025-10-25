@@ -1,5 +1,3 @@
-PLAN DE PRUEBAS
-
 ## Proyecto: Innovatech Dynamics
 **Versión del Software a Probar:** 1.0  
 **Entorno de Prueba:** Servidor Hostinger (QA)  
