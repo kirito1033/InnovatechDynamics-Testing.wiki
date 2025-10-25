@@ -89,4 +89,8 @@ Esta sección se utiliza para registrar los riesgos que se materializaron o para
 | R18 | —-- | No se ha materializado. Se mantiene monitoreo continuo y auditorías de seguridad mensuales. | —--- | —-- |
 | R19 | 15/10/2025 | Se presentó inestabilidad del servidor durante pruebas de carga. Se aumentó la capacidad de CPU y memoria, y se configuró autoescalado. | Costo adicional del 8% en infraestructura cloud. | 16/10/2025 |
 | R20 | 17/10/2025 | Error de validación en el envío de facturas electrónicas a la DIAN. Se corrigió el mapeo de campos XML y se repitió el envío. | Sin impacto financiero, pero generó retraso de 1 día. | 18/10/2025 |
-[text](url)
+
+
+## Conclusiones
+
+Como conclusión general, se puede destacar que la elaboración y seguimiento de la matriz de riesgos ha permitido identificar, clasificar y priorizar los principales desafíos que enfrentará el proyecto de implantación del nuevo software en Innovatech Technology. El análisis sistemático facilita la toma de decisiones proactiva y la asignación de recursos, garantizando que los riesgos críticos cuenten con planes inmediatos de contingencia y mitigación. Todo esto contribuye a incrementar la probabilidad de éxito del proyecto, optimizando el uso de recursos y asegurando la continuidad operativa ante posibles incidencias futuras.
