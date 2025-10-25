@@ -163,8 +163,11 @@ El proyecto se considerará exitoso cuando:
 ## Anexos
 
 <a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">A. Diagrama de Gantt
+
 <a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">B. Matriz RACI
+
 <a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">C. Checklist de Go-Live
+
 <a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/D.-PLAN-DE-ROLLBACK">D. Plan de Rollback
 
 ---
