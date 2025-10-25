@@ -40,8 +40,9 @@ Para garantizar la uniformidad en la evaluación, utilizaremos las siguientes es
 
 ---
 
-![Mapa de Calor de Niveles de Riesgo](image.jpg)
 
+![image](https://github.com/user-attachments/assets/66853667-a848-4d13-a5a2-509aaae13815)
+--
 ## 2. Matriz Detallada de Riesgos del Proyecto
 
 | ID   | Riesgo Identificado | Causa/Fuente Potencial | P | I | NR (P x I) | Estrategia de Respuesta | Plan de Mitigación/Acción | Responsable | Estado |
