@@ -1,5 +1,3 @@
-# PLAN DE MIGRACIÓN DE DATOS
-
 **Propósito:** Establecer la estrategia, los procedimientos, las responsabilidades y el cronograma para la extracción, limpieza, transformación y carga (ETL) de los datos del sistema fuente al sistema destino.
 
 **Proyecto:** Sistema E-Commerce Innovatech Cloud  
