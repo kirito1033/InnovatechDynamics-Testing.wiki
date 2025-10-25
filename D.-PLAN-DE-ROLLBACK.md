@@ -256,16 +256,7 @@ echo "=== RESTAURACIÓN DE APLICACIÓN COMPLETADA ===" >> /var/log/rollback.log
 **Checklist de Validación:**
 
 ```
-□ Login de usuarios funciona
-□ Catálogo de productos se visualiza correctamente
-□ Carrito de compras funciona
-□ Proceso de checkout completo funciona
-□ Pasarela de pago procesa transacciones
-□ Facturas se generan en PDF
-□ Reportes de ventas funcionan
-□ Panel administrativo accesible
-□ Logs sin errores críticos
-□ Base de datos con integridad referencial OK
+
 ```
 
 ---
@@ -351,18 +342,7 @@ Agradecemos su comprensión.
 Antes del Go-Live, VERIFICAR:
 
 ```
-□ Backup completo de base de datos legacy ejecutado y validado
-□ Snapshot del servidor de producción legacy creado
-□ Código fuente de versión anterior en repositorio Git taggeado
-□ Archivos de configuración legacy respaldados
-□ Certificados SSL legacy respaldados
-□ Scripts de rollback probados en ambiente QA
-□ Equipo de rollback capacitado y disponible 24/7
-□ Canal de comunicación de emergencia activado
-□ Plantillas de comunicación preparadas
-□ Contactos de emergencia actualizados
-□ Plan de rollback impreso y disponible físicamente
-□ Accesos de emergencia a servidores validados
+
 ```
 
 ---
