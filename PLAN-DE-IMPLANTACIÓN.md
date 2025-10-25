@@ -162,17 +162,10 @@ El proyecto se considerará exitoso cuando:
 
 ## Anexos
 
-### A. Diagrama de Gantt
-Gráfico visual del cronograma con dependencias entre tareas.
-
-### B. Matriz RACI
-Asignación de responsabilidades (Responsible, Accountable, Consulted, Informed) por tarea.
-
-### C. Checklist de Go-Live
-Lista de verificación completa pre y post puesta en producción.
-
-### D. Plan de Rollback
-Procedimiento detallado para revertir a sistema anterior en caso de fallo crítico.
+<a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">A. Diagrama de Gantt
+<a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">B. Matriz RACI
+<a href="https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?gid=533714430#gid=533714430">C. Checklist de Go-Live
+<a href="https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/D.-PLAN-DE-ROLLBACK">D. Plan de Rollback
 
 ---
 
