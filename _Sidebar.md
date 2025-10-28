@@ -1,7 +1,6 @@
 ## Innovatech Docs
 
 ### Inicio
-- [Home](Home)
 - [Overview](Overview)
 
 ---
