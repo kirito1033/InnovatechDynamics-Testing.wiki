@@ -16,7 +16,7 @@
 #### Informes de Pruebas
 - [Informe de Pruebas Automatizadas](Informe-de-Pruebas-Automatizadas)
 - [Informe de Pruebas (Extenso)](Informe-de-Pruebas-Automatizadas‐---)
-- [Informe Detallado - Errores](Informe-de-Testing-Detallado-–-Errores)
+- [Informe Detallado - Errores](Informe-de-Testing-Detallado-–-Errores-Detectados)
 - [Informe Final - Innovatech v1.0](Informe-de-Testing‐-Innovatech-v1.0)
 
 #### Planes de Pruebas
