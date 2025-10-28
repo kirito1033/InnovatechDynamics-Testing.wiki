@@ -1,19 +1,19 @@
-## 📚 InnovatechDynamics - Testing
+## Innovatech Docs
 
-### 🏠 Inicio
+### Inicio
 - [Home](Home)
 - [Overview](Overview)
 
 ---
 
-### 📋 Planes de Proyecto
+### Planes de Proyecto
 - [Plan de Implantación](PLAN-DE-IMPLANTACIÓN)
 - [Plan de Rollback](D.-PLAN-DE-ROLLBACK)
 - [Plan de Migración de Datos](PLAN-DE-MIGRACIÓN-DE-DATOS)
 
 ---
 
-### 🧪 Testing
+### Testing
 #### Informes de Pruebas
 - [Informe de Pruebas Automatizadas](Informe-de-Pruebas-Automatizadas)
 - [Informe de Pruebas (Extenso)](Informe-de-Pruebas-Automatizadas‐---)
@@ -30,13 +30,13 @@
 
 ---
 
-### 📊 Métricas y Calidad
+### Métricas y Calidad
 - [Dashboard de Métricas](Dashboard-de-Métricas-de-Calidad)
 - [Matriz de Riesgos](MATRIZ-DE-RIESGOS)
 
 ---
 
-### 🔧 Operaciones
+### Operaciones
 #### Comandos y Scripts
 - [Comandos de Backup Pre-Migración](A.-Comandos-de-Backup-Pre‐Migración)
 - [Scripts ETL Completos](B.-Scripts-ETL-Completos-(PHP-PDO))
@@ -44,11 +44,6 @@
 #### Validación
 - [Matrices de Validación](C.-Matrices-de-Validación)
 - [Certificaciones y Aprobaciones](D.-Certificaciones-y-Aprobaciones)
-
----
-
-### 📖 Documentación
-- [docs](docs)
 
 ---
 
