@@ -7,7 +7,7 @@
 
 ### Planes de Proyecto
 - [Plan de Implantación](PLAN-DE-IMPLANTACIÓN)
-- [Plan de Rollback](D.-PLAN-DE-ROLLBACK)
+- [Plan de Rollback](PLAN-DE-ROLLBACK)
 - [Plan de Migración de Datos](PLAN-DE-MIGRACIÓN-DE-DATOS)
 
 ---
