@@ -188,7 +188,7 @@ El sistema implementa una **arquitectura híbrida** que combina los siguientes p
 
 **Patrón MVC (Model-View-Controller):**
 
-- **Usuario a Vista:** El usuario interacciona con la interfaz mediante clicks, formularios o acciones en la aplicación web desarrollada con Flutter Web.​​
+- **Usuario a Vista:** El usuario interacciona con la interfaz mediante clicks, formularios o acciones en la aplicación web desarrollada con Codeigniter 4.​​
 
 - **Vista a Controlador:** La vista envía la solicitud al controlador de CodeIgniter 4, que actúa como intermediario entre la vista y el modelo.​
 
@@ -202,56 +202,46 @@ El sistema implementa una **arquitectura híbrida** que combina los siguientes p
 
 - **Controlador a Vista:** El controlador prepara los datos recibidos del modelo y los envía a la vista para su presentación.​
 
-- **Vista a Usuario:** La vista renderiza la interfaz actualizada con los datos procesados, mostrando el resultado al usuario en formato HTML mediante Flutter Web.
+- **Vista a Usuario:** La vista renderiza la interfaz actualizada con los datos procesados, mostrando el resultado al usuario en formato HTML.
 
 <img width="901" height="861" alt="Diagrama sin título drawio (8)" src="https://github.com/user-attachments/assets/5e90b661-4449-4e08-a9a5-f33c90e226d9" />
 
 #### Patrones de Diseño Implementados
 
 **1. Modelo-Vista-Controlador (MVC) - Aplicación Web**
-- **Modelo:** Manejo de datos y lógica de negocio mediante modelos de CodeIgniter 4
-- **Vista:** Interfaces de usuario desarrolladas con Flutter Web
-- **Controlador:** Controladores de CodeIgniter que procesan solicitudes HTTP y coordinan Modelo-Vista
 
-**2. Clean Architecture - Aplicación Móvil Flutter**
-- **Capa de Dominio:** Entidades, casos de uso e interfaces de repositorio
-- **Capa de Datos:** Implementación de repositorios, fuentes de datos (API REST, caché local)
-- **Capa de Presentación:** Widgets, gestores de estado (Riverpod), presentadores
+La aplicación web implementa el patrón MVC mediante CodeIgniter 4, separando claramente las responsabilidades del sistema. Los **modelos** encapsulan la lógica de negocio y gestionan la interacción con la base de datos MySQL mediante consultas estructuradas y validaciones de datos, además de integrar las APIs de Factus para generación de facturas electrónicas y PayU para procesamiento de pagos desde la interfaz administrativa. Las **vistas** generan la interfaz de usuario con HTML, CSS, JavaScript y Bootstrap, presentando la información de forma clara y responsiva para usuarios administrativos, incluyendo formularios de facturación y módulos de pago integrados. Los **controladores** actúan como intermediarios procesando solicitudes HTTP, invocando métodos de los modelos para obtener o modificar datos, coordinando las llamadas a servicios externos de facturación y pagos, y seleccionando las vistas apropiadas para renderizar las respuestas. Esta arquitectura facilita el mantenimiento del código, permite el desarrollo paralelo de componentes, simplifica la implementación de nuevas funcionalidades sin afectar otros módulos del sistema, y centraliza la integración con servicios externos en la capa de modelos garantizando reutilización y consistencia en todas las operaciones de facturación y pagos.
 
-**3. Repository Pattern**
-- Abstracción del acceso a datos
-- Facilita pruebas unitarias y cambios de fuente de datos
-- Implementado tanto en aplicación móvil como en backend
+**2. Arquitectura Cliente-Servidor - Aplicación Móvil Flutter**
 
-**4. Dependency Injection**
-- Gestión de dependencias en Flutter mediante Provider/Riverpod
-- Inyección de servicios en Node.js
-- Facilita testing y mantenibilidad
+La aplicación móvil implementa arquitectura cliente-servidor donde el cliente Flutter gestiona la interfaz de usuario y experiencia del usuario en dispositivos Android, realizando peticiones HTTP/HTTPS a la API RESTful Node.js para operaciones CRUD de productos, pedidos, compras y PQRS, recibiendo respuestas JSON que se procesan y visualizan mediante widgets. El servidor backend procesa todas las solicitudes mediante endpoints RESTful, ejecuta validaciones de negocio, gestiona autenticación JWT y coordina persistencia de datos en MySQL centralizada. Esta arquitectura proporciona escalabilidad permitiendo agregar nuevos clientes sin modificar el servidor, mantenibilidad al centralizar la lógica de negocio en un único punto, flexibilidad para actualizar funcionalidades del servidor de forma independiente, y comunicación segura mediante HTTPS que protege los datos sensibles durante su transmisión entre dispositivos móviles y servidores.
 
-**5. API Gateway Pattern**
-- Node.js API actúa como punto único de entrada
-- Enrutamiento de solicitudes
-- Autenticación centralizada
-- Integración con servicios externos
+
+**3. API Gateway Pattern**
+
+La API RESTful Node.js implementa el patrón API Gateway actuando como punto único de entrada para todas las solicitudes de la aplicación móvil, centralizando el control de acceso y la orquestación de servicios. El gateway gestiona la autenticación y autorización mediante tokens JWT, validando credenciales de usuarios y permisos antes de procesar cualquier operación. Enruta las solicitudes entrantes hacia los controladores y servicios apropiados según los endpoints definidos, transformando y adaptando las respuestas para optimizar el consumo desde dispositivos móviles. Integra servicios externos de Factus para facturación electrónica y PayU para procesamiento de pagos, actuando como intermediario que abstrae la complejidad de estas integraciones y proporciona interfaces uniformes al cliente móvil. Este patrón simplifica la arquitectura del cliente al encapsular múltiples servicios backend detrás de una API unificada, facilita la implementación de políticas transversales como logging, monitoreo y manejo de errores en un punto centralizado, y permite escalar servicios internos de forma independiente sin impactar al cliente móvil.
 
 #### Vistas de Alto Nivel
 
 **Arquitectura de 3 Niveles:**
 
 1. **Nivel de Presentación:**
-   - Aplicación Web (CodeIgniter 4 + Flutter Web)
-   - Aplicación Móvil (Flutter Android/iOS)
+   - Aplicación Web (CodeIgniter 4 con HTML, CSS, JavaScript y Bootstrap)
+   - Aplicación Móvil (Flutter Android)
    - Interacción con usuarios finales
    - Validación de entrada de datos
    - Renderizado de interfaces
 
 2. **Nivel de Lógica de Negocio:**
-   - API REST en Node.js
+   - Controladores MVC (CodeIgniter 4)
+   - API REST (Node.js)
    - Procesamiento de solicitudes
    - Validaciones de negocio
    - Orquestación de servicios
-   - Integración con APIs externas
    - Autenticación y autorización
+   - Integración con APIs externas:
+     - API Factus (Facturación electrónica DIAN)
+     - API PayU (Pasarela de pagos)
 
 3. **Nivel de Datos:**
    - Base de datos MySQL
@@ -271,18 +261,7 @@ El sistema implementa una **arquitectura híbrida** que combina los siguientes p
 
 #### Diagrama de Alto Nivel de la Arquitectura
 
-```
-[ESPACIO PARA DIAGRAMA DE ARQUITECTURA DE ALTO NIVEL]
-
-Incluir diagrama que muestre:
-- Usuarios (Web, Móvil)
-- Aplicación Web (CodeIgniter 4 + Flutter Web)
-- Aplicación Móvil (Flutter)
-- API Backend (Node.js)
-- Base de Datos (MySQL)
-- Integraciones (Factus API, PayU API)
-- Conexiones y flujos de datos
-```
+<img width="1382" height="988" alt="Diagrama sin título drawio (9)" src="https://github.com/user-attachments/assets/76851841-d5b5-43a8-a01f-8df938e7a9f0" />
 
 ---
 
@@ -500,15 +479,8 @@ Esta perspectiva describe las funcionalidades principales del sistema desde el p
 
 #### Diagrama de Casos de Uso
 
-```
-[ESPACIO PARA DIAGRAMA DE CASOS DE USO]
+![caso de uso](https://github.com/user-attachments/assets/cbf62a64-05a2-49dc-9e6d-bedfe0680c76)
 
-Incluir diagrama UML que muestre:
-- Actores (Administrador, Auxiliar Administrativo, Cliente, Transportista)
-- Casos de uso principales agrupados por módulos
-- Relaciones include/extend entre casos de uso
-- Límites del sistema
-```
 
 ---
 
