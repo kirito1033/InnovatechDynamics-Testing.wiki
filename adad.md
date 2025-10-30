@@ -261,7 +261,7 @@ La API RESTful Node.js implementa el patrón API Gateway actuando como punto ún
 
 #### Diagrama de Alto Nivel de la Arquitectura
 
-<img width="1200" height="988" alt="Diagrama sin título drawio (9)" src="https://github.com/user-attachments/assets/76851841-d5b5-43a8-a01f-8df938e7a9f0" />
+<img width="1000" height="988" alt="Diagrama sin título drawio (9)" src="https://github.com/user-attachments/assets/76851841-d5b5-43a8-a01f-8df938e7a9f0" />
 
 ---
 
