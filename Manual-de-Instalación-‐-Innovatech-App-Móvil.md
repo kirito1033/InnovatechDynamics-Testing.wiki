@@ -42,7 +42,7 @@ Si no sabes qué versión de Android tienes, sigue estos pasos:
 3. Busca la opción **Versión de Android**
 4. Verás un número como "10", "11", "12", etc.
 
-✅ **Si tienes Android 7.0 o superior, puedes instalar Innovatech.**
+**Si tienes Android 7.0 o superior, puedes instalar Innovatech.**
 
 ### 2.3 ¿Cómo verificar el espacio disponible en tu celular?
 
@@ -52,7 +52,7 @@ Es importante tener suficiente espacio libre antes de instalar la aplicación:
 2. Busca **Almacenamiento** o **Memoria**
 3. Revisa cuánto espacio libre tienes
 
-⚠️ **Si tienes menos de 500 MB libres:**
+**Si tienes menos de 500 MB libres:**
 - Elimina fotos o videos antiguos
 - Desinstala aplicaciones que no uses
 - Transfiere archivos a la nube o a tu computadora
@@ -87,7 +87,7 @@ El enlace se verá algo así:
 https://www.mediafire.com/file/XXXXXXXXX/Innovatech.apk/file
 ```
 
-📧 **Puedes recibir este enlace por:**
+**Puedes recibir este enlace por:**
 - Correo electrónico
 - WhatsApp
 - Mensaje de texto (SMS)
@@ -101,7 +101,7 @@ https://www.mediafire.com/file/XXXXXXXXX/Innovatech.apk/file
 2. Se abrirá tu **navegador web** (Chrome, Firefox, Samsung Internet, etc.)
 3. Serás redirigido a la página de **MediaFire**
 
-⚠️ **Importante:** MediaFire puede mostrar publicidad antes de la descarga. **NO hagas clic en anuncios**, solo en el botón oficial de descarga.
+**Importante:** MediaFire puede mostrar publicidad antes de la descarga. **NO hagas clic en anuncios**, solo en el botón oficial de descarga.
 
 ---
 
@@ -127,7 +127,7 @@ Una vez que estés en la página de MediaFire:
    - Verás el progreso en la barra de notificaciones de tu celular
    - Espera a que la descarga se complete al 100%
 
-⏱️ **Tiempo estimado de descarga:** 1-3 minutos (dependiendo de tu conexión a Internet)
+**Tiempo estimado de descarga:** 1-3 minutos (dependiendo de tu conexión a Internet)
 
 ---
 
@@ -177,7 +177,7 @@ Si cerraste la notificación o el método anterior no funcionó:
 - **Huawei/Honor**: *Ajustes → Seguridad y privacidad → Ajustes adicionales → Instalar aplicaciones de fuentes externas*
 - **OnePlus/Motorola/Nokia/Google Pixel**: *Ajustes → Aplicaciones y notificaciones → Acceso especial de aplicaciones → Instalar aplicaciones desconocidas*
 
-⚠️ **Nota de Seguridad:** Esta opción solo se habilita para la aplicación específica (tu navegador), **NO** para todas las aplicaciones del celular.
+**Nota de Seguridad:** Esta opción solo se habilita para la aplicación específica (tu navegador), **NO** para todas las aplicaciones del celular.
 
 ---
 
@@ -189,20 +189,20 @@ Ahora que ya tienes el permiso activado:
 2. **Toca sobre el archivo "Innovatech.apk"** que descargaste
 3. Aparecerá una pantalla con información de la aplicación
 4. Verás una lista de **permisos** que solicita la aplicación, como:
-   - 📷 Cámara (para escanear códigos QR o documentos)
-   - 📁 Almacenamiento (para guardar archivos)
-   - 📍 Ubicación (para servicios basados en geolocalización)
-   - 🔔 Notificaciones (para alertas importantes)
+   - Cámara (para escanear códigos QR o documentos)
+   - Almacenamiento (para guardar archivos)
+   - Ubicación (para servicios basados en geolocalización)
+   - Notificaciones (para alertas importantes)
 
 5. **Lee los permisos** y si estás de acuerdo, toca el botón **"Instalar"**
 6. Espera a que la barra de progreso complete la instalación
-   - ⏱️ **Tiempo estimado:** 30 segundos a 1 minuto
+   - **Tiempo estimado:** 30 segundos a 1 minuto
 
 7. Cuando termine, verás un mensaje que dice **"Aplicación instalada"**
 8. **Toca el botón "Abrir"** para iniciar Innovatech por primera vez
    - O toca **"Listo"** para cerrar y abrir la app después desde tu lista de aplicaciones
 
-✅ **¡Felicidades! Has instalado exitosamente Innovatech.**
+ **¡Felicidades! Has instalado exitosamente Innovatech.**
 
 ---
 
@@ -221,7 +221,7 @@ También puedes hacerlo manualmente:
 2. Selecciona tu navegador
 3. **Desactiva** el interruptor
 
-🔒 **Esto protege tu celular** de instalaciones accidentales o maliciosas en el futuro.
+ **Esto protege tu celular** de instalaciones accidentales o maliciosas en el futuro.
 
 ---
 
@@ -236,10 +236,10 @@ Cuando abras Innovatech por primera vez:
    - Puedes tocar **"Permitir"** o **"Permitir solo mientras se usa la app"**
 
 2. La aplicación puede solicitar permisos para:
-   - 📷 **Cámara**: Para escanear códigos QR de facturas
-   - 📁 **Archivos**: Para guardar y leer documentos
-   - 📍 **Ubicación**: Para funciones basadas en tu ubicación
-   - 🔔 **Notificaciones**: Para recibir alertas de facturas o pagos
+   -  **Cámara**: Para escanear códigos QR de facturas
+   -  **Archivos**: Para guardar y leer documentos
+   -  **Ubicación**: Para funciones basadas en tu ubicación
+   -  **Notificaciones**: Para recibir alertas de facturas o pagos
 
 ### 5.2 Crear tu Cuenta o Iniciar Sesión
 
@@ -425,19 +425,19 @@ Si después de seguir este manual aún tienes problemas o dudas, puedes contacta
 
 ### Canales de Soporte
 
-📞 **Teléfono / WhatsApp:**
+ **Teléfono / WhatsApp:**
 - +57 (XXX) XXX-XXXX
 - Horario: Lunes a Viernes, 8:00 AM - 6:00 PM (GMT-5)
 
-📧 **Correo Electrónico:**
+ **Correo Electrónico:**
 - soporte@innovatech.com
 - Tiempo de respuesta: 24-48 horas
 
-🌐 **Portal de Soporte:**
+ **Portal de Soporte:**
 - https://soporte.innovatech.com
 - Disponible 24/7 con artículos de ayuda y tutoriales
 
-💬 **Chat en vivo** (dentro de la aplicación):
+ **Chat en vivo** (dentro de la aplicación):
 - Disponible de Lunes a Viernes, 9:00 AM - 5:00 PM
 
 ### Información Útil al Contactar Soporte
@@ -456,33 +456,33 @@ Cuando contactes al soporte técnico, proporciona la siguiente información para
 
 ### Para una Mejor Experiencia con Innovatech
 
-✅ **Mantén tu celular actualizado**
+ **Mantén tu celular actualizado**
 - Actualiza tu sistema Android cuando haya actualizaciones disponibles
 - Esto mejora la seguridad y compatibilidad
 
-✅ **Crea contraseñas seguras**
+ **Crea contraseñas seguras**
 - Usa combinación de letras, números y símbolos
 - No uses la misma contraseña que en otras aplicaciones
 - Nunca compartas tu contraseña con nadie
 
-✅ **Haz copias de seguridad**
+ **Haz copias de seguridad**
 - Guarda tus documentos importantes en la nube
 - Anota tu información de acceso en un lugar seguro
 
-✅ **Revisa los permisos periódicamente**
+ **Revisa los permisos periódicamente**
 - Ve a **Ajustes → Aplicaciones → Innovatech → Permisos**
 - Verifica qué permisos tiene activos la aplicación
 - Desactiva los que no necesites
 
-✅ **Libera espacio regularmente**
+ **Libera espacio regularmente**
 - Elimina archivos innecesarios mensualmente
 - Usa aplicaciones como **Files de Google** para limpiar archivos temporales
 
-✅ **Usa Wi-Fi para operaciones importantes**
+ **Usa Wi-Fi para operaciones importantes**
 - Especialmente para facturas electrónicas y pagos
 - Esto asegura una conexión más estable y rápida
 
-✅ **Mantén Innovatech actualizado**
+ **Mantén Innovatech actualizado**
 - Cuando recibas notificación de nueva versión, actualiza lo antes posible
 - Las actualizaciones incluyen mejoras de seguridad y nuevas funciones
 
@@ -527,7 +527,7 @@ Si en algún momento necesitas desinstalar la aplicación:
 4. Toca el botón **"Desinstalar"**
 5. Confirma la desinstalación
 
-⚠️ **Nota:** Al desinstalar, perderás todos los datos guardados localmente en la aplicación. Asegúrate de hacer respaldo de información importante antes de desinstalar.
+ **Nota:** Al desinstalar, perderás todos los datos guardados localmente en la aplicación. Asegúrate de hacer respaldo de información importante antes de desinstalar.
 
 ---
 
@@ -559,7 +559,7 @@ Gracias por elegir **Innovatech** para la gestión de tus facturas electrónicas
 
 Si este manual te fue útil, no dudes en compartirlo con otros usuarios que necesiten ayuda con la instalación.
 
-**¡Bienvenido a Innovatech!** 🚀
+**¡Bienvenido a Innovatech!** 
 
 ---
 
