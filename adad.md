@@ -488,41 +488,96 @@ Esta perspectiva describe las funcionalidades principales del sistema desde el p
 
 Esta perspectiva describe la organización física de los componentes del sistema y su distribución en la infraestructura.
 
-#### Arquitectura de Despliegue
+### Componentes de Despliegue
 
-**Entorno de Producción:**
+**Nodo 1: PC Cliente (<<pc client>>)**
+- Usuario administrativo/Cliente accediendo vía navegador web
+- Conexión mediante protocolo HTTPS al Servidor Web
+- Navegadores soportados: Chrome, Firefox, Brave, Edge
 
-**Servidor Web / Aplicación:**
-- Hospeda la aplicación web MVC (CodeIgniter 4)
-- Sirve assets de Flutter Web
-- Servidor web Apache o Nginx como proxy inverso
-- Certificado SSL/TLS para HTTPS
+**Nodo 2: Móvil Cliente (<<mobile device>>)**
+- Aplicación móvil Flutter para Android
+- Artefacto desplegado: `innovatech_app.apk` (<<executable>>)
+- Conexión mediante protocolo HTTPS/REST al Servidor de Aplicaciones
+- Descargable desde Google Play Store y Mediafire.
+
+**Nodo 3: Servidor Web (<<web server>>)**
+- Servidor web Apache o Nginx
+- Hospeda aplicación web MVC CodeIgniter 4
+- Artefacto ejecutable: Aplicación `Innovatech`
+- Componentes internos:
+  - MODELO (lógica de negocio)
+  - VISTA HTML, CSS, JS, Bootstrap (presentación)
+  - CONTROLADOR (coordinación)
+  - Filters (seguridad y validaciones)
+- Certificado SSL/TLS para comunicación HTTPS
 - Sistema operativo: Ubuntu Server 22.04 LTS o superior
 - Configuración de firewall y seguridad
+- Conexiones:
+  - Protocolo TCP/IP MySQL hacia Servidor de Base de Datos
+  - Protocolo HTTPS/REST hacia API Factus
+  - Protocolo HTTPS/REST hacia API PayU
 
-**Servidor API Backend:**
-- Aplicación Node.js ejecutándose con PM2
+**Nodo 4: Servidor de Aplicaciones (<<application server>>)**
+- Servidor de Aplicaciones Node.js
+- Artefacto ejecutable: `api-Innovatech`
+- Componentes internos:
+  - Express Router (enrutamiento de peticiones)
+  - Middleware de autenticación (JWT)
+  - Controladores (lógica de API)
+  - Library (dependencias NPM)
 - API RESTful para aplicación móvil
-- Autenticación mediante JWT
 - CORS configurado para clientes permitidos
-- Rate limiting para prevenir abusos
-- Logs de auditoría y monitoreo
+- Conexiones:
+  - Protocolo TCP/IP MySQL hacia Servidor de Base de Datos
+  - Protocolo HTTPS/REST hacia API Factus
+  - Protocolo HTTPS/REST hacia API PayU
 
-**Servidor de Base de Datos:**
+**Nodo 5: Servidor de Base de Datos (<<database server>>)**
 - MySQL Server 8.0 o superior
+- Base de datos: `innovatech_db` (<<Data Base>>)
+- Tablas relacionales (esquema normalizado)
 - Configuración de usuarios con privilegios mínimos
 - Respaldos automatizados diarios
-- Réplicas para alta disponibilidad (opcional)
 - Monitoreo de rendimiento
+- Puerto: 3306
+- Conexiones mediante protocolo TCP/IP MySQL desde:
+  - Servidor Web
+  - Servidor de Aplicaciones
 
-**Servicios Externos:**
-- **Factus API:** Integración para facturación electrónica
-- **PayU Gateway:** Pasarela de pagos segura
-- **Servidor de correo:** Envío de notificaciones y confirmaciones
+**Nodo 6: Servicio Externo Factus (<<cloud service>>)**
+- API de facturación electrónica conforme a normativas DIAN Colombia
+- Protocolo: HTTPS/REST
+- Funcionalidades:
+  - Generación automática de facturas electrónicas
+  - Emisión de notas crédito y débito
+  - Validación y descarga de documentos PDF/XML
+  - Gestión de rangos de numeración autorizados
 
-**Aplicaciones Cliente:**
-- **Aplicación Web:** Accesible desde navegadores modernos (Chrome, Firefox, Safari, Edge)
-- **Aplicación Móvil:** Descargable desde Google Play Store (Android) y App Store (iOS)
+**Nodo 7: Servicio Externo PayU (<<cloud service>>)**
+- Pasarela de pagos segura
+- Protocolo: HTTPS/REST
+- Funcionalidades:
+  - Procesamiento de pagos con tarjetas crédito/débito
+  - Pagos en efectivo mediante convenios
+  - Transferencias bancarias PSE
+  - Tokenización de datos de tarjetas
+  - Gestión de transacciones y reembolsos
+
+### Protocolos de Comunicación
+
+- **HTTPS**: Comunicación segura entre clientes (web y móvil) y servidores
+- **HTTPS/REST**: Comunicación con servicios externos (Factus, PayU)
+- **TCP/IP - MySQL**: Conexión a base de datos desde servidores
+- **SSL/TLS**: Cifrado de todas las comunicaciones externas
+
+### Seguridad y Configuración
+
+- Certificados SSL/TLS en todos los servidores expuestos a internet
+- Firewall configurado permitiendo únicamente puertos necesarios
+- Autenticación JWT para API Backend
+- Privilegios mínimos en base de datos
+- Respaldos automáticos diarios de base de datos
 
 #### Diagrama de Despliegue
 
@@ -530,32 +585,218 @@ Esta perspectiva describe la organización física de los componentes del sistem
 
 #### Arquitectura de Componentes
 
-**Componentes de la Aplicación Web (CodeIgniter 4):**
+### Componentes de la Aplicación Web (CodeIgniter 4)
 
-**1. Estructura MVC:**
-```
-/app
-  /Controllers        # Controladores HTTP
-    - UserController.php
-    - InventoryController.php
-    - OrderController.php
-    - ...
-  /Models            # Modelos de datos
-    - UserModel.php
-    - ProductModel.php
-    - OrderModel.php
-    - ...
-  /Views             # Vistas (integración Flutter Web)
-    - dashboard.php
-    - login.php
-    - ...
-  /Config            # Configuraciones
-    - Database.php
-    - Routes.php
-    - ...
-  /Libraries         # Librerías personalizadas
-  /Helpers           # Funciones auxiliares
-```
+#### 1. Estructura MVC
+
+**Controladores (/app/Controllers):**
+
+La aplicación implementa 50+ controladores especializados que gestionan diferentes módulos del sistema:
+
+**Gestión de Productos e Inventario:**
+- `ProductoController.php` - CRUD de productos tecnológicos
+- `CategoriaController.php` - Gestión de categorías de productos
+- `MarcaController.php` - Administración de marcas
+- `ModelosController.php` - Gestión de modelos de productos
+- `ColorController.php` - Administración de colores disponibles
+- `SistemaOperativoController.php` - Gestión de sistemas operativos
+- `EstadoProductoController.php` - Control de estados de productos
+- `IngresoProductoController.php` - Registro de ingresos de mercancía
+- `ProductosIngresoProductoController.php` - Relación productos-ingresos
+- `OfertasController.php` - Gestión de ofertas y descuentos
+
+**Gestión de Almacenamiento:**
+- `AlmacenamientoController.php` - Control de ubicaciones de almacenamiento
+- `AlmacenamientoAleatorioController.php` - Asignación aleatoria de ubicaciones
+
+**Gestión de Ventas y Facturación:**
+- `CarritoController.php` - Gestión del carrito de compras
+- `Facturas.php` - Generación y administración de facturas
+- `EstadoFacturaController.php` - Control de estados de facturas
+
+**Gestión de Envíos y Logística:**
+- `EnvioController.php` - Administración de envíos
+- `EstadoEnvioController.php` - Control de estados de envío
+- `CiudadController.php` - Gestión de ciudades de destino
+- `DepartamentoController.php` - Administración de departamentos
+
+**Gestión de Usuarios y Seguridad:**
+- `UsuarioController.php` - CRUD de usuarios
+- `AuthController.php` - Autenticación y autorización
+- `PerfilController.php` - Gestión de perfiles de usuario
+- `RolController.php` - Administración de roles
+- `PermisosController.php` - Gestión de permisos
+- `ModelosRolController.php` - Relación entre modelos y roles
+- `PermisosModelosRolController.php` - Permisos por modelo y rol
+- `EstadoUsuarioController.php` - Control de estados de usuarios
+- `TipoDocumentoController.php` - Tipos de documentos de identidad
+
+**PQRS (Peticiones, Quejas, Reclamos, Sugerencias):**
+- `PqrsController.php` - Gestión completa de PQRS
+- `TipoPqrsController.php` - Clasificación de tipos de PQRS
+- `EstadoPqrsController.php` - Control de estados de PQRS
+
+**Gestión de Proveedores:**
+- `ProveedorController.php` - CRUD de proveedores
+- `PedidoProveedorController.php` - Órdenes de compra a proveedores
+
+**Otros Módulos:**
+- `GarantiaController.php` - Gestión de garantías de productos
+- `ResolucionController.php` - Resoluciones de facturación DIAN
+- `DashboardController.php` - Panel de control administrativo
+- `Home.php` - Controlador de página principal
+- `ErrorController.php` - Manejo de errores personalizados
+- `LoginTerminos.php` - Términos y condiciones de uso
+
+**API y Servicios Externos:**
+- `ApiController.php` - Endpoints API internos
+- `ApiUserController.php` - API de gestión de usuarios
+- `TestEmailController.php` - Pruebas de envío de correos
+
+**Modelos (/app/Models):**
+
+La capa de modelos encapsula toda la lógica de acceso a datos con 40+ modelos que representan las entidades del negocio:
+
+**Modelos Principales:**
+- `ProductosModel.php` - Lógica de negocio de productos
+- `UsuarioModel.php` - Gestión de datos de usuarios
+- `FacturaModel.php` - Procesamiento de facturas
+- `FacturaCompraModel.php` - Facturas desde perspectiva del cliente
+- `FacturaTemporalModel.php` - Facturas en proceso
+- `CarritoModel.php` - Gestión del carrito de compras
+- `PedidoModel.php` - Procesamiento de pedidos
+- `EnvioModel.php` - Gestión de envíos y logística
+- `PqrsModel.php` - Manejo de PQRS
+- `ProveedorModel.php` - Datos de proveedores
+- `GarantiaModel.php` - Información de garantías
+
+**Modelos de Catálogos y Configuración:**
+- `CategoriaModel.php`, `MarcaModel.php`, `ModelosModel.php`
+- `ColorModel.php`, `SistemaOperativoModel.php`
+- `EstadoProductoModel.php`, `EstadoUsuarioModel.php`, `EstadoFacturaModel.php`, `EstadoEnvioModel.php`, `EstadoPqrsModel.php`
+- `TipoDocumentoModel.php`, `TipoPqrsModel.php`
+- `CiudadModel.php`, `DepartamentoModel.php`
+
+**Modelos de Seguridad:**
+- `LoginModel.php` - Autenticación
+- `TokenModel.php` - Gestión de tokens de sesión
+- `ResetTokenModel.php` - Tokens de recuperación de contraseña
+- `RolModel.php`, `PermisosModel.php`
+- `ModelosRolModel.php`, `PermisosModelosRolModel.php`
+
+**Modelos de Inventario:**
+- `AlmacenamientoModel.php`, `AlmacenamientoAleatorioModel.php`
+- `IngresoProductoModel.php`, `ProductosIngresoProductoModel.php`
+- `SalidaProductoModel.php`
+
+**Otros Modelos:**
+- `OfertasModel.php` - Descuentos y promociones
+- `ResolucionModel.php` - Resoluciones DIAN
+- `PedidoProveedorModel.php` - Órdenes a proveedores
+- `ProductosPedidoModel.php` - Detalle de productos en pedidos
+- `ApiUserModel.php` - Usuarios de API
+
+**Vistas (/app/Views):**
+
+La capa de presentación está organizada en 40+ directorios temáticos con vistas HTML, CSS y JavaScript:
+
+**Vistas Principales:**
+- `/home` - Página principal del sitio
+- `/dasboard` - Panel de control administrativo (responsive)
+- `/auth` - Login, registro y recuperación de contraseña
+- `/perfil` - Perfil de usuario
+
+**Vistas de Gestión:**
+- `/producto`, `/categoria`, `/marca`, `/modelos` - Gestión de productos
+- `/usuario`, `/rol`, `/permisos` - Administración de usuarios
+- `/facturas` - Facturación electrónica
+- `/envio` - Gestión de envíos
+- `/pqrs` - Sistema de PQRS
+- `/proveedor`, `/pedidoproveedor` - Gestión de proveedores
+- `/garantia` - Administración de garantías
+- `/oferta` - Gestión de ofertas
+
+**Vistas de Catálogos:**
+- `/color`, `/sistemaoperativo`, `/tipodocumento`, `/tipopqrs`
+- `/estadoproducto`, `/estadousuario`, `/estadofactura`, `/estadoenvio`, `/estadopqrs`
+- `/ciudad`, `/departamento`
+
+**Vistas de Inventario:**
+- `/almacenamiento`, `/almacenamientoaleatorio`
+- `/ingresoproducto`, `/ProductosIngresoProducto`
+
+**Vistas de Soporte:**
+- `/compras` - Historial de compras del cliente
+- `/errors` - Páginas de error personalizadas
+- `/footer` - Pie de página
+- `/nav` - Navegación principal (responsive)
+- `/partials` - Componentes reutilizables
+- `/preload` - Pantalla de carga
+- `/preguntas frecuentes` - FAQ
+- `/terminos y condiciones` - Términos legales
+
+**Vistas Especializadas:**
+- `/apiuser` - Gestión de usuarios API
+- `/modelos`, `/modelosrol`, `/modelosrolpermisos` - Sistema de permisos avanzado
+- `/resolucion` - Resoluciones DIAN
+
+**Assets (/app/Views/assets):**
+- CSS, JavaScript, imágenes y recursos estáticos
+- Diseño responsive con Bootstrap
+- Optimización para dispositivos móviles
+
+#### 2. Componentes Adicionales
+
+**Authentication & Security:**
+- Sistema de autenticación basado en sesiones de CodeIgniter 4
+- Gestión de roles y permisos granulares mediante `ModelosRolController` y `PermisosController`
+- Tokens de sesión y recuperación de contraseña mediante `TokenModel` y `ResetTokenModel`
+- Filtros de autorización para proteger rutas administrativas
+
+**Validation:**
+- Validación de datos de entrada en todos los formularios
+- Reglas de validación personalizadas en modelos
+- Mensajes de error contextualizados en español
+
+**API Client - Integraciones Externas:**
+- Cliente HTTP para integración con **API Factus** (facturación electrónica DIAN)
+- Cliente HTTP para integración con **API PayU** (pasarela de pagos)
+- Gestión de respuestas y manejo de errores de servicios externos
+- Implementado en controladores de facturación y carrito
+
+**File Upload:**
+- Manejo de carga de imágenes de productos mediante `ProductoController`
+- Validación de tipos de archivo y tamaños
+- Almacenamiento organizado en directorio `/writable/uploads`
+
+**Report Generator:**
+- Generación de reportes de ventas y análisis
+- Dashboard con métricas en tiempo real mediante `DashboardController`
+- Visualización de indicadores de gestión (KPIs)
+
+**Email Service:**
+- Envío de notificaciones por correo electrónico
+- Confirmaciones de pedidos y facturas
+- Recuperación de contraseñas
+- Implementado mediante `TestEmailController` y configuración SMTP
+
+**Shopping Cart:**
+- Sistema de carrito de compras completo mediante `CarritoController`
+- Gestión de sesión de carrito
+- Cálculo de totales, descuentos y ofertas
+- Integración con sistema de facturación
+
+**PQRS Management:**
+- Sistema completo de gestión de PQRS
+- Clasificación por tipos y estados
+- Seguimiento y resolución de casos
+- Notificaciones automáticas
+
+**Inventory Control:**
+- Control de ubicaciones de almacenamiento (fijo y aleatorio)
+- Registro de ingresos y salidas de productos
+- Alertas de stock mínimo
+- Trazabilidad completa de movimientos
 
 **2. Componentes Adicionales:**
 - **Authentication:** Manejo de sesiones y autenticación
@@ -564,97 +805,509 @@ Esta perspectiva describe la organización física de los componentes del sistem
 - **File Upload:** Manejo de carga de imágenes de productos
 - **Report Generator:** Generación de reportes en PDF/Excel
 
-**Componentes de la API Backend (Node.js):**
+### Componentes de la API Backend (Node.js)
 
-**1. Estructura de Servicios:**
-```
-/src
-  /routes           # Definición de endpoints
-    - userRoutes.js
-    - productRoutes.js
-    - orderRoutes.js
-    - ...
-  /controllers      # Lógica de controladores
-    - userController.js
-    - productController.js
-    - ...
-  /services         # Lógica de negocio
-    - userService.js
-    - authService.js
-    - ...
-  /models           # Modelos de datos (ORM)
-    - User.js
-    - Product.js
-    - Order.js
-    - ...
-  /middleware       # Middleware personalizado
-    - authMiddleware.js
-    - validationMiddleware.js
-    - errorHandler.js
-  /config           # Configuraciones
-    - database.js
-    - jwt.js
-  /utils            # Utilidades
-    - logger.js
-    - emailService.js
-```
+#### 1. Estructura de Servicios
 
-**2. Módulos Principales:**
-- **Express.js:** Framework web
-- **Sequelize/TypeORM:** ORM para MySQL
-- **JWT:** Autenticación basada en tokens
-- **bcrypt:** Encriptación de contraseñas
-- **Multer:** Manejo de archivos
-- **Axios:** Cliente HTTP para APIs externas
-- **Winston:** Sistema de logs
-- **Helmet:** Seguridad HTTP headers
-- **Express Validator:** Validación de datos
+**Rutas (/src/routes):**
 
-**Componentes de la Aplicación Móvil (Flutter):**
+La API implementa 25+ archivos de rutas que definen los endpoints RESTful del sistema:
 
-**1. Estructura Clean Architecture:**
-```
-/lib
-  /core               # Funcionalidades transversales
-    /network          # Cliente HTTP
-    /error            # Manejo de errores
-    /utils            # Utilidades
-  /features           # Funcionalidades por módulo
-    /auth
-      /domain         # Entidades y casos de uso
-      /data           # Repositorios e implementaciones
-      /presentation   # UI y gestores de estado
-    /inventory
-      /domain
-      /data
-      /presentation
-    /orders
-      ...
-  /main.dart          # Punto de entrada
-```
+**Rutas de Gestión de Productos:**
+- `productos.routes.js` - CRUD completo de productos tecnológicos
+- `categoria.routes.js` - Gestión de categorías
+- `marca.routes.js` - Administración de marcas
+- `modelos.routes.js` - Gestión de modelos de productos
+- `color.routes.js` - Administración de colores
+- `ram.routes.js` - Gestión de especificaciones de RAM
+- `so.routes.js` - Sistemas operativos disponibles
+- `estadoProducto.routes.js` - Estados de productos
+- `ofertas.routes.js` - Ofertas y descuentos
+- `garantia.routes.js` - Gestión de garantías
 
-**2. Dependencias Principales:**
-- **flutter_riverpod:** Gestión de estado
-- **dio:** Cliente HTTP
-- **flutter_secure_storage:** Almacenamiento seguro
-- **sqflite:** Base de datos local
-- **cached_network_image:** Caché de imágenes
-- **firebase_messaging:** Notificaciones push
-- **get_it:** Dependency injection
-- **flutter_bloc:** Patrón BLoC (alternativa)
+**Rutas de Gestión de Usuarios:**
+- `usuario.routes.js` - CRUD de usuarios clientes
+- `apiUser.routes.js` - Autenticación y gestión de usuarios API
+- `rol.routes.js` - Administración de roles
+- `permisos.routes.js` - Gestión de permisos
+- `modelosRol.routes.js` - Relación modelos-roles
+- `permisosModelosRol.routes.js` - Permisos granulares por modelo y rol
+- `estadoUsuario.routes.js` - Estados de usuarios
+- `tipoDocumento.routes.js` - Tipos de documentos de identidad
 
-#### Modelo de Datos (Diagrama Físico Relacional)
+**Rutas de Operaciones Comerciales:**
+- `pqrs.routes.js` - Gestión de PQRS (Peticiones, Quejas, Reclamos, Sugerencias)
+- `estadoPqrs.routes.js` - Estados de PQRS
+- `tipoPqrs.routes.js` - Tipos de PQRS
 
-```
-[ESPACIO PARA DIAGRAMA ENTIDAD-RELACIÓN DE BASE DE DATOS]
+**Rutas de Configuración y Catálogos:**
+- `ciudad.routes.js` - Gestión de ciudades
+- `almacenamiento.routes.js` - Control de almacenamiento
+- `resolucion.routes.js` - Resoluciones DIAN
 
-Incluir diagrama ER que muestre:
-- Tablas principales (users, roles, customers, products, orders, etc.)
-- Relaciones entre tablas (1:1, 1:N, N:M)
-- Claves primarias y foráneas
-- Atributos principales de cada tabla
-- Índices importantes
-```
+**Controladores (/src/controllers):**
+
+La API implementa 26+ controladores que procesan la lógica de negocio de cada endpoint:
+
+**Controladores Principales:**
+- `productos.controller.js` - Lógica de gestión de productos
+- `usuario.controller.js` - Operaciones de usuarios clientes
+- `apiUser.controller.js` - Autenticación y registro de usuarios
+- `pqrs.controller.js` - Procesamiento de PQRS
+- `pago.controller.js` - Procesamiento de pagos (integración PayU)
+
+**Controladores de Catálogos:**
+- `categoria.controller.js`, `marca.controller.js`, `modelos.controller.js`
+- `color.controller.js`, `ram.controller.js`, `so.controller.js`
+- `garantia.controller.js`, `ofertas.controller.js`
+- `estadoProducto.controller.js`, `estadoPqrs.controller.js`, `estadoUsuario.controller.js`
+- `tipoDocumento.controller.js`, `tipoPqrs.controller.js`
+
+**Controladores de Seguridad y Permisos:**
+- `rol.controller.js` - Gestión de roles de usuario
+- `permisos.controller.js` - Administración de permisos
+- `modelosRol.controller.js` - Relación entre modelos y roles
+- `permisosModelosRol.controller.js` - Permisos específicos por modelo y rol
+
+**Controladores de Configuración:**
+- `ciudad.controller.js` - Gestión de ciudades de entrega
+- `almacenamiento.controller.js` - Control de ubicaciones de almacenamiento
+- `resolucion.controller.js` - Resoluciones de facturación DIAN
+
+**Middleware (/src/middleware):**
+
+Componentes de middleware para procesamiento transversal de peticiones:
+
+- `authMiddleware.js` - Autenticación mediante tokens JWT, verificación de usuarios y validación de permisos
+
+**Library (/src/library):**
+
+Utilidades y funciones auxiliares reutilizables:
+
+- `appBcrypt.js` - Funciones de encriptación y comparación de contraseñas mediante bcrypt para seguridad de credenciales
+
+**Configuración (/src/config/db):**
+
+Archivos de configuración del sistema:
+
+- Configuración de conexión a base de datos MySQL
+- Parámetros de conexión, pool de conexiones y opciones de Sequelize ORM
+
+**Aplicación Principal (/src/app):**
+
+Archivo principal de la aplicación Express:
+
+- Configuración del servidor Express
+- Importación y registro de todas las rutas
+- Configuración de middleware global (CORS, body-parser, helmet)
+- Manejo de errores centralizado
+- Inicialización de servicios
+
+#### 3. Características Principales de la API
+
+**Arquitectura RESTful:**
+- Endpoints organizados por recursos (productos, usuarios, PQRS)
+- Uso adecuado de métodos HTTP (GET, POST, PUT, DELETE)
+- Respuestas JSON estructuradas con códigos de estado HTTP apropiados
+
+**Autenticación y Autorización:**
+- Sistema de autenticación basado en JWT
+- Middleware de autorización que valida tokens en rutas protegidas
+- Control de acceso basado en roles y permisos granulares
+
+**Validación de Datos:**
+- Validación exhaustiva de entrada en todos los endpoints
+- Mensajes de error descriptivos y contextualizados
+- Prevención de inyecciones SQL y XSS
+
+**Integración con Servicios Externos:**
+- **API Factus:** Generación automática de facturas electrónicas DIAN
+- **API PayU:** Procesamiento seguro de pagos (implementado en `pago.controller.js`)
+- Manejo de errores y reintentos en comunicaciones externas
+
+**Gestión de Errores:**
+- Middleware centralizado de manejo de errores
+- Logs detallados de excepciones
+- Respuestas de error consistentes para el cliente móvil
+
+**Seguridad:**
+- Headers HTTP seguros mediante Helmet
+- Encriptación de contraseñas con bcrypt (salt rounds configurables)
+- Protección contra ataques de fuerza bruta
+- Validación de tokens JWT en cada petición protegida
+- CORS configurado para orígenes específicos
+
+**Optimización de Consultas:**
+- Uso de Sequelize ORM para consultas eficientes
+- Eager loading para reducir consultas N+1
+- Índices en base de datos para consultas frecuentes
+
+**Escalabilidad:**
+- Arquitectura modular con separación de responsabilidades
+- Pool de conexiones a base de datos configurable
+- Preparada para despliegue horizontal con balanceadores de carga
+- Stateless mediante JWT (sin sesiones en servidor)
+
+### Componentes de la Aplicación Móvil (Flutter)
+
+#### 1. Estructura de la Aplicación
+
+La aplicación móvil Flutter implementa una arquitectura organizada por capas funcionales:
+
+**Modelos de Datos (/lib/models):**
+
+Representaciones de las entidades del negocio con serialización JSON:
+
+- `producto_model.dart` - Modelo de productos tecnológicos con atributos (nombre, precio, descripción, imágenes, especificaciones técnicas)
+- `usuario_model.dart` - Modelo de usuarios clientes con datos personales y credenciales
+- `categoria_model.dart` - Categorías de productos para organización y filtrado
+- `oferta_model.dart` - Ofertas y descuentos aplicables a productos
+- `pqrs_model.dart` - Peticiones, Quejas, Reclamos y Sugerencias de clientes
+- `cart_model.dart` - Modelo del carrito de compras con gestión de productos seleccionados
+- `ciudad_model.dart` - Ciudades disponibles para envío
+- `tipo_documento_model.dart` - Tipos de documentos de identidad (CC, CE, Pasaporte)
+
+Cada modelo implementa:
+- Métodos `fromJson()` para deserialización de respuestas API
+- Métodos `toJson()` para serialización de peticiones
+- Propiedades con tipos de datos específicos de Dart
+- Validaciones básicas de datos
+
+**Pantallas (/lib/screens):**
+
+La aplicación implementa 14 pantallas principales que cubren toda la experiencia del usuario:
+
+**Autenticación:**
+- `splash_screen.dart` - Pantalla de carga inicial con branding de Innovatech
+- `login_screen.dart` - Inicio de sesión de usuarios con validación
+- `registerscreen.dart` - Registro de nuevos clientes con captura de datos completos
+- `change_password_screen.dart` - Cambio de contraseña para usuarios autenticados
+- `reset_password_screen.dart` - Recuperación de contraseña por correo electrónico
+
+**Navegación Principal:**
+- `home_screen.dart` - Pantalla principal con catálogo de productos, ofertas destacadas y categorías
+- `busqueda_screen.dart` - Búsqueda y filtrado avanzado de productos por nombre, categoría, precio
+- `product_detail_screen.dart` - Detalle completo de producto con especificaciones, imágenes, precio y botón de compra
+- `cart_screen.dart` - Carrito de compras con resumen de productos, cantidades y totales
+
+**Funcionalidades del Usuario:**
+- `profile_screen.dart` - Perfil del usuario con datos personales y opciones de cuenta
+- `notifications_screen.dart` - Centro de notificaciones sobre pedidos, ofertas y actualizaciones
+- `pqrsscreens.dart` - Gestión completa de PQRS con formulario de creación y seguimiento de casos
+- `settings_screen.dart` - Configuración de la aplicación (tema, notificaciones, privacidad)
+- `about_screen.dart` - Información sobre Innovatech, contacto y términos de servicio
+
+**Servicios (/lib/services):**
+
+Capa de servicios que encapsula la comunicación con el backend y lógica de negocio:
+
+**Servicios de API:**
+- `api_service.dart` - Cliente HTTP genérico para comunicación con API REST Node.js, manejo de peticiones, respuestas y errores HTTP
+- `base_url.dart` - Configuración de URL base del API backend y constantes de endpoints
+
+**Servicios de Dominio:**
+- `auth_service.dart` - Gestión de autenticación (login, registro, logout, recuperación de contraseña), manejo de tokens JWT y persistencia de sesión
+- `producto.dart` - Operaciones CRUD de productos, búsqueda, filtrado y obtención de detalles
+- `oferta_service.dart` - Consulta de ofertas activas y aplicación de descuentos
+- `pqrs_service.dart` - Creación y gestión de PQRS, consulta de estado y respuestas
+- `cart_service.dart` - Gestión del carrito de compras (agregar, eliminar, actualizar cantidades, calcular totales)
+
+**Utilidades:**
+- `user_helper.dart` - Funciones auxiliares para gestión de datos de usuario, almacenamiento local con SharedPreferences
+
+**Widgets Reutilizables (/lib/widgets):**
+
+Componentes de UI modulares y reutilizables:
+
+**Navegación:**
+- `appbar.dart` - Barra de aplicación personalizada con logo, título, búsqueda y acciones
+- `bottom_navbar.dart` - Barra de navegación inferior con iconos de Home, Búsqueda, Carrito y Perfil
+- `custom_drawer.dart` - Menú lateral deslizable con opciones de navegación y configuración
+
+**Componentes de Producto:**
+- `productos_carrusel.dart` - Carrusel horizontal de productos con scroll
+- `ofertas_carousel.dart` - Carrusel de ofertas destacadas con imágenes y descuentos
+- `category_title.dart` - Título de categoría estilizado para secciones
+
+**Carpeta de Detalle de Producto:**
+- `/product_detail/` - Componentes especializados para pantalla de detalle (galería de imágenes, especificaciones, botones de acción)
+
+**Formularios:**
+- `custom_text_field.dart` - Campo de texto personalizado con validación, estilos consistentes e iconos
+- `registerwidget.dart` - Formulario completo de registro con validaciones
+- `pqrswidget.dart` - Formulario de creación de PQRS con clasificación por tipo
+
+**Punto de Entrada (main.dart):**
+
+Archivo principal que inicializa la aplicación:
+
+- Configuración de MaterialApp con tema personalizado de Innovatech
+- Definición de rutas nombradas para navegación
+- Inicialización de providers para gestión de estado
+- Configuración de splash screen como pantalla inicial
+- Configuración de tema claro/oscuro
+- Gestión de persistencia de sesión al iniciar
+
+#### 2. Tecnologías y Paquetes Principales
+
+**Flutter Framework:**
+- SDK multiplataforma para desarrollo nativo Android (actualmente implementado)
+- Widgets Material Design para interfaz consistente
+- Hot reload para desarrollo ágil
+
+**HTTP Client:**
+- Paquete `http` o `dio` para comunicación con API REST Node.js
+- Serialización/deserialización JSON automática
+- Manejo de timeouts y reintentos
+
+**Gestión de Estado:**
+- Provider o Riverpod para state management reactivo
+- Separación entre estado de UI y lógica de negocio
+- Actualización eficiente de widgets
+
+**Almacenamiento Local:**
+- `shared_preferences` para persistencia de configuración y tokens
+- Almacenamiento de sesión de usuario
+- Caché de datos frecuentes
+
+**Navegación:**
+- Sistema de rutas nombradas de Flutter
+- Navegación con argumentos entre pantallas
+- Stack de navegación para back navigation
+
+**UI/UX:**
+- Widgets personalizados con diseño consistente
+- Animaciones y transiciones fluidas
+- Responsividad para diferentes tamaños de pantalla
+- Soporte para temas claro/oscuro
+
+**Manejo de Imágenes:**
+- `cached_network_image` para carga eficiente de imágenes desde API
+- Placeholders durante carga
+- Caché automático de imágenes
+
+**Validación de Formularios:**
+- Validadores personalizados en campos de texto
+- Mensajes de error contextualizados
+- Validación en tiempo real
+
+#### 3. Funcionalidades Principales Implementadas
+
+**Autenticación y Registro:**
+- Login seguro con validación de credenciales
+- Registro de nuevos usuarios con captura completa de datos
+- Recuperación de contraseña mediante correo electrónico
+- Cambio de contraseña para usuarios autenticados
+- Persistencia de sesión con tokens JWT
+
+**Catálogo de Productos:**
+- Visualización de productos con imágenes, nombres y precios
+- Detalle completo de producto con especificaciones técnicas
+- Carruseles de productos destacados y ofertas
+- Sistema de categorías para organización
+
+**Búsqueda y Filtrado:**
+- Búsqueda de productos por nombre
+- Filtrado por categorías
+- Filtrado por rango de precios
+- Ordenamiento (precio, popularidad, nuevos)
+
+**Carrito de Compras:**
+- Agregar productos al carrito
+- Modificar cantidades de productos
+- Eliminar productos del carrito
+- Cálculo automático de totales y subtotales
+- Persistencia del carrito entre sesiones
+
+**Gestión de PQRS:**
+- Formulario de creación de PQRS
+- Clasificación por tipo (Petición, Queja, Reclamo, Sugerencia)
+- Adjuntar descripciones detalladas
+- Seguimiento de estado de PQRS
+- Consulta de respuestas
+
+**Perfil de Usuario:**
+- Visualización de datos personales
+- Edición de información de perfil
+- Gestión de configuración de cuenta
+- Historial de compras (en desarrollo)
+
+**Sistema de Notificaciones:**
+- Centro de notificaciones integrado
+- Alertas sobre estados de pedidos
+- Notificaciones de ofertas especiales
+- Respuestas a PQRS
+
+**Configuración:**
+- Ajustes de tema (claro/oscuro)
+- Preferencias de notificaciones
+- Información de la aplicación
+- Términos y condiciones
+
+**Experiencia de Usuario:**
+- Splash screen con animación de carga
+- Navegación intuitiva con bottom navbar y drawer
+- Diseño responsive adaptable
+- Transiciones suaves entre pantallas
+- Feedback visual en acciones (loading, errores, éxito)
+
+### Dependencias y Tecnologías del Sistema
+
+#### Aplicación Web MVC (CodeIgniter 4)
+
+**Framework y Lenguaje:**
+- **PHP 7.4+** - Lenguaje de programación del lado del servidor
+- **CodeIgniter 4** - Framework MVC para desarrollo web rápido y estructurado
+
+**Frontend:**
+- **HTML5, CSS3** - Estructura y estilos de páginas web
+- **JavaScript (ES6+)** - Interactividad del lado del cliente
+- **Bootstrap 5** - Framework CSS para diseño responsive
+- **jQuery** - Manipulación DOM y AJAX
+- **Font Awesome** - Iconografía
+
+**Base de Datos:**
+- **MySQL 8.0+** - Sistema de gestión de base de datos relacional
+- **MySQLi/PDO** - Drivers de conexión a base de datos
+
+**Servicios Externos:**
+- **API Factus** - Integración para facturación electrónica DIAN
+- **API PayU** - Pasarela de pagos
+- **SMTP (PHPMailer)** - Envío de correos electrónicos
+
+**Seguridad:**
+- **bcrypt** - Encriptación de contraseñas
+- **CSRF Protection** - Protección contra ataques Cross-Site Request Forgery (integrado en CodeIgniter)
+- **XSS Filtering** - Filtrado de Cross-Site Scripting
+
+**Utilidades:**
+- **Composer** - Gestor de dependencias PHP
+- **GuzzleHTTP** - Cliente HTTP para consumo de APIs externas
+
+#### API Backend (Node.js)
+
+**Entorno y Framework:**
+- **Node.js 16+** - Entorno de ejecución JavaScript del lado del servidor
+- **Express.js 4.x** - Framework web minimalista y flexible
+
+**ORM y Base de Datos:**
+- **Sequelize** - ORM para MySQL con soporte de migraciones y relaciones
+- **mysql2** - Driver nativo de MySQL para Node.js
+
+**Autenticación y Seguridad:**
+- **jsonwebtoken (JWT)** - Generación y verificación de tokens de autenticación
+- **bcrypt** - Encriptación segura de contraseñas con salt
+- **helmet** - Protección de headers HTTP contra vulnerabilidades comunes
+- **cors** - Configuración de Cross-Origin Resource Sharing
+- **express-validator** - Validación y sanitización de datos de entrada
+
+**Cliente HTTP:**
+- **axios** - Cliente HTTP para integración con APIs externas (Factus, PayU)
+
+**Utilidades:**
+- **dotenv** - Gestión de variables de entorno
+- **body-parser** - Parseo de cuerpos de peticiones HTTP
+- **morgan** - Logger de peticiones HTTP
+- **winston** - Sistema avanzado de logging
+- **nodemon** - Reinicio automático del servidor en desarrollo
+- **pm2** - Gestor de procesos para producción
+
+**Servicios Externos:**
+- **API Factus Colombia** - Facturación electrónica DIAN
+- **API PayU Colombia** - Procesamiento de pagos
+
+#### Aplicación Móvil (Flutter)
+
+**Framework:**
+- **Flutter SDK 3.x** - Framework de desarrollo multiplataforma
+- **Dart 3.x** - Lenguaje de programación
+
+**Gestión de Estado:**
+- **provider** - Patrón de gestión de estado simple y eficiente
+- **riverpod** (alternativa) - Versión mejorada de Provider con tipado fuerte
+
+**Networking:**
+- **http** - Cliente HTTP para comunicación con API REST
+- **dio** (alternativa) - Cliente HTTP avanzado con interceptores y manejo de errores
+
+**Almacenamiento Local:**
+- **shared_preferences** - Almacenamiento de configuración y datos simples
+- **flutter_secure_storage** - Almacenamiento seguro de tokens y credenciales
+
+**UI/UX:**
+- **cached_network_image** - Caché inteligente de imágenes desde red
+- **flutter_svg** - Soporte para imágenes vectoriales SVG
+- **carousel_slider** - Carruseles de imágenes y productos
+- **shimmer** - Efectos de carga skeleton
+
+**Navegación:**
+- **go_router** (recomendado) - Sistema de navegación declarativa
+- **Flutter Navigator 2.0** - Sistema de navegación nativo
+
+**Validación:**
+- **flutter_form_builder** - Construcción y validación de formularios
+- **email_validator** - Validación de correos electrónicos
+
+**Notificaciones:**
+- **firebase_messaging** - Notificaciones push (Firebase Cloud Messaging)
+- **flutter_local_notifications** - Notificaciones locales
+
+**Utilidades:**
+- **intl** - Internacionalización y formateo de fechas/números
+- **logger** - Sistema de logging para debugging
+- **connectivity_plus** - Detección de conectividad de red
+- **image_picker** - Selección de imágenes desde cámara/galería (para PQRS)
+
+**Dependencias de Desarrollo:**
+- **flutter_launcher_icons** - Generación de iconos de aplicación
+- **flutter_native_splash** - Configuración de splash screen
+- **lint** - Reglas de linting para código limpio
+
+#### Servidor Web
+
+**Servidor HTTP:**
+- **Apache 2.4+** - Servidor web para aplicación CodeIgniter 4
+- **Nginx** (alternativa) - Servidor web de alto rendimiento
+
+**SSL/TLS:**
+- **Let's Encrypt** - Certificados SSL gratuitos
+- **Certbot** - Cliente de gestión de certificados
+
+**Servidor de Aplicaciones:**
+- **PM2** - Gestor de procesos Node.js para API Backend
+- **Node.js Runtime** - Entorno de ejecución
+
+## Base de Datos
+
+**Sistema de Gestión:**
+- **MySQL 8.0+** - Base de datos relacional centralizada
+
+**Herramientas:**
+- **phpMyAdmin** - Administración web de MySQL
+- **MySQL Workbench** - Herramienta de diseño y administración
+
+#### Infraestructura y DevOps
+
+**Sistema Operativo:**
+- **Ubuntu Server 22.04 LTS** - Sistema operativo de servidores
+
+**Control de Versiones:**
+- **Git** - Sistema de control de versiones
+- **GitHub** - Repositorio remoto y colaboración
+
+**Monitoreo:**
+- **PM2 Monitor** - Monitoreo de aplicación Node.js
+- **MySQL Monitoring** - Monitoreo de rendimiento de base de datos
+
+**Seguridad:**
+- **UFW (Uncomplicated Firewall)** - Firewall de Ubuntu
+- **Fail2Ban** - Protección contra ataques de fuerza bruta
+
+#### Modelo de Datos 
+
+- [Modelo De datos Innovatech.pdf](https://github.com/user-attachments/files/23242646/Modelo.De.datos.Innovatech.pdf)
+
+
 
 **Tablas Principales:**
 
