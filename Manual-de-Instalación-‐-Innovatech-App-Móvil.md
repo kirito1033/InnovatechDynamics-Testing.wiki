@@ -281,7 +281,7 @@ Para asegurarte de que todo funciona correctamente:
 - ☐ Puedes ver tu información de perfil
 - ☐ Las imágenes e íconos cargan correctamente
 
-Si todos los puntos anteriores funcionan, **¡la instalación fue exitosa!** 🎉
+Si todos los puntos anteriores funcionan, **¡la instalación fue exitosa!** 
 
 ---
 
