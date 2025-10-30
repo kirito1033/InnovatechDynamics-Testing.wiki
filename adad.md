@@ -187,10 +187,24 @@ El sistema implementa una **arquitectura híbrida** que combina los siguientes p
 
 
 **Patrón MVC (Model-View-Controller):**
-- Aplicación web desarrollada con CodeIgniter 4
-- Modelos para interacción con base de datos
-- Vistas desarrolladas con Flutter Web
-- Controladores para lógica de presentación y coordinación
+
+- **Usuario a Vista:** El usuario interacciona con la interfaz mediante clicks, formularios o acciones en la aplicación web desarrollada con Flutter Web.​​
+
+- **Vista a Controlador:** La vista envía la solicitud al controlador de CodeIgniter 4, que actúa como intermediario entre la vista y el modelo.​
+
+- **Controlador a Modelo:** El controlador procesa la solicitud y determina qué operación de datos necesita ejecutar, invocando los métodos apropiados del modelo.​
+
+- **Modelo a Base de Datos:** El modelo ejecuta consultas SQL para interactuar con la base de datos MySQL, ya sea para recuperar, insertar, actualizar o eliminar información.​
+
+- **Base de Datos a Modelo:** La base de datos retorna los resultados de las consultas al modelo.​
+
+- **Modelo a Controlador:** El modelo procesa los datos aplicando las reglas de negocio y retorna los resultados al controlador.​
+
+- **Controlador a Vista:** El controlador prepara los datos recibidos del modelo y los envía a la vista para su presentación.​
+
+- **Vista a Usuario:** La vista renderiza la interfaz actualizada con los datos procesados, mostrando el resultado al usuario en formato HTML mediante Flutter Web.
+
+<img width="901" height="861" alt="Diagrama sin título drawio (8)" src="https://github.com/user-attachments/assets/5e90b661-4449-4e08-a9a5-f33c90e226d9" />
 
 #### Patrones de Diseño Implementados
 
