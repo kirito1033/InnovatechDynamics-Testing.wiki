@@ -526,17 +526,7 @@ Esta perspectiva describe la organización física de los componentes del sistem
 
 #### Diagrama de Despliegue
 
-```
-[ESPACIO PARA DIAGRAMA DE DESPLIEGUE]
-
-Incluir diagrama UML de despliegue que muestre:
-- Nodos de hardware (servidores físicos/virtuales)
-- Componentes de software en cada nodo
-- Protocolos de comunicación (HTTPS, MySQL, etc.)
-- Relaciones entre nodos
-- Servicios externos (Factus, PayU)
-- Clientes (navegadores web, apps móviles)
-```
+<img width="1700" height="1318" alt="Diagrama de Despliegue Innovatech drawio" src="https://github.com/user-attachments/assets/07a13c33-e769-46d0-afd7-fd587ce51279" />
 
 #### Arquitectura de Componentes
 
