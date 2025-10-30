@@ -526,7 +526,7 @@ Esta perspectiva describe la organización física de los componentes del sistem
 
 #### Diagrama de Despliegue
 
-<img width="1500" height="1018" alt="Diagrama de Despliegue Innovatech drawio" src="https://github.com/user-attachments/assets/07a13c33-e769-46d0-afd7-fd587ce51279" />
+<img width="1500" height="900" alt="Diagrama de Despliegue Innovatech drawio" src="https://github.com/user-attachments/assets/07a13c33-e769-46d0-afd7-fd587ce51279" />
 
 #### Arquitectura de Componentes
 
