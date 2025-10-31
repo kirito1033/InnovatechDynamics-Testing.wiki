@@ -1,3 +1,5 @@
+
+
 # Documento de Arquitectura del Sistema (DAS)
 
 **Título del Proyecto:** Plataforma en línea para ventas y gestión de inventario - Inovatech Dynamics
@@ -1327,17 +1329,8 @@ Archivo principal que inicializa la aplicación:
 14. **audit_logs:** Logs de auditoría
 
 #### Diagrama de Componentes Técnicos
-
 ```
-[ESPACIO PARA DIAGRAMA DE COMPONENTES]
-
-Incluir diagrama UML de componentes que muestre:
-- Componentes principales (Web App, Mobile App, API, Database)
-- Subcomponentes de cada módulo
-- Interfaces entre componentes
-- Dependencias y comunicación
-- Librerías externas utilizadas
-```
+Diagrama en construccion
 
 ---
 
