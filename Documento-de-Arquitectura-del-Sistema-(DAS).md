@@ -18,28 +18,34 @@
 
 ## Tabla de Contenido
 
-1. Introducción
-2. Problema
-3. Solución Propuesta
-4. Objetivos
-   - 4.1. Objetivo general
-   - 4.2. Objetivos específicos
-5. Propuesta Arquitectónica
-   - 5.1. Definición y Estilo de la Arquitectura
-   - 5.2. Perspectiva Lógica (Vista de Casos de Uso)
-   - 5.3. Perspectiva del Desarrollo (Despliegue e Implementación)
-   - 5.4. Requisitos de Calidad
-   - 5.5. Vista de Integración con APIs Externas
-6. Definiciones Técnicas
-   - 6.1. Lenguajes de Programación y Frameworks
-   - 6.2. Lenguaje de Programación de Base de Datos
-   - 6.3. Extensiones y Librerías Requeridas
-   - 6.4. Integraciones Externas
-7. Requisitos de Hardware y Despliegue
-8. Consideraciones
-9. Anexos
-   - 9.1. Glosario de Términos
-   - 9.2. Referencias
+- [0. Historial de Versiones](#0-historial-de-versiones)
+- [1. Introducción](#1-introducción)
+- [2. Problema](#2-problema)
+- [3. Solución Propuesta](#3-solución-propuesta)
+  - [3.1. Aplicación Web (MVC - CodeIgniter 4)](#31-aplicación-web-mvc---codeigniter-4)
+  - [3.2. Aplicación Móvil (Flutter)](#32-aplicación-móvil-flutter)
+  - [3.3. API Backend (Node.js)](#33-api-backend-nodejs)
+  - [3.4. Integraciones Externas](#34-integraciones-externas)
+  - [3.5. Beneficios Generales del Sistema](#35-beneficios-generales-del-sistema)
+- [4. Objetivos](#4-objetivos)
+  - [4.1. Objetivo General](#41-objetivo-general)
+  - [4.2. Objetivos Específicos](#42-objetivos-específicos)
+- [5. Propuesta Arquitectónica](#5-propuesta-arquitectónica)
+  - [5.1. Definición y Estilo de la Arquitectura](#51-definición-y-estilo-de-la-arquitectura)
+  - [5.2. Perspectiva Lógica (Vista de Casos de Uso)](#52-perspectiva-lógica-vista-de-casos-de-uso)
+  - [5.3. Perspectiva del Desarrollo (Despliegue e Implementación)](#53-perspectiva-del-desarrollo-despliegue-e-implementación)
+  - [5.4. Requisitos de Calidad](#54-requisitos-de-calidad)
+  - [5.5. Vista de Integración con APIs Externas](#55-vista-de-integración-con-apis-externas)
+- [6. Definiciones Técnicas](#6-definiciones-técnicas)
+  - [6.1. Lenguajes de Programación y Frameworks](#61-lenguajes-de-programación-y-frameworks)
+  - [6.2. Lenguaje de Programación de Base de Datos](#62-lenguaje-de-programación-de-base-de-datos)
+  - [6.3. Extensiones y Librerías Requeridas](#63-extensiones-y-librerías-requeridas)
+  - [6.4. Integraciones Externas](#64-integraciones-externas)
+- [7. Requisitos de Hardware y Despliegue](#7-requisitos-de-hardware-y-despliegue)
+- [8. Consideraciones](#8-consideraciones)
+- [9. Anexos](#9-anexos)
+  - [9.1. Glosario de Términos](#91-glosario-de-términos)
+  - [9.2. Referencias](#92-referencias)
 
 ---
 
