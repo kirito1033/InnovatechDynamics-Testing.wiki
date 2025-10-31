@@ -2672,12 +2672,6 @@ A continuación se listan los diagramas que deben ser incluidos en este document
 
 ---
 
-**Notas Importantes:**
-
-- Este documento debe ser revisado y actualizado periódicamente según evolucione el proyecto
-- Los diagramas indicados deben ser creados usando herramientas apropiadas (Lucidchart, Draw.io, PlantUML, etc.)
-- Se recomienda versionar este documento junto con el código fuente del proyecto
-- Las secciones marcadas como "[ESPACIO PARA DIAGRAMA]" deben ser completadas con los diagramas correspondientes
 
 **Aprobaciones:**
 
