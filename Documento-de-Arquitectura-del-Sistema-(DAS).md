@@ -1,7 +1,3 @@
-
-
-# Documento de Arquitectura del Sistema (DAS)
-
 **Título del Proyecto:** Plataforma en línea para ventas y gestión de inventario - Inovatech Dynamics
 
 **Versión:** 1.0
