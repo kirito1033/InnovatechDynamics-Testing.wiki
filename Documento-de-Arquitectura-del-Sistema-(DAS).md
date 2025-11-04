@@ -1555,7 +1555,7 @@ Factus es un sistema de facturación electrónica certificado por la DIAN (Direc
    - Descarga de documentos de notas crédito
 
 **Flujo de Integración Web:**
-<img width="1400" height="2000" alt="Untitled diagram-2025-11-04-181109" src="https://github.com/user-attachments/assets/9ff28c92-a54e-413b-b344-bc3e6de1ccdb" />
+<img width="3000" height="2000" alt="Untitled diagram-2025-11-04-181109" src="https://github.com/user-attachments/assets/9ff28c92-a54e-413b-b344-bc3e6de1ccdb" />
 
 **Flujo de Integración Movil:**
 
