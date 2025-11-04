@@ -236,9 +236,96 @@ docker system prune -a
 
 ## **Paso 7: Crear tu Primera Aplicación con Docker**
 
-### **7.1 Crear un Dockerfile**
+## **Paso 1: Crear la estructura del proyecto**
 
-Crea un archivo llamado `Dockerfile` (sin extensión) en tu proyecto:
+Abre una terminal (PowerShell, CMD o tu distribución de Linux en WSL)
+
+Crea una carpeta para tu proyecto y entra en ella:
+
+```bash
+mkdir mi-primera-app-docker
+cd mi-primera-app-docker
+```
+
+---
+
+## **Paso 2: Crear la aplicación Node.js**
+
+### **2.1 Inicializar el proyecto Node.js**
+
+Ejecuta el siguiente comando para crear el archivo `package.json`:
+
+```bash
+npm init -y
+```
+
+Esto creará un archivo `package.json` con la configuración básica.
+
+### **2.2 Instalar Express (framework web)**
+
+Instala Express para crear un servidor web simple:
+
+```bash
+npm install express
+```
+
+Esto creará la carpeta `node_modules` y el archivo `package-lock.json`.
+
+### **2.3 Crear el archivo principal `index.js`**
+
+Crea un archivo llamado `index.js` en la raíz del proyecto con el siguiente contenido:
+
+```javascript
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+// Ruta principal
+app.get('/', (req, res) => {
+  res.send('¡Hola desde Docker! 🐳');
+});
+
+// Ruta adicional
+app.get('/api/info', (req, res) => {
+  res.json({
+    mensaje: 'Mi primera aplicación con Docker',
+    version: '1.0.0',
+    fecha: new Date()
+  });
+});
+
+// Iniciar servidor
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+});
+```
+
+**Guarda el archivo.**
+
+---
+
+## **Paso 3: Crear el archivo `.dockerignore`**
+
+Este archivo le dice a Docker qué archivos **NO** copiar al contenedor (similar a `.gitignore`).
+
+Crea un archivo llamado `.dockerignore` en la raíz del proyecto con este contenido:
+
+```
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+README.md
+```
+
+Esto evita copiar archivos innecesarios como `node_modules` (que se instalarán dentro del contenedor).
+
+---
+
+## **Paso 4: Crear el Dockerfile**
+
+Crea un archivo llamado `Dockerfile` (sin extensión, exactamente con ese nombre) en la raíz del proyecto:
 
 ```dockerfile
 # Usar una imagen base de Node.js
@@ -263,62 +350,251 @@ EXPOSE 3000
 CMD ["node", "index.js"]
 ```
 
-### **7.2 Construir la imagen**
+### **Explicación línea por línea:**
+
+- `FROM node:18-alpine`: Usa una imagen base de Node.js versión 18 (Alpine es una versión ligera de Linux)
+- `WORKDIR /app`: Crea y establece `/app` como directorio de trabajo dentro del contenedor
+- `COPY package*.json ./`: Copia `package.json` y `package-lock.json` al contenedor
+- `RUN npm install`: Instala las dependencias de Node.js dentro del contenedor
+- `COPY . .`: Copia todo el código restante al contenedor
+- `EXPOSE 3000`: Informa que el contenedor escuchará en el puerto 3000
+- `CMD ["node", "index.js"]`: Comando que se ejecuta cuando inicia el contenedor
+
+---
+
+## **Paso 5: Verificar la estructura del proyecto**
+
+Tu proyecto debería tener esta estructura:
+
+```
+mi-primera-app-docker/
+├── node_modules/
+├── .dockerignore
+├── Dockerfile
+├── index.js
+├── package.json
+└── package-lock.json
+```
+
+---
+
+## **Paso 6: Construir la imagen Docker**
+
+Ahora construye la imagen Docker con el siguiente comando (asegúrate de estar en la carpeta del proyecto):
 
 ```bash
 docker build -t mi-aplicacion:v1 .
 ```
 
-### **7.3 Ejecutar el contenedor**
+### **Explicación:**
+
+- `docker build`: Comando para construir una imagen
+- `-t mi-aplicacion:v1`: Asigna un nombre (`mi-aplicacion`) y una etiqueta de versión (`v1`) a la imagen
+- `.`: Indica que el Dockerfile está en el directorio actual
+
+### **Salida esperada:**
+
+Verás algo como esto mientras Docker construye la imagen:
+
+```
+[+] Building 15.3s (10/10) FINISHED
+ => [internal] load build definition from Dockerfile
+ => => transferring dockerfile: 298B
+ => [internal] load .dockerignore
+ => [1/5] FROM docker.io/library/node:18-alpine
+ => [2/5] WORKDIR /app
+ => [3/5] COPY package*.json ./
+ => [4/5] RUN npm install
+ => [5/5] COPY . .
+ => exporting to image
+ => => naming to docker.io/library/mi-aplicacion:v1
+```
+
+### **Verificar que la imagen se creó:**
+
+```bash
+docker images
+```
+
+Deberías ver tu imagen `mi-aplicacion` en la lista.
+
+---
+
+## **Paso 7: Ejecutar el contenedor**
+
+Ahora ejecuta el contenedor basado en la imagen que acabas de crear:
 
 ```bash
 docker run -d -p 3000:3000 --name mi-app mi-aplicacion:v1
 ```
 
-Ahora tu aplicación estará disponible en `http://localhost:3000`.
+### **Explicación:**
+
+- `docker run`: Crea y ejecuta un contenedor
+- `-d`: Ejecuta el contenedor en segundo plano (modo "detached")
+- `-p 3000:3000`: Mapea el puerto 3000 de tu computadora al puerto 3000 del contenedor
+- `--name mi-app`: Asigna el nombre "mi-app" al contenedor
+- `mi-aplicacion:v1`: Usa la imagen que creaste
+
+### **Salida esperada:**
+
+Verás un ID largo del contenedor, algo como:
+
+```
+a7f8d9e6c4b3a1f2e8d7c6b5a4f3e2d1
+```
+
+### **Verificar que el contenedor está corriendo:**
+
+```bash
+docker ps
+```
+
+Deberías ver algo como:
+
+```
+CONTAINER ID   IMAGE              COMMAND           STATUS         PORTS                    NAMES
+a7f8d9e6c4b3   mi-aplicacion:v1   "node index.js"   Up 5 seconds   0.0.0.0:3000->3000/tcp   mi-app
+```
 
 ---
 
-## **Paso 8: Usar Docker Compose (Multi-contenedores)**
+## **Paso 8: Probar la aplicación**
 
-Docker Compose permite gestionar múltiples contenedores. Crea un archivo `docker-compose.yml`:
+Abre tu navegador y ve a:
 
-```yaml
-version: '3.8'
-services:
-  web:
-    image: nginx
-    ports:
-      - "8080:80"
-  
-  db:
-    image: mysql:8
-    environment:
-      MYSQL_ROOT_PASSWORD: ejemplo
-      MYSQL_DATABASE: miapp
-    volumes:
-      - db-data:/var/lib/mysql
-
-volumes:
-  db-data:
+```
+http://localhost:3000
 ```
 
-### **Comandos de Docker Compose**
+Deberías ver el mensaje: **"¡Hola desde Docker! 🐳"**
+
+También prueba la ruta de la API:
+
+```
+http://localhost:3000/api/info
+```
+
+Verás una respuesta JSON con información de tu aplicación.
+
+---
+
+## **Paso 9: Ver los logs del contenedor**
+
+Para ver los logs de tu aplicación:
 
 ```bash
-# Iniciar todos los servicios
-docker compose up -d
-
-# Detener todos los servicios
-docker compose down
-
-# Ver logs
-docker compose logs
-
-# Reconstruir servicios
-docker compose up --build
+docker logs mi-app
 ```
 
+Deberías ver:
+
+```
+Servidor corriendo en http://localhost:3000
+```
+
+---
+
+## **Paso 10: Administrar el contenedor**
+
+### **Detener el contenedor:**
+
+```bash
+docker stop mi-app
+```
+
+### **Iniciar el contenedor nuevamente:**
+
+```bash
+docker start mi-app
+```
+
+### **Reiniciar el contenedor:**
+
+```bash
+docker restart mi-app
+```
+
+### **Eliminar el contenedor (debe estar detenido):**
+
+```bash
+docker stop mi-app
+docker rm mi-app
+```
+
+### **Eliminar la imagen:**
+
+```bash
+docker rmi mi-aplicacion:v1
+```
+
+---
+
+## **Paso 11 (Opcional): Ejecutar el contenedor en modo interactivo**
+
+Si quieres ver los logs en tiempo real, ejecuta el contenedor sin `-d`:
+
+```bash
+docker run -p 3000:3000 --name mi-app-interactivo mi-aplicacion:v1
+```
+
+Verás los logs directamente en la terminal. Presiona `Ctrl + C` para detenerlo.
+
+---
+
+## **Paso 12 (Opcional): Acceder al contenedor**
+
+Si quieres explorar dentro del contenedor:
+
+```bash
+docker exec -it mi-app sh
+```
+
+Esto te dará acceso a la shell del contenedor. Puedes explorar los archivos:
+
+```bash
+ls
+cat index.js
+exit
+```
+
+---
+
+## **Resumen de comandos en orden**
+
+```bash
+# 1. Crear carpeta del proyecto
+mkdir mi-primera-app-docker
+cd mi-primera-app-docker
+
+# 2. Inicializar Node.js
+npm init -y
+npm install express
+
+# 3. Crear archivos index.js, Dockerfile y .dockerignore
+# (usando tu editor de código)
+
+# 4. Construir la imagen
+docker build -t mi-aplicacion:v1 .
+
+# 5. Ejecutar el contenedor
+docker run -d -p 3000:3000 --name mi-app mi-aplicacion:v1
+
+# 6. Ver contenedores en ejecución
+docker ps
+
+# 7. Ver logs
+docker logs mi-app
+
+# 8. Detener contenedor
+docker stop mi-app
+
+# 9. Eliminar contenedor
+docker rm mi-app
+
+# 10. Eliminar imagen
+docker rmi mi-aplicacion:v1
+```
 ---
 
 ## **Solución de Problemas Comunes**
