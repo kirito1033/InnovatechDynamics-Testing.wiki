@@ -1559,7 +1559,7 @@ Factus es un sistema de facturación electrónica certificado por la DIAN (Direc
 
 **Flujo de Integración Movil:**
 
-<img width="1400" height="2000" alt="Untitled diagram-2025-11-04-182017" src="https://github.com/user-attachments/assets/39c338e0-2777-4df1-83c9-9a9fc7d9a871" />
+<img width="2000" height="1000" alt="Untitled diagram-2025-11-04-182017" src="https://github.com/user-attachments/assets/39c338e0-2777-4df1-83c9-9a9fc7d9a871" />
 
 #### Integración con API PayU
 
