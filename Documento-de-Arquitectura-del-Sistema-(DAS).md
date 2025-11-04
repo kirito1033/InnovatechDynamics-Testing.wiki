@@ -267,6 +267,36 @@ La API RESTful Node.js implementa el patrón API Gateway actuando como punto ún
 
 <img width="1000" height="988" alt="Diagrama sin título drawio (9)" src="https://github.com/user-attachments/assets/76851841-d5b5-43a8-a01f-8df938e7a9f0" />
 
+
+**Arquitectura de Contenedores (Container-Based Architecture):**
+
+El sistema se distribuye en contenedores Docker independientes que encapsulan cada componente con sus dependencias específicas, conectándose a servicios externos según necesidad:
+
+**Contenedores Docker:**
+
+- **Contenedor Web:** Apache/Nginx + CodeIgniter 4 + PHP 8.0
+- **Contenedor API:** Node.js 18 LTS + Express + Dependencias NPM
+- **Contenedor Redis (opcional):** Caché distribuido para sesiones y datos frecuentes
+
+**Servicios Externos:**
+
+- **Servidor de Base de Datos MySQL:** Servidor dedicado externo con MySQL 8.0+ (no contenedorizado)
+  - Separación física permite mayor rendimiento y capacidad de almacenamiento
+  - Administración independiente de respaldos y alta disponibilidad
+  - Acceso mediante red privada desde contenedores
+
+**Beneficios de esta arquitectura híbrida:**
+
+- **Portabilidad:** Los contenedores de aplicación se ejecutan consistentemente en cualquier entorno (desarrollo, staging, producción)
+- **Aislamiento:** Cada servicio de aplicación opera independientemente sin conflictos de dependencias
+- **Escalabilidad:** Contenedores web y API escalan horizontalmente sin afectar base de datos
+- **Despliegue rápido:** Imágenes pre-construidas aceleran implementaciones y rollbacks de aplicaciones
+- **Versionamiento:** Control preciso de versiones de dependencias por contenedor
+- **Rendimiento de DB:** Base de datos dedicada optimizada sin overhead de contenedorización
+- **Persistencia garantizada:** Datos críticos almacenados en servidor dedicado con estrategias de respaldo empresariales
+
+<img width="1250" height="550" alt="1_09i6gCc0tBhSsXToKA7Cnw" src="https://github.com/user-attachments/assets/559ed4ce-956d-4aa6-a3a3-c60d3083837d" />
+
 ---
 
 ### 5.2. Perspectiva Lógica (Vista de Casos de Uso)
@@ -586,6 +616,79 @@ Esta perspectiva describe la organización física de los componentes del sistem
 #### Diagrama de Despliegue
 
 <img width="1500" height="900" alt="Diagrama de Despliegue Innovatech drawio" src="https://github.com/user-attachments/assets/07a13c33-e769-46d0-afd7-fd587ce51279" />
+
+### Arquitectura de Despliegue con Docker
+
+**Servidor de Aplicaciones (Contenedores Docker):**
+- Sistema Operativo: Ubuntu Server 22.04 LTS
+- Docker Engine: 24.0+
+- Docker Compose: 2.20+
+- Red privada con acceso al servidor de base de datos
+
+**Contenedores Docker:**
+
+1. **Contenedor `innovatech-web`**
+   - Imagen base: `php:8.0-apache` o `nginx:alpine + php:8.0-fpm`
+   - Puerto expuesto: `80:80` o `443:443` (HTTPS)
+   - Volúmenes:
+     - `./app/web:/var/www/html` (código CodeIgniter)
+     - `./uploads:/var/www/html/writable/uploads` (persistencia de archivos)
+   - Variables de entorno:
+     - `DB_HOST=192.168.1.50` (IP del servidor MySQL externo)
+     - `DB_PORT=3306`
+     - `DB_NAME=innovatech_db`
+     - `DB_USER=${DB_USER}`
+     - `DB_PASSWORD=${DB_PASSWORD}`
+     - `API_URL=http://innovatech-api:3000`
+   - Red: `innovatech-network` (bridge interna) + acceso externo a DB
+
+2. **Contenedor `innovatech-api`**
+   - Imagen base: `node:18-alpine`
+   - Puerto expuesto: `3000:3000`
+   - Volúmenes:
+     - `./app/api:/usr/src/app` (código Node.js)
+     - `./logs:/usr/src/app/logs` (persistencia de logs)
+   - Variables de entorno:
+     - `DB_HOST=192.168.1.50` (IP del servidor MySQL externo)
+     - `DB_PORT=3306`
+     - `DB_NAME=innovatech_db`
+     - `DB_USER=${DB_USER}`
+     - `DB_PASSWORD=${DB_PASSWORD}`
+     - `JWT_SECRET=${JWT_SECRET}`
+     - `NODE_ENV=production`
+   - Red: `innovatech-network` + acceso externo a DB
+
+**Servidor de Base de Datos (Externo):**
+
+> [!IMPORTANT]
+> El servidor de base de datos es un servidor físico o virtual dedicado, independiente de los contenedores Docker.
+
+- **Ubicación:** Servidor dedicado (IP: 192.168.1.50 o dominio: db.innovatech.local)
+- **Sistema Operativo:** Ubuntu Server 22.04 LTS o similar
+- **DBMS:** MySQL 8.0+ instalado nativamente (no contenedorizado)
+- **Almacenamiento:** Disco SSD dedicado con particiones separadas
+- **Acceso:** Solo accesible desde red privada (firewall configurado)
+- **Puertos:** 3306 (solo acepta conexiones desde IPs de contenedores)
+- **Respaldos:** Sistema de respaldo automático independiente
+- **Alta disponibilidad (opcional):** Replicación maestro-esclavo
+
+**Configuración de Red:**
+
+- **Red Docker interna:** `innovatech-network` (172.18.0.0/16)
+  - Comunicación entre contenedores web y API
+- **Red privada corporativa:** `192.168.1.0/24`
+  - Acceso de contenedores al servidor MySQL externo
+  - Configurar rutas en Docker para permitir acceso a red externa
+- **Firewall del servidor MySQL:**
+  - Permitir solo IPs del servidor Docker (ej: 192.168.1.100)
+  - Bloquear acceso público a puerto 3306
+
+**Diagrama de Comunicación:**
+
+<img width="821" height="571" alt="Diagrama sin título drawio (10)" src="https://github.com/user-attachments/assets/c7d33c08-096d-4b1e-8427-bb16d9e1299e" />
+
+
+
 
 #### Arquitectura de Componentes
 
@@ -1329,11 +1432,6 @@ Archivo principal que inicializa la aplicación:
 12. **transactions:** Transacciones de pago
 13. **offers:** Ofertas y descuentos
 14. **audit_logs:** Logs de auditoría
-
-#### Diagrama de Componentes Técnicos
-```
-Diagrama en construccion
-```
 ---
 
 ### 5.4. Requisitos de Calidad
@@ -1986,78 +2084,45 @@ dev_dependencies:
 
 ## 7. Requisitos de Hardware y Despliegue
 
-Esta sección define los requisitos mínimos y recomendados de hardware para el despliegue del sistema en producción.
+**Servidor de Aplicaciones (Contenedores Docker):**
 
-### Servidor de Aplicaciones Web
+**Mínimo (Desarrollo/Pruebas):**
+- CPU: 2 vCPU
+- RAM: 4 GB
+- Disco: 30 GB SSD (sin base de datos)
+- Docker Engine 24.0+
+- Docker Compose 2.20+
+- Conectividad de red a servidor MySQL
 
-**Mínimo Requerido:**
+**Recomendado (Producción):**
+- CPU: 4 vCPU
+- RAM: 8 GB
+- Disco: 60 GB SSD
+- Docker Engine 24.0+
+- Docker Compose 2.20+
+- Red privada con baja latencia a servidor MySQL
 
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 2 vCPU o cores |
-| RAM | 4 GB |
-| Almacenamiento | 40 GB SSD |
-| Ancho de Banda | 1 TB/mes |
-| Sistema Operativo | Ubuntu Server 22.04 LTS o superior |
-| Software | Apache 2.4+ o Nginx 1.18+, PHP 8.0+ |
+**Servidor de Base de Datos MySQL (Dedicado):**
 
-**Recomendado para Producción:**
+**Mínimo:**
+- CPU: 2 vCPU
+- RAM: 4 GB
+- Disco: 100 GB SSD (solo datos)
+- MySQL 8.0+
 
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 4 vCPU o cores |
-| RAM | 8 GB |
-| Almacenamiento | 80 GB SSD |
-| Ancho de Banda | 3 TB/mes |
-| Sistema Operativo | Ubuntu Server 22.04 LTS |
-| Software | Nginx 1.20+, PHP 8.1+, SSL Certificate |
+**Recomendado (Producción):**
+- CPU: 4 vCPU
+- RAM: 8 GB
+- Disco: 250 GB SSD NVMe
+- MySQL 8.0+
+- RAID 10 para redundancia
 
-### Servidor API Backend (Node.js)
+**Alta Disponibilidad:**
+- Servidor primario + réplica de solo lectura
+- 4 vCPU, 16 GB RAM c/u
+- 500 GB SSD c/u
+- Sincronización automática
 
-**Mínimo Requerido:**
-
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 2 vCPU o cores |
-| RAM | 2 GB |
-| Almacenamiento | 20 GB SSD |
-| Ancho de Banda | 1 TB/mes |
-| Sistema Operativo | Ubuntu Server 22.04 LTS |
-| Software | Node.js 18 LTS, PM2 |
-
-**Recomendado para Producción:**
-
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 4 vCPU o cores |
-| RAM | 4 GB |
-| Almacenamiento | 40 GB SSD |
-| Ancho de Banda | 2 TB/mes |
-| Sistema Operativo | Ubuntu Server 22.04 LTS |
-| Software | Node.js 18 LTS, PM2, SSL Certificate |
-
-### Servidor de Base de Datos
-
-**Mínimo Requerido:**
-
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 2 vCPU o cores |
-| RAM | 4 GB |
-| Almacenamiento | 50 GB SSD |
-| Sistema Operativo | Ubuntu Server 22.04 LTS |
-| Software | MySQL 8.0+ |
-
-**Recomendado para Producción:**
-
-| Componente | Especificación |
-|------------|----------------|
-| CPU | 4 vCPU o cores |
-| RAM | 8 GB |
-| Almacenamiento | 100 GB SSD (con espacio para crecimiento) |
-| Sistema Operativo | Ubuntu Server 22.04 LTS |
-| Software | MySQL 8.0+, phpMyAdmin (opcional) |
-| Backup | Almacenamiento adicional para respaldos: 100 GB |
 
 **Configuración MySQL Recomendada:**
 ```ini
@@ -2068,130 +2133,570 @@ innodb_log_file_size = 512M
 query_cache_size = 64M
 ```
 
-### Arquitectura de Despliegue Recomendada
+## 1. Infraestructura de Servidores
 
-**Opción 1: Servidor Único (Startups / Bajo Tráfico)**
-- Un único servidor VPS que hospede:
-  - Aplicación Web (CodeIgniter + Flutter Web)
-  - API Backend (Node.js)
-  - Base de Datos (MySQL)
-- **Especificaciones Mínimas:** 4 vCPU, 8 GB RAM, 120 GB SSD
-- **Costo estimado:** $20-40 USD/mes
+### Servidor de Aplicaciones (Docker Host)
 
-**Opción 2: Servidores Separados (Producción)**
-- Servidor Web: 2 vCPU, 4 GB RAM, 40 GB SSD
-- Servidor API: 2 vCPU, 2 GB RAM, 20 GB SSD
-- Servidor BD: 2 vCPU, 4 GB RAM, 50 GB SSD
-- **Costo estimado:** $40-80 USD/mes
+```
+Especificaciones Hardware
+├── CPU: 4 vCPU
+├── RAM: 8 GB
+├── Disco: 60 GB SSD NVMe
+├── Ancho de banda: 4 TB/mes
+└── IP: Pública estática + Privada (red corporativa)
+```
 
-**Opción 3: Alta Disponibilidad (Escalabilidad)**
-- Balanceador de Carga
-- Múltiples instancias de servidor web (2+)
-- Múltiples instancias de servidor API (2+)
-- Servidor BD con réplica de lectura
-- Almacenamiento en la nube para archivos
-- CDN para assets estáticos
-- **Costo estimado:** $150-300 USD/mes
+**Sistema Operativo:**
+- Ubuntu Server 22.04 LTS (LTS = Long Term Support hasta 2032)
+- Kernel mínimo: 5.4+
+- Actualizado a últimos parches de seguridad
 
-### Requisitos de Red
+**Software Base:**
+- Docker Engine: 24.0+
+- Docker Compose: 2.20+
+- Curl: para verificar servicios
+- Git: para control de versiones
 
-**Conectividad:**
-- Conexión a Internet estable
-- IP pública estática (recomendada)
-- Certificado SSL/TLS (Let's Encrypt gratuito o comercial)
-- Dominio registrado
+### Servidor de Base de Datos (Dedicado)
 
-**Puertos Abiertos:**
-- Puerto 80 (HTTP) - para redirección a HTTPS
-- Puerto 443 (HTTPS) - tráfico web seguro
-- Puerto 3306 (MySQL) - solo accesible internamente o por IP específica
-- Puerto 3000 o similar (Node.js API) - proxy inverso mediante Nginx
-- Puerto 22 (SSH) - administración del servidor
+```
+Especificaciones Hardware
+├── CPU: 4 vCPU
+├── RAM: 8 GB (4GB para MySQL, 4GB para SO y buffer)
+├── Disco: 250 GB SSD NVMe (RAID 10 recomendado)
+├── Ancho de banda: 2 TB/mes
+└── IP: Privada en red corporativa (NO pública)
+```
 
-**Seguridad de Red:**
-- Firewall configurado (UFW, iptables)
-- Reglas de acceso restringidas
-- VPN para acceso administrativo (recomendado)
-- Monitoreo de intentos de intrusión
+**Sistema Operativo:**
+- Ubuntu Server 22.04 LTS
+- Kernel optimizado para base de datos
 
-### Requisitos de Clientes
+**Software Base:**
+- MySQL 8.0.35+ (instalación nativa, NO contenedor)
+- mysqldump (respaldos)
+- mysql-client (herramientas)
 
-**Aplicación Web (Navegadores):**
+---
 
-**Navegadores Soportados:**
-- Google Chrome 90+
-- Mozilla Firefox 88+
-- Safari 14+
-- Microsoft Edge 90+
+## 2. Contenedores Docker (Servidor de Aplicaciones)
 
-**Requisitos del Cliente:**
-- Conexión a Internet (mínimo 1 Mbps)
-- Navegador actualizado con JavaScript habilitado
-- Resolución mínima: 1280x720 (recomendado: 1920x1080)
+### Contenedor Web (innovatech-web)
 
-**Aplicación Móvil:**
+**Imagen Base:** `php:8.0-apache` o `nginx:1.24-alpine + php:8.0-fpm`
 
-**Android:**
-- Versión mínima: Android 5.0 (API 21)
-- Versión recomendada: Android 9.0+ (API 28+)
-- RAM: 2 GB mínimo
-- Almacenamiento: 100 MB libres
-- Conexión a Internet (WiFi o datos móviles)
+```
+Especificaciones
+├── Puertos: 80 (HTTP), 443 (HTTPS)
+├── CPU Limit: 1.5 cores
+├── Memory Limit: 2 GB
+├── Volúmenes:
+│   ├── ./web:/var/www/html (código)
+│   └── uploads:/var/www/html/writable/uploads
+├── Extensiones PHP:
+│   ├── mysqli, pdo_mysql
+│   ├── intl, gd, zip
+│   └── opcache
+└── Variables de Entorno:
+    ├── DB_HOST=192.168.1.50
+    ├── DB_PORT=3306
+    ├── API_URL=http://innovatech-api:3000
+    └── CI_ENVIRONMENT=production
+```
 
-**iOS:**
-- Versión mínima: iOS 11.0
-- Versión recomendada: iOS 14.0+
-- RAM: 2 GB mínimo
-- Almacenamiento: 100 MB libres
-- Conexión a Internet (WiFi o datos móviles)
+### Contenedor API (innovatech-api)
 
-### Proveedores de Hosting Recomendados
+**Imagen Base:** `node:18-alpine`
 
-**Opciones en Colombia:**
-- **Hostinger Colombia**
-- **Hosting Colombia**
-- **SiteGround**
+```
+Especificaciones
+├── Puertos: 3000
+├── CPU Limit: 2 cores
+├── Memory Limit: 3 GB
+├── Volúmenes:
+│   ├── ./api:/usr/src/app (código)
+│   └── logs:/usr/src/app/logs
+├── Dependencias NPM:
+│   ├── express 4.18
+│   ├── sequelize 6.35
+│   ├── mysql2 3.6
+│   ├── jsonwebtoken 9.0
+│   ├── bcryptjs 2.4
+│   ├── helmet 7.1
+│   ├── cors 2.8
+│   ├── dotenv 16.3
+│   ├── axios 1.6
+│   ├── winston 3.11
+│   └── morgan 1.10
+└── Variables de Entorno:
+    ├── NODE_ENV=production
+    ├── DB_HOST=192.168.1.50
+    ├── JWT_SECRET=***
+    ├── JWT_EXPIRES_IN=1h
+    └── API_FACTUS_KEY=***
+```
 
-**Opciones Internacionales:**
-- **DigitalOcean:** VPS escalables, buena relación calidad-precio
-- **AWS (Amazon Web Services):** Escalabilidad empresarial, múltiples servicios
-- **Google Cloud Platform:** Infraestructura global, integración con Firebase
-- **Linode:** VPS económicos, buen rendimiento
-- **Vultr:** VPS con ubicaciones globales
+### Contenedor Redis (innovatech-redis) - OPCIONAL
 
-**Consideraciones para Selección:**
-- Ubicación del servidor (latencia para usuarios colombianos)
-- Costo mensual ajustado al presupuesto
-- Escalabilidad (facilidad para aumentar recursos)
-- Soporte técnico en español
-- SLA (Service Level Agreement) de uptime
-- Facilidad de respaldos
-- Panel de control (cPanel, Plesk, custom)
+**Imagen Base:** `redis:7-alpine`
 
-### Software de Servidor Adicional
+```
+Especificaciones
+├── Puertos: 6379 (solo interno)
+├── CPU Limit: 0.5 cores
+├── Memory Limit: 1 GB
+├── Volumen: redis-data:/data
+├── Configuración:
+│   ├── maxmemory 512mb
+│   ├── maxmemory-policy allkeys-lru
+│   └── save 60 1000
+└── Uso:
+    ├── Caché de sesiones
+    ├── Caché de consultas
+    └── Rate limiting
+```
 
-**Servidor Web:**
-- **Nginx:** Proxy inverso, balanceador de carga, servidor estático
-- **Apache:** Alternativa a Nginx (con mod_rewrite)
+---
 
-**Gestión de Procesos:**
-- **PM2:** Gestor de procesos Node.js
-- **Supervisor:** Alternativa para gestión de procesos
+## 3. Red y Conectividad
 
-**Monitoreo:**
-- **Netdata:** Monitoreo en tiempo real
-- **Prometheus + Grafana:** Métricas y dashboards (avanzado)
-- **New Relic / DataDog:** Soluciones comerciales (opcional)
+### Red Interna Docker
 
-**Seguridad:**
-- **Fail2Ban:** Protección contra ataques de fuerza bruta
-- **ModSecurity:** Web Application Firewall
-- **ClamAV:** Antivirus (opcional)
+```
+Red: innovatech-network (bridge)
+Subnet: 172.18.0.0/16
 
-**Respaldos:**
-- **Restic:** Respaldos incrementales eficientes
-- **Duplicity:** Respaldos encriptados
-- Scripts personalizados con cron para automatización
+Contenedores
+├── innovatech-web: 172.18.0.2:80
+├── innovatech-api: 172.18.0.3:3000
+└── innovatech-redis: 172.18.0.4:6379
+
+Comunicación: Solo por nombres DNS internos
+Ejemplo: http://innovatech-api:3000
+```
+
+### Red Privada Corporativa
+
+```
+Subnet: 192.168.1.0/24
+
+Servidores
+├── Servidor Docker: 192.168.1.100
+└── Servidor MySQL: 192.168.1.50
+
+Firewall MySQL
+├── ALLOW: 192.168.1.100:* → 192.168.1.50:3306
+└── DENY: Todo lo demás
+```
+
+### Puertos Abiertos al Público
+
+```
+80/TCP   → HTTP (redirige a HTTPS)
+443/TCP  → HTTPS (tráfico web seguro)
+22/TCP   → SSH (solo desde IPs administrativas)
+
+BLOQUEADOS:
+3306/TCP → MySQL (no exponer a internet)
+3000/TCP → Node.js API (detrás de proxy Nginx)
+6379/TCP → Redis (solo red interna)
+```
+
+---
+
+## 4. Base de Datos MySQL
+
+### Configuración Inicial
+
+```sql
+-- Crear base de datos
+CREATE DATABASE innovatech_db 
+CHARACTER SET utf8mb4 
+COLLATE utf8mb4_unicode_ci;
+
+-- Crear usuario con acceso SOLO desde servidor Docker
+CREATE USER 'innovatech_user'@'192.168.1.100' 
+IDENTIFIED BY 'secure_password_32_chars_minimum';
+
+-- Otorgar privilegios
+GRANT ALL PRIVILEGES ON innovatech_db.* 
+TO 'innovatech_user'@'192.168.1.100';
+
+-- NUNCA usar '%' (cualquier host) en producción
+-- NUNCA otorgar GRANT OPTION sin necesidad
+
+FLUSH PRIVILEGES;
+```
+
+### Configuración my.cnf
+
+```ini
+[mysqld]
+# Red
+bind-address = 192.168.1.50
+port = 3306
+skip-name-resolve = ON
+
+# Memoria
+max_connections = 200
+innodb_buffer_pool_size = 4G
+innodb_buffer_pool_instances = 4
+
+# Rendimiento
+max_allowed_packet = 256M
+default_storage_engine = InnoDB
+innodb_flush_log_at_trx_commit = 1
+
+# Logs
+slow_query_log = ON
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 2
+
+# Seguridad
+validate_password.policy = STRONG
+require_secure_transport = ON
+```
+
+### Respaldos Automatizados
+
+```bash
+# Script: /root/backup_mysql.sh
+#!/bin/bash
+
+DATE=$(date +%Y-%m-%d_%H-%M)
+BACKUP_DIR="/backups/mysql"
+RETENTION=30  # días
+
+# Respaldo completo
+mysqldump -u root -p$MYSQL_ROOT_PASSWORD \
+  --single-transaction \
+  --quick \
+  innovatech_db | gzip > $BACKUP_DIR/innovatech_$DATE.sql.gz
+
+# Eliminar respaldos antiguos (>30 días)
+find $BACKUP_DIR -name "*.sql.gz" -mtime +$RETENTION -delete
+
+# Sincronizar a S3 (opcional)
+aws s3 sync $BACKUP_DIR s3://innovatech-backups/
+```
+
+**Cron Schedule:**
+```
+# Respaldo completo diario a las 2 AM
+0 2 * * * /root/backup_mysql.sh
+
+# Respaldo incremental cada 6 horas
+0 */6 * * * /root/backup_incremental.sh
+```
+
+---
+
+## 5. Certificados SSL/TLS
+
+### Let's Encrypt (Gratuito)
+
+```bash
+# Instalar Certbot
+sudo apt install certbot python3-certbot-nginx
+
+# Obtener certificado
+sudo certbot certonly --nginx -d innovatech.com -d www.innovatech.com
+
+# Certificado generado en:
+# /etc/letsencrypt/live/innovatech.com/
+
+# Renovación automática
+sudo certbot renew --dry-run
+
+# Cron automático (ya está configurado)
+# Verifica diariamente y renueva si faltan <30 días
+```
+
+### Nginx SSL Configuration
+
+```nginx
+listen 443 ssl http2;
+server_name innovatech.com www.innovatech.com;
+
+ssl_certificate /etc/letsencrypt/live/innovatech.com/fullchain.pem;
+ssl_certificate_key /etc/letsencrypt/live/innovatech.com/privkey.pem;
+
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;
+
+# HSTS (obligar HTTPS)
+add_header Strict-Transport-Security "max-age=31536000" always;
+```
+
+---
+
+## 6. Firewall y Seguridad
+
+### Configuración UFW
+
+```bash
+# Reiniciar y resetear
+sudo ufw reset
+
+# Políticas por defecto
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# SSH desde IP específica
+sudo ufw allow from 203.0.113.0/24 to any port 22
+
+# HTTP y HTTPS (público)
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# MySQL desde Docker host
+sudo ufw allow from 192.168.1.100 to any port 3306
+
+# Activar
+sudo ufw enable
+
+# Verificar
+sudo ufw status verbose
+```
+
+### Fail2Ban (Anti-Fuerza Bruta)
+
+```bash
+# Instalar
+sudo apt install fail2ban
+
+# Configurar SSH
+sudo nano /etc/fail2ban/jail.local
+```
+
+```ini
+[DEFAULT]
+bantime = 3600
+findtime = 600
+maxretry = 5
+
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+```
+
+```bash
+# Aplicar cambios
+sudo systemctl restart fail2ban
+
+# Verificar
+sudo fail2ban-client status sshd
+```
+
+---
+
+## 7. Monitoreo y Logs
+
+### Netdata (Monitoreo en Tiempo Real)
+
+```bash
+# Instalar
+bash <(curl -Ss https://my-netdata.io/kickstart.sh)
+
+# Acceder
+# http://192.168.1.100:19999
+
+# Métricas disponibles
+# - CPU, RAM, Disco, Red
+# - Procesos
+# - Docker (si está instalado el plugin)
+```
+
+### Logs Centralizados
+
+**Aplicación Web (CodeIgniter):**
+- Ubicación: `/var/www/html/writable/logs/`
+- Acceso desde volumen: `logs:/var/www/html/writable/logs`
+
+**API Backend (Node.js):**
+- Framework: Winston
+- Ubicación: `/usr/src/app/logs/`
+- Acceso desde volumen: `logs:/usr/src/app/logs`
+
+**Nginx/Apache:**
+```bash
+# Ver logs en tiempo real
+tail -f /var/log/nginx/access.log
+tail -f /var/log/nginx/error.log
+```
+
+**MySQL:**
+```bash
+# Query log
+tail -f /var/log/mysql/slow.log
+```
+
+---
+
+## 8. Proveedores y Costos
+
+### Proveedor Recomendado: DigitalOcean
+
+| Componente | Plan | Costo Mensual |
+|------------|------|---------------|
+| Servidor Aplicaciones | Droplet 4GB | $24 USD |
+| Servidor Base de Datos | Droplet 8GB | $48 USD |
+| Dominio | Registrar | $12 USD/año (~$1/mes) |
+| SSL Certificate | Let's Encrypt | Gratis |
+| Backups (100GB) | Backblaze B2 | $0.50 USD |
+| **TOTAL MENSUAL** | | **$73.50 USD** |
+
+### Alternativas Válidas
+
+| Proveedor | Ventajas | Costo Aproximado |
+|-----------|----------|-----------------|
+| **Vultr** | 32 ubicaciones, mejor rendimiento | $48 USD/mes |
+| **Linode** | Excelente soporte, SSD rápidos | $56 USD/mes |
+| **Contabo** | Mejor precio/recurso | $20 USD/mes |
+| **AWS Lightsail** | Ecosistema AWS | $40-60 USD/mes |
+
+---
+
+## 9. Deployments y CI/CD
+
+### GitHub Actions (Automatizar Despliegues)
+
+```yaml
+# .github/workflows/deploy.yml
+
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Build Docker images
+        run: docker-compose build
+      
+      - name: Push to registry
+        run: docker-compose push
+      
+      - name: Deploy to server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /app
+            git pull origin main
+            docker-compose down
+            docker-compose up -d
+            docker-compose exec api npm run migrate
+```
+
+### Renovación Automática de Certificados
+
+```bash
+# Cron automático ya configurado en:
+# /etc/cron.d/certbot
+
+# Verificar
+sudo cat /etc/cron.d/certbot
+
+# Renovación manual si es necesario
+sudo certbot renew --force-renewal
+```
+
+---
+
+## 10. Checklist de Despliegue
+
+```
+PRE-DESPLIEGUE
+☐ Servidores aprovisionados (Docker host + MySQL)
+☐ Red privada creada entre servidores
+☐ Firewall configurado en ambos servidores
+☐ Dominio registrado y apuntando a servidor
+☐ SSH configurado con claves públicas
+☐ Variables de entorno (.env) preparadas
+
+DOCKER HOST
+☐ Ubuntu 22.04 LTS instalado
+☐ Docker Engine 24.0+ instalado
+☐ Docker Compose 2.20+ instalado
+☐ Nginx instalado como proxy inverso
+☐ Certbot instalado (SSL/TLS)
+
+SERVIDOR MYSQL
+☐ MySQL 8.0+ instalado nativamente
+☐ Base de datos creada
+☐ Usuario MySQL creado (restringido a IP)
+☐ my.cnf configurado
+☐ Script de respaldo creado
+☐ Cron de respaldo configurado
+
+DESPLIEGUE
+☐ Código descargado en servidor
+☐ Variables de entorno configuradas
+☐ docker-compose build
+☐ docker-compose up -d
+☐ Verificar contenedores corriendo
+☐ SSL/TLS configurado en Nginx
+☐ Firewall final verificado
+
+POST-DESPLIEGUE
+☐ Pruebas de conectividad (web, API)
+☐ Pruebas de base de datos
+☐ Respaldo manual de base de datos
+☐ Monitoreo (Netdata) accesible
+☐ Logs siendo capturados correctamente
+☐ Alertas configuradas
+```
+
+---
+
+## 11. Comandos Esenciales
+
+```bash
+# DOCKER
+docker-compose up -d              # Levantar servicios
+docker-compose down               # Detener servicios
+docker-compose logs -f            # Ver logs en tiempo real
+docker ps                         # Ver contenedores corriendo
+docker stats                      # Ver uso de recursos
+docker-compose exec api bash      # Entrar a contenedor
+
+# MYSQL
+mysql -h 192.168.1.50 -u innovatech_user -p    # Conectar
+SHOW DATABASES;                   # Ver bases de datos
+USE innovatech_db;                # Seleccionar BD
+SHOW TABLES;                      # Ver tablas
+mysqldump -u root -p innovatech_db > backup.sql  # Respaldar
+
+# NGINX
+sudo systemctl status nginx        # Ver estado
+sudo nginx -t                      # Probar configuración
+sudo systemctl reload nginx        # Recargar config
+sudo tail -f /var/log/nginx/error.log  # Ver errores
+
+# FIREWALL
+sudo ufw status                    # Ver reglas
+sudo ufw allow/deny PORT           # Agregar regla
+sudo ufw enable/disable            # Activar/desactivar
+
+# CERTIFICADOS
+sudo certbot certificates          # Ver certificados
+sudo certbot renew --dry-run       # Probar renovación
+```
+
+---
+
 
 ---
 
