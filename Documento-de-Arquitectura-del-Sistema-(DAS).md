@@ -18,6 +18,7 @@
 
 ## Tabla de Contenido
 
+
 - [0. Historial de Versiones](#0-historial-de-versiones)
 - [1. Introducción](#1-introducción)
 - [2. Problema](#2-problema)
@@ -41,11 +42,24 @@
   - [6.2. Lenguaje de Programación de Base de Datos](#62-lenguaje-de-programación-de-base-de-datos)
   - [6.3. Extensiones y Librerías Requeridas](#63-extensiones-y-librerías-requeridas)
   - [6.4. Integraciones Externas](#64-integraciones-externas)
+  - [6.5. Base de Datos (Modelo de Datos)](#65-base-de-datos-modelo-de-datos)
 - [7. Requisitos de Hardware y Despliegue](#7-requisitos-de-hardware-y-despliegue)
+  - [7.1. Especificaciones de Servidores](#71-especificaciones-de-servidores)
+  - [7.2. Contenedores Docker](#72-contenedores-docker)
+  - [7.3. Red y Conectividad](#73-red-y-conectividad)
+  - [7.4. Configuración MySQL](#74-configuración-mysql)
+  - [7.5. SSL/TLS (Let's Encrypt)](#75-ssltls-lets-encrypt)
+  - [7.6. Firewall UFW](#76-firewall-ufw)
+  - [7.7. Monitoreo](#77-monitoreo)
+  - [7.8. Proveedores y Costos](#78-proveedores-y-costos)
+  - [7.9. CI/CD (GitHub Actions)](#79-cicd-github-actions)
+  - [7.10. Checklist de Despliegue](#710-checklist-de-despliegue)
+  - [7.11. Comandos Esenciales](#711-comandos-esenciales)
 - [8. Consideraciones](#8-consideraciones)
 - [9. Anexos](#9-anexos)
   - [9.1. Glosario de Términos](#91-glosario-de-términos)
   - [9.2. Referencias](#92-referencias)
+
 
 ---
 
