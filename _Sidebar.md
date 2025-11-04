@@ -1,88 +1,49 @@
-# Innovatech Docs
+## Innovatech Docs
 
-Documentación completa del Sistema Innovatech Dynamics. Guía de referencia para arquitectura, planes de proyecto, testing, operaciones y métricas.
-
----
-
-## Inicio	
-
-- [Overview](Overview)
+### Inicio
+- [Overview](https://overview/)
 
 ---
 
-## Planes de Proyecto
-
-- [Plan de Implantación](PLAN-DE-IMPLANTACIÓN)
-- [Plan de Rollback](PLAN-DE-ROLLBACK)
-- [Plan de Migración de Datos](PLAN-DE-MIGRACIÓN-DE-DATOS)
-
----
-
-## Testing
-
-### Informes de Pruebas
-
-- [Informe de Pruebas Automatizadas](Informe-de-Pruebas-Automatizadas)
-- [Informe de Pruebas (Extenso)](Informe-de-Pruebas-Automatizadas---)
-- [Informe Detallado - Errores Detectados](Informe-de-Testing-Detallado-–-Errores-Detectados)
-- [Informe Final - Innovatech v1.0](Informe-de-Testing-Innovatech-v1.0)
-
-### Planes de Pruebas
-
-- [Plan de Pruebas Web](PLAN-DE-PRUEBAS-WEB)
-- [Plan de Pruebas Móvil](PLAN-DE-PRUEBAS-MOVIL)
-
-### Reportes Específicos
-
-- [Reporte Testing Plataforma](Reporte-detallado-de-testing-Plataforma)
-- [Retrospectiva Sprint 1](Retrospectiva-de-Calidad-Sprint-1-Innovatech)
+### Planes de Proyecto
+- [Plan de Implantación](https://xn--plan-de-implantacin-i5b/)
+- [Plan de Rollback](https://plan-de-rollback/)
+- [Plan de Migración de Datos](https://xn--plan-de-migracin-de-datos-4pc/)
 
 ---
 
-## Arquitectura
+### Testing
+#### Informes de Pruebas
+- [Informe de Pruebas Automatizadas](https://informe-de-pruebas-automatizadas/)
+- [Informe de Pruebas (Extenso)](https://xn--informe-de-pruebas-automatizadas----1q1v/)
+- [Informe Detallado - Errores](https://xn--informe-de-testing-detallado--errores-detectados-bm73a/)
+- [Informe Final - Innovatech v1.0](https://Informe-de-Testing‐-Innovatech-v1.0)
 
-### Documentos Principales
+#### Planes de Pruebas
+- [Plan de Pruebas Web](https://plan-de-pruebas-web/)
+- [Plan de Pruebas Móvil](https://xn--plan-de-pruebas-movil-ke9l/)
 
-- [Tabla de Contenidos (Completa)](Tabla-Contenidos-Simple)
-- [Documento de Arquitectura (DAS)](Documento-de-Arquitectura-del-Sistema)
-
-### Diagramas Técnicos
-
-- [Diagrama Detallado de Contenedores Docker](Diagrama-Contenedores-Detallado)
-- [Diagramas de Secuencia Mermaid (10+ flujos)](Diagramas-Secuencia-Mermaid)
-- [Diagrama de Arquitectura de Integraciones](Diagrama-Arquitectura-Integraciones)
-
-### Integraciones Externas
-
-- [Integración Factus SAS - Documentación Técnica](Integracion-Factus-Documentacion)
-- [Integración con API PayU - Documentación Técnica](Integracion-PayU-Documentacion)
-
-### Infraestructura y Despliegue
-
-- [Requisitos para Arquitectura de Despliegue](Requisitos-Arquitectura-Despliegue)
-- [Requisitos de Hardware y Despliegue (Resumen)](Requisitos-Hardware-Despliegue-Resumen)
+#### Reportes Específicos
+- [Reporte Testing Plataforma](https://reporte-detallado-de-testing-plataforma/)
+- [Retrospectiva Sprint 1](https://xn--retrospectiva-de-calidad-sprint-1-innovatech-j301a/)
 
 ---
 
-## Métricas y Calidad
-
-- [Dashboard de Métricas](Dashboard-de-Métricas-de-Calidad)
-- [Matriz de Riesgos](MATRIZ-DE-RIESGOS)
-
----
-
-## Operaciones
-
-### Comandos y Scripts
-
-- [Comandos de Backup Pre-Migración](A-Comandos-de-Backup-Pre-Migración)
-- [Scripts ETL Completos](B-Scripts-ETL-Completos-PHP-PDO)
-
-### Validación
-
-- [Matrices de Validación](C-Matrices-de-Validación)
-- [Certificaciones y Aprobaciones](D-Certificaciones-y-Aprobaciones)
+### Métricas y Calidad
+- [Dashboard de Métricas](https://xn--dashboard-de-mtricas-de-calidad-o0c/)
+- [Matriz de Riesgos](https://matriz-de-riesgos/)
 
 ---
 
+### Operaciones
+#### Comandos y Scripts
+- [Comandos de Backup Pre-Migración](https://a.xn---comandos-de-backup-premigracin-99c1593x/)
+- [Scripts ETL Completos](B.-Scripts-ETL-Completos-(PHP-PDO))
 
+#### Validación
+- [Matrices de Validación](https://c.xn---matrices-de-validacin-ggc/)
+- [Certificaciones y Aprobaciones](https://d.-certificaciones-y-aprobaciones/)
+
+---
+
+**Última actualización:** Octubre 2025
