@@ -1540,36 +1540,12 @@ Factus es un sistema de facturación electrónica certificado por la DIAN (Direc
    - Anulación de facturas mediante nota crédito
    - Descarga de documentos de notas crédito
 
-**Flujo de Integración:**
+**Flujo de Integración Web:**
+<img width="1400" height="2000" alt="Untitled diagram-2025-11-04-181109" src="https://github.com/user-attachments/assets/9ff28c92-a54e-413b-b344-bc3e6de1ccdb" />
 
-```
-[ESPACIO PARA DIAGRAMA DE SECUENCIA - INTEGRACIÓN FACTUS]
+**Flujo de Integración Movil:**
 
-Incluir diagrama de secuencia que muestre:
-1. Cliente realiza compra en plataforma
-2. Sistema crea pedido en BD
-3. Sistema solicita token a Factus API
-4. Sistema envía datos de factura a Factus
-5. Factus valida ante DIAN
-6. Factus retorna factura aprobada
-7. Sistema almacena referencia y descarga PDF
-8. Sistema envía factura por correo a cliente
-```
-
-**Endpoints Utilizados:**
-
-- `POST /api/auth/login` - Autenticación
-- `POST /api/invoices` - Crear factura
-- `GET /api/invoices/{id}` - Consultar factura
-- `GET /api/invoices/{id}/pdf` - Descargar PDF
-- `GET /api/invoices/{id}/xml` - Descargar XML
-- `POST /api/credit-notes` - Crear nota crédito
-
-**Manejo de Errores:**
-- Reintentos automáticos en caso de fallo de red (máximo 3 intentos)
-- Logs detallados de errores de integración
-- Notificación a administrador en caso de fallo persistente
-- Facturación manual como contingencia
+<img width="1400" height="2000" alt="Untitled diagram-2025-11-04-182017" src="https://github.com/user-attachments/assets/39c338e0-2777-4df1-83c9-9a9fc7d9a871" />
 
 #### Integración con API PayU
 
@@ -1611,83 +1587,13 @@ PayU es la pasarela de pagos líder en Colombia que permite procesar transaccion
 
 **Flujo de Integración:**
 
-```
-[ESPACIO PARA DIAGRAMA DE SECUENCIA - INTEGRACIÓN PAYU]
-
-Incluir diagrama de secuencia que muestre:
-1. Cliente confirma compra
-2. Sistema calcula total y genera referencia de pago
-3. Sistema crea firma digital con API Key
-4. Sistema redirige a cliente a checkout PayU
-5. Cliente ingresa datos de pago en PayU
-6. PayU procesa transacción
-7. PayU envía confirmación a URL webhook
-8. Sistema valida firma y actualiza pedido
-9. Sistema genera factura y notifica cliente
-```
-
-**Parámetros de Integración:**
-
-**Datos Enviados a PayU:**
-- Merchant ID, Account ID
-- Referencia de pedido única
-- Descripción de compra
-- Valor total de transacción
-- Moneda (COP)
-- Email del cliente
-- Firma digital (MD5 o SHA256)
-- URLs de respuesta (confirmación, aprobación, rechazo)
-
-**Respuesta de PayU:**
-- Estado de transacción (APPROVED, DECLINED, PENDING, ERROR)
-- Código de autorización
-- Identificador de transacción
-- Método de pago utilizado
-- Fecha y hora de transacción
-- Firma digital de validación
-
-**Métodos de Pago Soportados:**
-
-1. **Tarjetas de Crédito:**
-   - Visa, MasterCard, American Express, Diners Club
-
-2. **Tarjetas Débito:**
-   - Débito Visa, Débito MasterCard
-
-3. **Pagos en Efectivo:**
-   - Baloto, Efecty, Su Red
-
-4. **Transferencias Bancarias:**
-   - PSE (Pagos Seguros en Línea)
-
-**Seguridad:**
-- Comunicación mediante HTTPS
-- Firma digital en cada transacción
-- Tokenización de datos de tarjeta
-- Cumplimiento PCI-DSS (responsabilidad de PayU)
-- No almacenamiento de datos de tarjetas en sistema
-
-**Manejo de Estados de Transacción:**
-
-- **APPROVED:** Pago aprobado → Generar factura, actualizar inventario, notificar cliente
-- **DECLINED:** Pago rechazado → Notificar cliente, mantener pedido pendiente
-- **PENDING:** Pago pendiente → Esperar confirmación, notificar estado
-- **EXPIRED:** Pago expirado → Cancelar pedido, liberar inventario
-- **ERROR:** Error en transacción → Registrar error, notificar administrador
+<img width="2000" height="1500" alt="Untitled diagram-2025-11-04-182628" src="https://github.com/user-attachments/assets/3a05cdf5-25ec-4257-82a8-32c80c75287a" />
 
 #### Diagrama de Arquitectura de Integraciones
 
-```
-[ESPACIO PARA DIAGRAMA DE INTEGRACIONES]
+<img width="2000" height="1000" alt="Untitled diagram-2025-11-04-184929" src="https://github.com/user-attachments/assets/3a6ef0dd-c392-4c35-ac28-469583d18a97" />
 
-Incluir diagrama que muestre:
-- Sistema Inovatech (API Node.js)
-- Integración con Factus API (flujo bidireccional)
-- Integración con PayU API (flujo de pago)
-- Flujo de datos entre sistemas
-- Webhooks y confirmaciones
-- Manejo de errores y reintentos
-```
+
 
 ---
 
@@ -1951,9 +1857,7 @@ memory_limit = 256M
   "jsonwebtoken": "^9.0.0",
   "bcryptjs": "^2.4.3",
   "helmet": "^7.0.0",
-  "cors": "^2.8.5",
-  "express-rate-limit": "^6.7.0"
-}
+  "cors": "^2.8.5",}
 ```
 
 **Validación:**
@@ -1964,23 +1868,11 @@ memory_limit = 256M
 }
 ```
 
-**Utilities:**
-```json
-{
-  "axios": "^1.3.0",
-  "multer": "^1.4.5",
-  "morgan": "^1.10.0",
-  "winston": "^3.8.0",
-  "moment": "^2.29.0"
-}
-```
 
 **Desarrollo:**
 ```json
 {
   "nodemon": "^2.0.20",
-  "jest": "^29.4.0",
-  "supertest": "^6.3.0"
 }
 ```
 
@@ -1988,50 +1880,98 @@ memory_limit = 256M
 
 **Dependencias pubspec.yaml:**
 
-```yaml
+```
+name: application_innovatech
+description: "A new Flutter project."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
 dependencies:
   flutter:
     sdk: flutter
+  intl: ^0.18.1
+  webview_flutter: 4.13.0
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  flutter_launcher_icons: ^0.14.4
+  dropdown_search: ^5.0.6
+  url_launcher: ^6.3.0
+  app_links: ^4.0.1
   
-  # Gestión de Estado
-  flutter_riverpod: ^2.3.0
-  
-  # Networking
-  dio: ^5.0.0
-  
-  # Almacenamiento
-  sqflite: ^2.2.0
-  shared_preferences: ^2.1.0
-  flutter_secure_storage: ^8.0.0
-  
-  # UI/UX
-  cached_network_image: ^3.2.0
-  shimmer: ^3.0.0
-  flutter_spinkit: ^5.1.0
-  fluttertoast: ^8.2.0
-  
-  # Notificaciones
-  firebase_messaging: ^14.6.0
-  flutter_local_notifications: ^14.0.0
-  
-  # Utilidades
-  intl: ^0.18.0
-  path_provider: ^2.0.0
-  url_launcher: ^6.1.0
-  image_picker: ^0.8.7
-  
-  # Navegación
-  go_router: ^7.0.0
-  
-  # Formularios
-  flutter_form_builder: ^9.0.0
-  form_field_validator: ^1.1.0
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  mockito: ^5.4.0
-  build_runner: ^2.3.0
+  http: ^1.2.2
+  carousel_slider: ^5.1.1
+  cached_network_image: ^3.3.0
+  shared_preferences: ^2.2.2
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+  
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  assets:
+    - assets/img/
+  # To add assets to your application, add an assets section, like this:
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/to/font-from-package
+
+flutter_icons:
+  android: "application_innovatech"
+  ios: true
+  image_path: "assets/img/icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/img/icon.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+
+
 ```
 
 ### 6.4. Integraciones Externas
@@ -2084,195 +2024,102 @@ dev_dependencies:
 
 ## 7. Requisitos de Hardware y Despliegue
 
-**Servidor de Aplicaciones (Contenedores Docker):**
-
-**Mínimo (Desarrollo/Pruebas):**
-- CPU: 2 vCPU
-- RAM: 4 GB
-- Disco: 30 GB SSD (sin base de datos)
-- Docker Engine 24.0+
-- Docker Compose 2.20+
-- Conectividad de red a servidor MySQL
-
-**Recomendado (Producción):**
-- CPU: 4 vCPU
-- RAM: 8 GB
-- Disco: 60 GB SSD
-- Docker Engine 24.0+
-- Docker Compose 2.20+
-- Red privada con baja latencia a servidor MySQL
-
-**Servidor de Base de Datos MySQL (Dedicado):**
-
-**Mínimo:**
-- CPU: 2 vCPU
-- RAM: 4 GB
-- Disco: 100 GB SSD (solo datos)
-- MySQL 8.0+
-
-**Recomendado (Producción):**
-- CPU: 4 vCPU
-- RAM: 8 GB
-- Disco: 250 GB SSD NVMe
-- MySQL 8.0+
-- RAID 10 para redundancia
-
-**Alta Disponibilidad:**
-- Servidor primario + réplica de solo lectura
-- 4 vCPU, 16 GB RAM c/u
-- 500 GB SSD c/u
-- Sincronización automática
-
-
-**Configuración MySQL Recomendada:**
-```ini
-[mysqld]
-max_connections = 200
-innodb_buffer_pool_size = 4G
-innodb_log_file_size = 512M
-query_cache_size = 64M
-```
-
-## 1. Infraestructura de Servidores
+## 7.1. Especificaciones de Servidores
 
 ### Servidor de Aplicaciones (Docker Host)
 
-```
-Especificaciones Hardware
-├── CPU: 4 vCPU
-├── RAM: 8 GB
-├── Disco: 60 GB SSD NVMe
-├── Ancho de banda: 4 TB/mes
-└── IP: Pública estática + Privada (red corporativa)
-```
+| Componente | Desarrollo | Producción |
+|------------|-----------|------------|
+| CPU | 2 vCPU | 4 vCPU |
+| RAM | 4 GB | 8 GB |
+| Disco | 30 GB SSD | 60 GB SSD NVMe |
+| SO | Ubuntu Server 22.04 LTS | Ubuntu Server 22.04 LTS |
+| Docker | 24.0+ | 24.0+ |
+| Docker Compose | 2.20+ | 2.20+ |
+| Red | Conectividad MySQL | Red privada baja latencia |
 
-**Sistema Operativo:**
-- Ubuntu Server 22.04 LTS (LTS = Long Term Support hasta 2032)
-- Kernel mínimo: 5.4+
-- Actualizado a últimos parches de seguridad
+### Servidor de Base de Datos (MySQL Dedicado)
 
-**Software Base:**
-- Docker Engine: 24.0+
-- Docker Compose: 2.20+
-- Curl: para verificar servicios
-- Git: para control de versiones
-
-### Servidor de Base de Datos (Dedicado)
-
-```
-Especificaciones Hardware
-├── CPU: 4 vCPU
-├── RAM: 8 GB (4GB para MySQL, 4GB para SO y buffer)
-├── Disco: 250 GB SSD NVMe (RAID 10 recomendado)
-├── Ancho de banda: 2 TB/mes
-└── IP: Privada en red corporativa (NO pública)
-```
-
-**Sistema Operativo:**
-- Ubuntu Server 22.04 LTS
-- Kernel optimizado para base de datos
-
-**Software Base:**
-- MySQL 8.0.35+ (instalación nativa, NO contenedor)
-- mysqldump (respaldos)
-- mysql-client (herramientas)
+| Componente | Mínimo | Recomendado | Alta Disponibilidad |
+|------------|--------|-------------|---------------------|
+| CPU | 2 vCPU | 4 vCPU | 4 vCPU (x2 servidores) |
+| RAM | 4 GB | 8 GB | 16 GB (x2 servidores) |
+| Disco | 100 GB SSD | 250 GB SSD NVMe | 500 GB SSD (x2) |
+| RAID | No | RAID 10 | RAID 10 |
+| MySQL | 8.0+ | 8.0.35+ | 8.0+ con replicación |
 
 ---
 
-## 2. Contenedores Docker (Servidor de Aplicaciones)
+## 7.2. Contenedores Docker
 
 ### Contenedor Web (innovatech-web)
 
-**Imagen Base:** `php:8.0-apache` o `nginx:1.24-alpine + php:8.0-fpm`
-
 ```
-Especificaciones
-├── Puertos: 80 (HTTP), 443 (HTTPS)
-├── CPU Limit: 1.5 cores
-├── Memory Limit: 2 GB
-├── Volúmenes:
-│   ├── ./web:/var/www/html (código)
-│   └── uploads:/var/www/html/writable/uploads
-├── Extensiones PHP:
-│   ├── mysqli, pdo_mysql
-│   ├── intl, gd, zip
-│   └── opcache
-└── Variables de Entorno:
-    ├── DB_HOST=192.168.1.50
-    ├── DB_PORT=3306
-    ├── API_URL=http://innovatech-api:3000
-    └── CI_ENVIRONMENT=production
+Imagen: php:8.0-apache
+Puertos: 80, 443
+CPU: 1.5 cores
+RAM: 2 GB
+
+Extensiones PHP:
+├── mysqli, pdo_mysql
+├── intl, gd, zip
+└── opcache
+
+Variables:
+├── DB_HOST=192.168.1.50
+├── DB_PORT=3306
+└── API_URL=http://innovatech-api:3000
 ```
 
 ### Contenedor API (innovatech-api)
 
-**Imagen Base:** `node:18-alpine`
-
 ```
-Especificaciones
-├── Puertos: 3000
-├── CPU Limit: 2 cores
-├── Memory Limit: 3 GB
-├── Volúmenes:
-│   ├── ./api:/usr/src/app (código)
-│   └── logs:/usr/src/app/logs
-├── Dependencias NPM:
-│   ├── express 4.18
-│   ├── sequelize 6.35
-│   ├── mysql2 3.6
-│   ├── jsonwebtoken 9.0
-│   ├── bcryptjs 2.4
-│   ├── helmet 7.1
-│   ├── cors 2.8
-│   ├── dotenv 16.3
-│   ├── axios 1.6
-│   ├── winston 3.11
-│   └── morgan 1.10
-└── Variables de Entorno:
-    ├── NODE_ENV=production
-    ├── DB_HOST=192.168.1.50
-    ├── JWT_SECRET=***
-    ├── JWT_EXPIRES_IN=1h
-    └── API_FACTUS_KEY=***
+Imagen: node:18-alpine
+Puerto: 3000
+CPU: 2 cores
+RAM: 3 GB
+
+Dependencias:
+├── express, sequelize, mysql2
+├── jsonwebtoken, bcryptjs
+├── helmet, cors, dotenv
+└── axios, winston, morgan
+
+Variables:
+├── NODE_ENV=production
+├── DB_HOST=192.168.1.50
+├── JWT_SECRET=***
+└── API_FACTUS_KEY=***
 ```
 
-### Contenedor Redis (innovatech-redis) - OPCIONAL
-
-**Imagen Base:** `redis:7-alpine`
+### Contenedor Redis (innovatech-redis) - Opcional
 
 ```
-Especificaciones
-├── Puertos: 6379 (solo interno)
-├── CPU Limit: 0.5 cores
-├── Memory Limit: 1 GB
-├── Volumen: redis-data:/data
-├── Configuración:
-│   ├── maxmemory 512mb
-│   ├── maxmemory-policy allkeys-lru
-│   └── save 60 1000
-└── Uso:
-    ├── Caché de sesiones
-    ├── Caché de consultas
-    └── Rate limiting
+Imagen: redis:7-alpine
+Puerto: 6379 (interno)
+CPU: 0.5 cores
+RAM: 1 GB
+
+Configuración:
+├── maxmemory 512mb
+├── maxmemory-policy allkeys-lru
+└── save 60 1000
 ```
 
 ---
 
-## 3. Red y Conectividad
+## 7.3. Red y Conectividad
 
-### Red Interna Docker
+### Red Docker Interna
 
 ```
 Red: innovatech-network (bridge)
 Subnet: 172.18.0.0/16
 
-Contenedores
+Contenedores:
 ├── innovatech-web: 172.18.0.2:80
 ├── innovatech-api: 172.18.0.3:3000
 └── innovatech-redis: 172.18.0.4:6379
-
-Comunicación: Solo por nombres DNS internos
-Ejemplo: http://innovatech-api:3000
 ```
 
 ### Red Privada Corporativa
@@ -2280,50 +2127,45 @@ Ejemplo: http://innovatech-api:3000
 ```
 Subnet: 192.168.1.0/24
 
-Servidores
-├── Servidor Docker: 192.168.1.100
-└── Servidor MySQL: 192.168.1.50
+Servidores:
+├── Docker Host: 192.168.1.100
+└── MySQL Server: 192.168.1.50
 
-Firewall MySQL
-├── ALLOW: 192.168.1.100:* → 192.168.1.50:3306
+Firewall MySQL:
+├── ALLOW: 192.168.1.100 → 3306
 └── DENY: Todo lo demás
 ```
 
-### Puertos Abiertos al Público
+### Puertos Públicos
 
 ```
-80/TCP   → HTTP (redirige a HTTPS)
-443/TCP  → HTTPS (tráfico web seguro)
-22/TCP   → SSH (solo desde IPs administrativas)
+ABIERTOS:
+├── 80/TCP → HTTP (redirige HTTPS)
+├── 443/TCP → HTTPS
+└── 22/TCP → SSH (IPs admin)
 
 BLOQUEADOS:
-3306/TCP → MySQL (no exponer a internet)
-3000/TCP → Node.js API (detrás de proxy Nginx)
-6379/TCP → Redis (solo red interna)
+├── 3306/TCP → MySQL
+├── 3000/TCP → API (detrás proxy)
+└── 6379/TCP → Redis
 ```
 
 ---
 
-## 4. Base de Datos MySQL
+## 7.4. Configuración MySQL
 
-### Configuración Inicial
+### Crear Base de Datos
 
 ```sql
--- Crear base de datos
 CREATE DATABASE innovatech_db 
 CHARACTER SET utf8mb4 
 COLLATE utf8mb4_unicode_ci;
 
--- Crear usuario con acceso SOLO desde servidor Docker
 CREATE USER 'innovatech_user'@'192.168.1.100' 
 IDENTIFIED BY 'secure_password_32_chars_minimum';
 
--- Otorgar privilegios
 GRANT ALL PRIVILEGES ON innovatech_db.* 
 TO 'innovatech_user'@'192.168.1.100';
-
--- NUNCA usar '%' (cualquier host) en producción
--- NUNCA otorgar GRANT OPTION sin necesidad
 
 FLUSH PRIVILEGES;
 ```
@@ -2360,40 +2202,30 @@ require_secure_transport = ON
 ### Respaldos Automatizados
 
 ```bash
-# Script: /root/backup_mysql.sh
 #!/bin/bash
+# /root/backup_mysql.sh
 
 DATE=$(date +%Y-%m-%d_%H-%M)
 BACKUP_DIR="/backups/mysql"
-RETENTION=30  # días
 
-# Respaldo completo
 mysqldump -u root -p$MYSQL_ROOT_PASSWORD \
   --single-transaction \
   --quick \
   innovatech_db | gzip > $BACKUP_DIR/innovatech_$DATE.sql.gz
 
-# Eliminar respaldos antiguos (>30 días)
-find $BACKUP_DIR -name "*.sql.gz" -mtime +$RETENTION -delete
-
-# Sincronizar a S3 (opcional)
+find $BACKUP_DIR -name "*.sql.gz" -mtime +30 -delete
 aws s3 sync $BACKUP_DIR s3://innovatech-backups/
 ```
 
-**Cron Schedule:**
+**Cron:**
 ```
-# Respaldo completo diario a las 2 AM
 0 2 * * * /root/backup_mysql.sh
-
-# Respaldo incremental cada 6 horas
 0 */6 * * * /root/backup_incremental.sh
 ```
 
 ---
 
-## 5. Certificados SSL/TLS
-
-### Let's Encrypt (Gratuito)
+## 7.5. SSL/TLS (Let's Encrypt)
 
 ```bash
 # Instalar Certbot
@@ -2402,18 +2234,11 @@ sudo apt install certbot python3-certbot-nginx
 # Obtener certificado
 sudo certbot certonly --nginx -d innovatech.com -d www.innovatech.com
 
-# Certificado generado en:
-# /etc/letsencrypt/live/innovatech.com/
-
 # Renovación automática
 sudo certbot renew --dry-run
-
-# Cron automático (ya está configurado)
-# Verifica diariamente y renueva si faltan <30 días
 ```
 
-### Nginx SSL Configuration
-
+**Nginx SSL:**
 ```nginx
 listen 443 ssl http2;
 server_name innovatech.com www.innovatech.com;
@@ -2425,51 +2250,31 @@ ssl_protocols TLSv1.2 TLSv1.3;
 ssl_ciphers HIGH:!aNULL:!MD5;
 ssl_prefer_server_ciphers on;
 
-# HSTS (obligar HTTPS)
 add_header Strict-Transport-Security "max-age=31536000" always;
 ```
 
 ---
 
-## 6. Firewall y Seguridad
-
-### Configuración UFW
+## 7.6. Firewall UFW
 
 ```bash
-# Reiniciar y resetear
+# Configuración
 sudo ufw reset
-
-# Políticas por defecto
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
-# SSH desde IP específica
+# Reglas
 sudo ufw allow from 203.0.113.0/24 to any port 22
-
-# HTTP y HTTPS (público)
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
-
-# MySQL desde Docker host
 sudo ufw allow from 192.168.1.100 to any port 3306
 
 # Activar
 sudo ufw enable
-
-# Verificar
 sudo ufw status verbose
 ```
 
-### Fail2Ban (Anti-Fuerza Bruta)
-
-```bash
-# Instalar
-sudo apt install fail2ban
-
-# Configurar SSH
-sudo nano /etc/fail2ban/jail.local
-```
-
+**Fail2Ban:**
 ```ini
 [DEFAULT]
 bantime = 3600
@@ -2484,89 +2289,74 @@ logpath = /var/log/auth.log
 ```
 
 ```bash
-# Aplicar cambios
+sudo apt install fail2ban
 sudo systemctl restart fail2ban
-
-# Verificar
 sudo fail2ban-client status sshd
 ```
 
 ---
 
-## 7. Monitoreo y Logs
+## 7.7. Monitoreo
 
-### Netdata (Monitoreo en Tiempo Real)
+### Netdata
 
 ```bash
-# Instalar
 bash <(curl -Ss https://my-netdata.io/kickstart.sh)
-
-# Acceder
-# http://192.168.1.100:19999
-
-# Métricas disponibles
-# - CPU, RAM, Disco, Red
-# - Procesos
-# - Docker (si está instalado el plugin)
+# Acceder: http://192.168.1.100:19999
 ```
 
-### Logs Centralizados
+### Logs
 
-**Aplicación Web (CodeIgniter):**
-- Ubicación: `/var/www/html/writable/logs/`
-- Acceso desde volumen: `logs:/var/www/html/writable/logs`
+**CodeIgniter:**
+```
+/var/www/html/writable/logs/
+```
 
-**API Backend (Node.js):**
-- Framework: Winston
-- Ubicación: `/usr/src/app/logs/`
-- Acceso desde volumen: `logs:/usr/src/app/logs`
+**Node.js API:**
+```
+/usr/src/app/logs/ (Winston)
+```
 
-**Nginx/Apache:**
+**Nginx:**
 ```bash
-# Ver logs en tiempo real
 tail -f /var/log/nginx/access.log
 tail -f /var/log/nginx/error.log
 ```
 
 **MySQL:**
 ```bash
-# Query log
 tail -f /var/log/mysql/slow.log
 ```
 
 ---
 
-## 8. Proveedores y Costos
+## 7.8. Proveedores y Costos
 
-### Proveedor Recomendado: DigitalOcean
+### DigitalOcean (Recomendado)
 
 | Componente | Plan | Costo Mensual |
 |------------|------|---------------|
 | Servidor Aplicaciones | Droplet 4GB | $24 USD |
-| Servidor Base de Datos | Droplet 8GB | $48 USD |
-| Dominio | Registrar | $12 USD/año (~$1/mes) |
+| Servidor Base Datos | Droplet 8GB | $48 USD |
+| Dominio | Registrar | ~$1 USD |
 | SSL Certificate | Let's Encrypt | Gratis |
 | Backups (100GB) | Backblaze B2 | $0.50 USD |
-| **TOTAL MENSUAL** | | **$73.50 USD** |
+| **TOTAL** | | **$73.50 USD** |
 
-### Alternativas Válidas
+### Alternativas
 
-| Proveedor | Ventajas | Costo Aproximado |
-|-----------|----------|-----------------|
-| **Vultr** | 32 ubicaciones, mejor rendimiento | $48 USD/mes |
-| **Linode** | Excelente soporte, SSD rápidos | $56 USD/mes |
-| **Contabo** | Mejor precio/recurso | $20 USD/mes |
-| **AWS Lightsail** | Ecosistema AWS | $40-60 USD/mes |
+| Proveedor | Ventajas | Costo |
+|-----------|----------|-------|
+| Vultr | 32 ubicaciones | $48 USD/mes |
+| Linode | Soporte premium | $56 USD/mes |
+| Contabo | Mejor precio | $20 USD/mes |
+| AWS Lightsail | Ecosistema AWS | $40-60 USD/mes |
 
 ---
 
-## 9. Deployments y CI/CD
-
-### GitHub Actions (Automatizar Despliegues)
+## 7.9. CI/CD (GitHub Actions)
 
 ```yaml
-# .github/workflows/deploy.yml
-
 name: Deploy to Production
 
 on:
@@ -2583,9 +2373,6 @@ jobs:
       - name: Build Docker images
         run: docker-compose build
       
-      - name: Push to registry
-        run: docker-compose push
-      
       - name: Deploy to server
         uses: appleboy/ssh-action@master
         with:
@@ -2597,106 +2384,58 @@ jobs:
             git pull origin main
             docker-compose down
             docker-compose up -d
-            docker-compose exec api npm run migrate
 ```
 
-### Renovación Automática de Certificados
+---
 
+## 7.10. Checklist de Despliegue
+
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSeNcY_WR25wUjJEirX0OSCZ2ZYZk6YeuRk_UBDvP6Lw5m6Ynw/viewform?usp=dialog">Formulario</a>
+
+
+---
+
+## 7.11. Comandos Esenciales
+
+### Docker
 ```bash
-# Cron automático ya configurado en:
-# /etc/cron.d/certbot
-
-# Verificar
-sudo cat /etc/cron.d/certbot
-
-# Renovación manual si es necesario
-sudo certbot renew --force-renewal
+docker-compose up -d              # Levantar
+docker-compose down               # Detener
+docker-compose logs -f            # Logs
+docker ps                         # Contenedores
+docker stats                      # Recursos
+docker-compose exec api bash      # Entrar
 ```
 
----
-
-## 10. Checklist de Despliegue
-
-```
-PRE-DESPLIEGUE
-☐ Servidores aprovisionados (Docker host + MySQL)
-☐ Red privada creada entre servidores
-☐ Firewall configurado en ambos servidores
-☐ Dominio registrado y apuntando a servidor
-☐ SSH configurado con claves públicas
-☐ Variables de entorno (.env) preparadas
-
-DOCKER HOST
-☐ Ubuntu 22.04 LTS instalado
-☐ Docker Engine 24.0+ instalado
-☐ Docker Compose 2.20+ instalado
-☐ Nginx instalado como proxy inverso
-☐ Certbot instalado (SSL/TLS)
-
-SERVIDOR MYSQL
-☐ MySQL 8.0+ instalado nativamente
-☐ Base de datos creada
-☐ Usuario MySQL creado (restringido a IP)
-☐ my.cnf configurado
-☐ Script de respaldo creado
-☐ Cron de respaldo configurado
-
-DESPLIEGUE
-☐ Código descargado en servidor
-☐ Variables de entorno configuradas
-☐ docker-compose build
-☐ docker-compose up -d
-☐ Verificar contenedores corriendo
-☐ SSL/TLS configurado en Nginx
-☐ Firewall final verificado
-
-POST-DESPLIEGUE
-☐ Pruebas de conectividad (web, API)
-☐ Pruebas de base de datos
-☐ Respaldo manual de base de datos
-☐ Monitoreo (Netdata) accesible
-☐ Logs siendo capturados correctamente
-☐ Alertas configuradas
-```
-
----
-
-## 11. Comandos Esenciales
-
+### MySQL
 ```bash
-# DOCKER
-docker-compose up -d              # Levantar servicios
-docker-compose down               # Detener servicios
-docker-compose logs -f            # Ver logs en tiempo real
-docker ps                         # Ver contenedores corriendo
-docker stats                      # Ver uso de recursos
-docker-compose exec api bash      # Entrar a contenedor
-
-# MYSQL
-mysql -h 192.168.1.50 -u innovatech_user -p    # Conectar
-SHOW DATABASES;                   # Ver bases de datos
-USE innovatech_db;                # Seleccionar BD
-SHOW TABLES;                      # Ver tablas
-mysqldump -u root -p innovatech_db > backup.sql  # Respaldar
-
-# NGINX
-sudo systemctl status nginx        # Ver estado
-sudo nginx -t                      # Probar configuración
-sudo systemctl reload nginx        # Recargar config
-sudo tail -f /var/log/nginx/error.log  # Ver errores
-
-# FIREWALL
-sudo ufw status                    # Ver reglas
-sudo ufw allow/deny PORT           # Agregar regla
-sudo ufw enable/disable            # Activar/desactivar
-
-# CERTIFICADOS
-sudo certbot certificates          # Ver certificados
-sudo certbot renew --dry-run       # Probar renovación
+mysql -h 192.168.1.50 -u innovatech_user -p
+SHOW DATABASES;
+USE innovatech_db;
+SHOW TABLES;
+mysqldump -u root -p innovatech_db > backup.sql
 ```
 
----
+### Nginx
+```bash
+sudo systemctl status nginx
+sudo nginx -t
+sudo systemctl reload nginx
+sudo tail -f /var/log/nginx/error.log
+```
 
+### Firewall
+```bash
+sudo ufw status
+sudo ufw allow/deny PORT
+sudo ufw enable/disable
+```
+
+### Certificados
+```bash
+sudo certbot certificates
+sudo certbot renew --dry-run
+```
 
 ---
 
