@@ -2868,57 +2868,6 @@ server {
 
 ---
 
-## Espacios para Diagramas
-
-A continuación se listan los diagramas que deben ser incluidos en este documento para complementar la documentación arquitectónica:
-
-### Diagramas de Arquitectura:
-
-1. **Diagrama de Arquitectura de Alto Nivel** (Sección 5.1)
-   - Componentes principales del sistema
-   - Interacciones entre capas
-   - Flujo de datos general
-
-2. **Diagrama de Casos de Uso** (Sección 5.2)
-   - Actores del sistema
-   - Casos de uso agrupados por módulos
-   - Relaciones include/extend
-
-3. **Diagrama de Despliegue UML** (Sección 5.3)
-   - Nodos de hardware y software
-   - Protocolos de comunicación
-   - Servicios externos
-
-4. **Diagrama de Componentes Técnicos** (Sección 5.3)
-   - Componentes de aplicación web
-   - Componentes de API
-   - Componentes de app móvil
-   - Interfaces entre componentes
-
-5. **Diagrama Entidad-Relación de Base de Datos** (Sección 5.3)
-   - Tablas principales
-   - Relaciones y cardinalidades
-   - Claves primarias y foráneas
-
-6. **Diagrama de Secuencia - Integración Factus** (Sección 5.5)
-   - Flujo de generación de factura electrónica
-   - Interacciones entre sistema y Factus API
-
-7. **Diagrama de Secuencia - Integración PayU** (Sección 5.5)
-   - Flujo de procesamiento de pagos
-   - Interacciones entre sistema, usuario y PayU
-
-8. **Diagrama de Arquitectura de Integraciones** (Sección 5.5)
-   - Conexiones con servicios externos
-   - Flujos de datos bidireccionales
-
----
-
-**Fin del Documento de Arquitectura del Sistema**
-
----
-
-
 **Aprobaciones:**
 
 | Rol | Nombre | Firma | Fecha |
