@@ -58,7 +58,6 @@ Definir el plan de implantación que garantice la transición ordenada y control
 - Despliegue de API Backend (Node.js) en contenedor Docker
 - Configuración de MySQL externo y conectividad
 - Migración de base de datos MySQL con validación completa
-- Despliegue de aplicación móvil (Flutter Android)
 - Integración con servicios externos (Factus y PayU)
 - Configuración de infraestructura (firewall, reverse proxy, SSL/TLS)
 - Capacitación de usuarios finales
@@ -446,63 +445,7 @@ Actividades finales previas al lanzamiento en producción.
 
 ### Topología de Red
 
-```
-INTERNET
-    │
-    └──► Nginx Reverse Proxy (Puerto 80/443, SSL/TLS)
-              │
-              ▼
-    ┌─────────────────────────────────────────────────┐
-    │      SERVIDOR DEBIAN 12 (192.168.1.100)         │
-    │                                                  │
-    │   ┌──────────────────────────────────────────┐ │
-    │   │     Docker Engine + Docker Compose       │ │
-    │   │                                          │ │
-    │   │  ┌────────────────────────────────────┐ │ │
-    │   │  │  innovatech-web (Contenedor 1)     │ │ │
-    │   │  │  - CodeIgniter 4 + PHP 8.0         │ │ │
-    │   │  │  - Puerto Interno: 8080            │ │ │
-    │   │  │  - Puerto Expuesto: 80             │ │ │
-    │   │  │  - Nginx: proxy_pass a este puerto │ │ │
-    │   │  └────────────────────────────────────┘ │ │
-    │   │                                          │ │
-    │   │  ┌────────────────────────────────────┐ │ │
-    │   │  │  innovatech-api (Contenedor 2)     │ │ │
-    │   │  │  - Node.js 18 + Express            │ │ │
-    │   │  │  - Puerto Interno: 3000            │ │ │
-    │   │  │  - Puerto Expuesto: 3000           │ │ │
-    │   │  │  - Nginx: proxy_pass a este puerto │ │ │
-    │   │  └────────────────────────────────────┘ │ │
-    │   │                                          │ │
-    │   │  Red Docker Bridge (172.18.0.0/16)      │ │
-    │   │  - innovatech-web: 172.18.0.2          │ │
-    │   │  - innovatech-api: 172.18.0.3          │ │
-    │   └──────────────────────────────────────────┘ │
-    └─────────────────────────────────────────────────┘
-                      │
-           Red Privada Corporativa (192.168.1.0/24)
-                      │
-                      ▼
-    ┌─────────────────────────────────────────────────┐
-    │   SERVIDOR MYSQL EXTERNO (192.168.1.50)         │
-    │   - MySQL 8.0.35                                │
-    │   - Puerto: 3306                                │
-    │   - Base de datos: innovatech_db                │
-    │   - Usuarios: innovatech_user (mínimos permisos)│
-    │   - Respaldos Automatizados (diarios)           │
-    └─────────────────────────────────────────────────┘
-                      │
-           (Internet - Conexiones HTTPS)
-                      │
-              ┌───────┴───────┐
-              │               │
-              ▼               ▼
-        ┌──────────┐    ┌──────────┐
-        │ API      │    │ API      │
-        │ Factus   │    │ PayU     │
-        │(Sandbox) │    │(Sandbox) │
-        └──────────┘    └──────────┘
-```
+<img width="1000" height="800" alt="Untitled diagram-2025-11-05-172116" src="https://github.com/user-attachments/assets/9ac34a4e-11a8-458c-93e5-904a583c8281" />
 
 ### Especificaciones Técnicas del Servidor Debian
 
@@ -854,29 +797,7 @@ sudo ufw status numbered
 
 ### Procedimiento de Escala
 
-```
-Problema Identificado
-        │
-        ▼
-¿Impacto Crítico?
-    │     │
-   No     Si
-    │     └─────────────────────┐
-    │                           ▼
-    └──► Ticket QA         Contactar Gerente Proyecto
-         │                 │
-         ▼                 ▼
-    Asignar a            Conferencia con:
-    Desarrollador        - DevOps/IT
-                        - DBA
-                        - Arquitecto
-                        │
-                        ▼
-                    Decisión:
-                    ├─ Continuar (fix inmediato)
-                    ├─ Pausar (análisis profundo)
-                    └─ Rollback (recuperación)
-```
+<img width="800" height="1000" alt="Untitled diagram-2025-11-05-173530" src="https://github.com/user-attachments/assets/edc1fbfc-6f96-4939-85cf-966b3bf0966a" />
 
 ---
 
