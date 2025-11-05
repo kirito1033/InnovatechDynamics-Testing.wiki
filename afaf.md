@@ -1,42 +1,52 @@
-Requisitos del Sistema
-Sistema Operativo: Debian 11, 12 o posterior (estable)
-
-Procesador: CPU de 64 bits
-
-Memoria RAM: Mínimo 2 GB (recomendado 4 GB o más)
-
-Permisos: Usuario con permisos sudo
-
+Guía Paso a Paso: Instalar Docker en Debian
 Paso 1: Actualizar el sistema
+Abre la terminal y ejecuta:
+
 bash
 sudo apt update
 sudo apt upgrade -y
-Paso 2: Instalar Docker Engine
-2.1 Instalar dependencias
+Paso 2: Instalar dependencias necesarias
 bash
 sudo apt install apt-transport-https ca-certificates curl software-properties-common gnupg lsb-release -y
-2.2 Añadir el repositorio oficial de Docker
+Paso 3: Añadir la clave GPG de Docker
 bash
 curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+Paso 4: Añadir el repositorio oficial de Docker
+bash
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+Paso 5: Actualizar la lista de paquetes
+bash
 sudo apt update
-2.3 Instalar Docker
+Paso 6: Instalar Docker Engine
 bash
 sudo apt install docker-ce docker-ce-cli containerd.io -y
-Paso 3: Verificar la instalación
+Paso 7: Verificar la instalación
 bash
 docker --version
-# Salida esperada:
-# Docker version 24.x.x, build xxxxxxx
-Paso 4: Habilitar y arrancar el servicio de Docker
+Salida esperada:
+
+text
+Docker version 24.x.x, build xxxxxxx
+Paso 8: Habilitar Docker para que inicie automáticamente
 bash
 sudo systemctl enable docker
 sudo systemctl start docker
-Paso 5: Permitir usar Docker sin sudo (opcional y recomendado)
+Paso 9: Verificar que Docker está corriendo
+bash
+sudo systemctl status docker
+Deberías ver algo como:
+
+text
+● docker.service - Docker Application Container Engine
+   Active: active (running)
+Paso 10: Permitir usar Docker sin sudo (IMPORTANTE)
+Por defecto, solo root puede ejecutar Docker. Para usarlo sin sudo:
+
 bash
 sudo usermod -aG docker $USER
-# Cierra la sesión y vuelve a ingresar para aplicar el cambio
-Paso 6: Probar Docker con un contenedor de ejemplo
+Importante: Cierra sesión e inicia de nuevo para aplicar el cambio.
+
+Paso 11: Probar que Docker funciona
 bash
 docker run hello-world
 Salida esperada:
@@ -44,188 +54,49 @@ Salida esperada:
 text
 Hello from Docker!
 This message shows that your installation appears to be working correctly.
-Paso 7: Comandos Básicos de Docker
-7.1 Gestión de Imágenes
+¡Listo! Docker está instalado
+Ahora puedes ejecutar comandos como:
+
 bash
-# Descargar una imagen:
+# Ver contenedores activos
+docker ps
+
+# Descargar una imagen
 docker pull nginx
 
-# Listar imágenes descargadas:
-docker images
-
-# Buscar imágenes en Docker Hub:
-docker search ubuntu
-
-# Eliminar una imagen:
-docker rmi nombre_imagen
-7.2 Gestión de Contenedores
-bash
-# Crear y ejecutar un contenedor:
+# Ejecutar un contenedor
 docker run -d -p 8080:80 nginx
 
-# Listar contenedores activos:
-docker ps
-
-# Listar todos los contenedores (incluidos los detenidos):
-docker ps -a
-
-# Detener un contenedor:
-docker stop id_contenedor
-
-# Iniciar un contenedor detenido:
-docker start id_contenedor
-
-# Reiniciar un contenedor:
-docker restart id_contenedor
-
-# Eliminar un contenedor:
-docker rm id_contenedor
-
-# Ver logs de un contenedor:
-docker logs id_contenedor
-
-# Acceder a un contenedor (shell interactiva):
-docker exec -it id_contenedor bash
-7.3 Limpieza del sistema
+# Acceder en navegador
+http://localhost:8080
+Resumen (todos los comandos juntos):
 bash
-# Eliminar contenedores detenidos:
-docker container prune
+# 1. Actualizar sistema
+sudo apt update && sudo apt upgrade -y
 
-# Eliminar imágenes no utilizadas:
-docker image prune
+# 2. Instalar dependencias
+sudo apt install apt-transport-https ca-certificates curl software-properties-common gnupg lsb-release -y
 
-# Limpieza completa (contenedores, imágenes, redes, volúmenes no usados):
-docker system prune -a
-Paso 8: Crear tu Primera Aplicación con Docker (Node.js)
-8.1 Crear la estructura del proyecto
-bash
-mkdir mi-primera-app-docker
-cd mi-primera-app-docker
-8.2 Inicializar proyecto Node.js
-bash
-npm init -y
-npm install express
-8.3 Crear el archivo principal index.js
-js
-const express = require('express');
-const app = express();
-const PORT = 3000;
+# 3. Añadir clave GPG
+curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 
-app.get('/', (req, res) => res.send('¡Hola desde Docker en Linux Debian! 🐳'));
+# 4. Añadir repositorio
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
-app.get('/api/info', (req, res) => {
-  res.json({
-    mensaje: 'Mi primera aplicación con Docker en Debian',
-    version: '1.0.0',
-    fecha: new Date()
-  });
-});
+# 5. Actualizar lista de paquetes
+sudo apt update
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
-8.4 Crear .dockerignore
-text
-node_modules
-npm-debug.log
-.env
-.git
-.gitignore
-README.md
-8.5 Crear Dockerfile
-text
-FROM node:18-alpine
+# 6. Instalar Docker
+sudo apt install docker-ce docker-ce-cli containerd.io -y
 
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm install
-
-COPY . .
-
-EXPOSE 3000
-
-CMD ["node", "index.js"]
-8.6 Verificar la estructura del proyecto
-text
-mi-primera-app-docker/
-├── node_modules/
-├── .dockerignore
-├── Dockerfile
-├── index.js
-├── package.json
-└── package-lock.json
-8.7 Construir la imagen
-bash
-docker build -t mi-aplicacion:v1 .
-8.8 Ejecutar el contenedor
-bash
-docker run -d -p 3000:3000 --name mi-app mi-aplicacion:v1
-8.9 Verificar que el contenedor está corriendo
-bash
-docker ps
-Salidas esperadas:
-
-text
-CONTAINER ID   IMAGE              COMMAND           STATUS         PORTS                    NAMES
-xxxxxxx        mi-aplicacion:v1   "node index.js"   Up 5 seconds   0.0.0.0:3000->3000/tcp   mi-app
-8.10 Probar la aplicación
-Abre tu navegador en:
-
-text
-http://localhost:3000
-Y la API:
-
-text
-http://localhost:3000/api/info
-Paso 9: Ver los logs y administrar el contenedor
-Ver logs
-bash
-docker logs mi-app
-Detener el contenedor
-bash
-docker stop mi-app
-Iniciar el contenedor
-bash
-docker start mi-app
-Reiniciar el contenedor
-bash
-docker restart mi-app
-Eliminar el contenedor
-bash
-docker stop mi-app
-docker rm mi-app
-Eliminar la imagen
-bash
-docker rmi mi-aplicacion:v1
-Acceder a la shell del contenedor
-bash
-docker exec -it mi-app sh
-Solución de Problemas Comunes
-Problema 1: "Permission denied" al usar Docker sin sudo
-
-Solución: Añade tu usuario al grupo docker y reinicia sesión:
-
-bash
-sudo usermod -aG docker $USER
-Problema 2: Docker no inicia como servicio
-
-Solución:
-
-bash
-sudo systemctl start docker
+# 7. Habilitar Docker
 sudo systemctl enable docker
-Problema 3: "Cannot connect to Docker daemon"
+sudo systemctl start docker
 
-Solución: Verifica que Docker esté iniciado con:
+# 8. Permitir usar sin sudo
+sudo usermod -aG docker $USER
 
-bash
-sudo systemctl status docker
-Recursos Adicionales
-[Documentación oficial de Docker](https://docs.docker.com/)
+# 9. Cerrar sesión y reiniciar
 
-[Docker Hub](https://hub.docker.com/)
-
-[Documentación oficial de Debian](https://www.debian.org/doc/)
-
-[Node.js](https://nodejs.org/)
+# 10. Probar
+docker run hello-world
