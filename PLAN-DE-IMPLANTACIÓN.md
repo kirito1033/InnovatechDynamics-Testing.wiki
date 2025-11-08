@@ -1132,11 +1132,11 @@ ss -tulpn
 
 ### A. Matriz RACI
 
-[Incluye tabla de Responsabilidades, Accountability, Consultados, Informados]
+https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?usp=sharing
 
 ### B. Diagrama de Gantt
 
-[Archivo externo: Gantt_InnovatechDeployment.xlsx]
+https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?usp=sharing
 
 ### C. Dockerfiles de Referencia
 
