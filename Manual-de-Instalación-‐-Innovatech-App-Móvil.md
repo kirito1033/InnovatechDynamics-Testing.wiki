@@ -189,7 +189,6 @@ Ahora que ya tienes el permiso activado:
 2. **Toca sobre el archivo "Innovatech.apk"** que descargaste
 3. Aparecerá una pantalla con información de la aplicación
 4. Verás una lista de **permisos** que solicita la aplicación, como:
-   - Cámara (para escanear códigos QR o documentos)
    - Almacenamiento (para guardar archivos)
    - Ubicación (para servicios basados en geolocalización)
    - Notificaciones (para alertas importantes)
@@ -236,7 +235,6 @@ Cuando abras Innovatech por primera vez:
    - Puedes tocar **"Permitir"** o **"Permitir solo mientras se usa la app"**
 
 2. La aplicación puede solicitar permisos para:
-   -  **Cámara**: Para escanear códigos QR de facturas
    -  **Archivos**: Para guardar y leer documentos
    -  **Ubicación**: Para funciones basadas en tu ubicación
    -  **Notificaciones**: Para recibir alertas de facturas o pagos
