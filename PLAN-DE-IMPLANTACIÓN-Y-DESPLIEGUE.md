@@ -31,14 +31,14 @@
 
 ## Introducción
 
-El presente documento define las fases, tareas, responsables y plazos necesarios para la exitosa puesta en marcha del sistema de información E-Commerce Innovatech. El proyecto consiste en la implementación de una plataforma web y móvil integrada con backend RESTful, migración de datos desde sistemas legacy, capacitación de usuarios y puesta en producción.
+El presente documento define las fases, tareas, responsables y plazos necesarios para la exitosa puesta en marcha del sistema de información E-Commerce Innovatech. El proyecto consiste en la implementación de una plataforma web y móvil integrada con backend RESTful, con migracion de base de datos hacia el servidoe de clever-cloud,  puesta en producción.
 
 ### Información del Proyecto
 
 - **Proyecto:** Sistema E-Commerce Innovatech Dynamics
 - **Objetivo Principal:** Implantar plataforma web e-commerce integrada con arquitectura MVC (CodeIgniter 4), API Backend (Node.js), aplicación móvil (Flutter), integración con Factus (facturación electrónica) y PayU (pasarela de pagos)
 - **Arquitectura de Despliegue:** Aplicaciones desplegadas desde Git sobre Debian 12, base de datos MySQL en servidor externo
-- **Fecha de Inicio Estimada:** 05/11/2025
+- **Fecha de Inicio Estimada:** 16/11/2025
 - **Fecha de Puesta en Vivo (Go-Live) Objetivo:** 28/01/2026
 - **Duración Total:** 12 semanas
 
@@ -135,22 +135,13 @@ Configuración de la infraestructura técnica completa sobre Debian con LAMP, No
 
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
 |----|-------|------------|--------|-----|----------|------------|
-| 1.15 | Configuración de firewall UFW en servidor Debian (reglas entrada/salida) | DevOps/IT | S3-D2 | S3-D3 | 1 día | 1.9, 1.11 |
-| 1.16 | Instalación y configuración de Fail2Ban para protección contra ataques | DevOps/IT | S3-D3 | S3-D4 | 1 día | 1.15 |
-| 1.17 | Configuración de AppArmor y hardening del sistema | DevOps/IT | S3-D4 | S3-D5 | 1 día | 1.7 |
 | 1.18 | Creación de política de respaldos automatizados (diarios + incrementales) | DBA Senior | S3-D5 | S4-D1 | 1 día | 1.12 |
 | 1.19 | Configuración de monitoreo y alertas (Netdata o Prometheus) | DevOps/IT | S4-D1 | S4-D2 | 1 día | 1.9, 1.11 |
 | 1.20 | Validación de seguridad: escaneo de puertos, vulnerabilidades | Especialista QA | S4-D2 | S4-D3 | 1 día | 1.15, 1.16 |
-| 1.21 | Instalación de Nginx como reverse proxy para aplicaciones | DevOps/IT | S4-D3 | S4-D4 | 1 día | 1.9 |
-| 1.22 | Configuración de Nginx con SSL/TLS | DevOps/IT | S4-D4 | S4-D5 | 1 día | 1.6, 1.21 |
 
 **Entregables Fase I.3:**
-- ✓ Firewall UFW configurado con reglas restrictivas
-- ✓ Protección contra ataques automatizada (Fail2Ban)
 - ✓ Política de respaldos documentada e implementada
 - ✓ Alertas de monitoreo activas
-- ✓ Nginx configurado como reverse proxy con HTTPS
-- ✓ Reporte de validación de seguridad
 
 ---
 
@@ -206,22 +197,6 @@ Implementación de los componentes principales en contenedores Docker: aplicaci�
 - ✓ Todos los endpoints documentados y probados
 - ✓ Integración web-API verificada
 
-#### II.3 Configuración de Nginx Reverse Proxy
-
-| ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
-|----|-------|------------|--------|-----|----------|------------|
-| 2.23 | Configuración de Virtual Host Nginx para aplicación web | DevOps/IT | S7-D1 | S7-D2 | 1 día | 2.7, 1.22 |
-| 2.24 | Configuración de reverse proxy Nginx para API Node.js | DevOps/IT | S7-D2 | S7-D3 | 1 día | 2.17, 1.22 |
-| 2.25 | Configuración de SSL/TLS en Nginx para ambos subdominios | DevOps/IT | S7-D3 | S7-D4 | 1 día | 2.23, 2.24 |
-| 2.26 | Validación de enrutamiento HTTP/HTTPS a través de Nginx | Especialista QA | S7-D4 | S7-D5 | 1 día | 2.25 |
-| 2.27 | Pruebas de disponibilidad desde internet público | Especialista QA | S7-D5 | S8-D1 | 2 días | 2.26 |
-
-**Entregables Fase II.3:**
-- ✓ Virtual Hosts Nginx configurados
-- ✓ Reverse proxy para API configurado
-- ✓ Nginx enrutando tráfico HTTPS correctamente
-- ✓ Sistema accesible desde internet
-
 #### II.4 Integración con Servicios Externos
 
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
@@ -247,7 +222,7 @@ Implementación de los componentes principales en contenedores Docker: aplicaci�
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
 |----|-------|------------|--------|-----|----------|------------|
 | 2.35 | Compilación de APK de Flutter con firma de producción | Desarrollador Frontend | S7-D1 | S7-D2 | 1 día | Ninguna |
-| 2.36 | Publicación en Google Play Store (beta internal testing) | Desarrollador Frontend | S7-D2 | S7-D4 | 2 días | 2.35 |
+| 2.36 | Publicación en megafire (beta internal testing) | Desarrollador Frontend | S7-D2 | S7-D4 | 2 días | 2.35 |
 | 2.37 | Pruebas de instalación en dispositivos Android reales | Especialista QA | S7-D4 | S7-D5 | 1 día | 2.36 |
 | 2.38 | Validación de conectividad con API backend | Especialista QA | S7-D5 | S8-D1 | 2 días | 2.22 |
 | 2.39 | Pruebas de flujo completo (login → búsqueda → compra → PQRS) | Especialista QA | S8-D1 | S8-D2 | 1 día | 2.38 |
@@ -268,15 +243,12 @@ Carga de datos maestros y validación de integridad.
 
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
 |----|-------|------------|--------|-----|----------|------------|
-| 3.1 | Definición de mapeo de datos (sistema legacy → Innovatech) | Consultor Funcional | S8-D3 | S8-D5 | 2 días | Ninguna |
 | 3.2 | Limpieza y validación de datos fuente | Usuarios Clave | S9-D1 | S9-D2 | 1 día | 3.1 |
-| 3.3 | Creación de scripts ETL (Extract, Transform, Load) | Desarrollador Backend | S9-D2 | S9-D4 | 2 días | 3.1 |
-| 3.4 | Ejecución de carga de datos maestros prueba (80% muestra) | DBA Senior | S9-D4 | S9-D5 | 1 día | 3.3 |
-| 3.5 | Validación de integridad de datos cargados | Especialista QA | S9-D5 | S10-D1 | 2 días | 3.4 |
+| 3.3 | Ejecución de carga de datos maestros prueba (80% muestra) | DBA Senior | S9-D4 | S9-D5 | 1 día | 3.3 |
+| 3.4 | Validación de integridad de datos cargados | Especialista QA | S9-D5 | S10-D1 | 2 días | 3.4 |
 
 **Entregables Fase III.1:**
 - ✓ Mapeo documentado
-- ✓ Scripts ETL validados
 - ✓ Datos maestros cargados en 80%
 - ✓ Reporte de validación de integridad
 
@@ -284,10 +256,10 @@ Carga de datos maestros y validación de integridad.
 
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
 |----|-------|------------|--------|-----|----------|------------|
-| 3.6 | Backup completo del sistema legacy antes de migración | DBA Senior | S10-D1 | S10-D2 | 1 día | Ninguna |
+| 3.6 | Backup completo del sistema antes de migración | DBA Senior | S10-D1 | S10-D2 | 1 día | Ninguna |
 | 3.7 | Carga 100% de datos maestros + datos históricos | DBA Senior | S10-D2 | S10-D3 | 1 día | 3.5 |
 | 3.8 | Validación cruzada de todos los datos migrados | Especialista QA | S10-D3 | S10-D4 | 1 día | 3.7 |
-| 3.9 | Reconciliación de transacciones vs. sistema legacy | DBA Senior | S10-D4 | S10-D5 | 1 día | 3.8 |
+| 3.9 | Reconciliación de transacciones | DBA Senior | S10-D4 | S10-D5 | 1 día | 3.8 |
 
 **Entregables Fase III.2:**
 - ✓ 100% de datos migrados
@@ -377,11 +349,10 @@ Actividades finales previas al lanzamiento en producción.
 
 | ID | Tarea | Responsable | Inicio | Fin | Duración | Dependencia |
 |----|-------|------------|--------|-----|----------|------------|
-| 5.7 | Desconexión controlada de sistema legacy | IT | S12-D7 (madrugada) | S12-D7 (3:00 AM) | 0.5 horas | 5.5 |
-| 5.8 | Inicio de contenedores Docker en producción (docker-compose up -d) | DevOps/IT | S12-D7 (3:00 AM) | S12-D7 (3:15 AM) | 0.25 horas | 5.7 |
-| 5.9 | Cambio de apuntamiento DNS a servidor Debian producción | DevOps/IT | S12-D7 (3:15 AM) | S12-D7 (3:30 AM) | 0.25 horas | 5.8 |
-| 5.10 | Verificación de que sistema Innovatech está en vivo | IT | S12-D7 (3:30 AM) | S12-D7 (6:00 AM) | 2.5 horas | 5.9 |
-| 5.11 | Activación de soporte post-go-live (turno completo) | Proveedor/IT | S12-D7 (6:00 AM) | S12-D9 (6:00 PM) | 48 horas | 5.10 |
+| 5.7 | Inicio de contenedores Docker en producción (docker-compose up -d) | DevOps/IT | S12-D7 (3:00 AM) | S12-D7 (3:15 AM) | 0.25 horas | 5.7 |
+| 5.8 | Cambio de apuntamiento DNS a servidor Debian producción | DevOps/IT | S12-D7 (3:15 AM) | S12-D7 (3:30 AM) | 0.25 horas | 5.8 |
+| 5.9 | Verificación de que sistema Innovatech está en vivo | IT | S12-D7 (3:30 AM) | S12-D7 (6:00 AM) | 2.5 horas | 5.9 |
+| 5.10 | Activación de soporte post-go-live (turno completo) | Proveedor/IT | S12-D7 (6:00 AM) | S12-D9 (6:00 PM) | 48 horas | 5.10 |
 
 **Entregables Fase V.2:**
 - ✓ Contenedores Docker corriendo en producción
@@ -412,22 +383,16 @@ Actividades finales previas al lanzamiento en producción.
 ### FASE I
 - [ ] Especificación de arquitectura aprobada
 - [ ] Servidor Debian 12 configurado
-- [ ] Docker Engine + Docker Compose instalados
 - [ ] MySQL externo configurado y accesible
-- [ ] Firewall UFW y seguridad configurados
-- [ ] Nginx reverse proxy con SSL/TLS
-- [ ] Plan de respaldos implementado
 - [ ] Monitoreo activo
 
 ### FASE II
 - [ ] Repositorio Git innovatech-web clonado y configurado
 - [ ] Repositorio Git innovatech-api clonado y configurado
 - [ ] Apache Virtual Host configurado
-- [ ] PM2 gestionando API Node.js
-- [ ] Nginx reverse proxy configurado
 - [ ] Integración Factus validada
 - [ ] Integración PayU validada
-- [ ] Aplicación móvil Flutter en Google Play
+- [ ] Aplicación móvil Flutter en mediafire
 - [ ] Documentación técnica de despliegue
 
 ### FASE III
@@ -452,9 +417,6 @@ Actividades finales previas al lanzamiento en producción.
 
 ## Infraestructura y Despliegue
 
-### Topología de Red
-
-<img width="1000" height="800" alt="Untitled diagram-2025-11-05-172116" src="https://github.com/user-attachments/assets/9ac34a4e-11a8-458c-93e5-904a583c8281" />
 
 ### Especificaciones Técnicas del Servidor Debian
 
@@ -474,356 +436,10 @@ Actividades finales previas al lanzamiento en producción.
 - PHP: 8.0+
 - Node.js: 18+
 - npm: 9+
-- PM2: 5+ (gestor de procesos Node.js)
 - Git: 2.30+
 - Composer: 2+
-- Nginx: 1.22+ (reverse proxy)
-- UFW Firewall
-- Fail2Ban
-- Netdata (monitoreo)
 
 ---
-
-## Configuración de Aplicaciones
-
-### Estructura de Directorios
-
-```bash
-/var/www/innovatech-web/          # Aplicación CodeIgniter 4
-├── app/
-├── public/
-├── writable/
-│   ├── uploads/
-│   ├── logs/
-│   └── session/
-├── .env
-└── composer.json
-
-/opt/innovatech-api/              # API Node.js
-├── src/
-├── logs/
-├── uploads/
-├── .env
-├── package.json
-└── ecosystem.config.js           # Configuración PM2
-```
-
-### Variables de Entorno - Aplicación Web (.env)
-
-```bash
-# /var/www/innovatech-web/.env
-
-# Environment
-CI_ENVIRONMENT = production
-
-# Base de Datos MySQL Externa
-database.default.hostname = 192.168.1.50
-database.default.database = innovatech_db
-database.default.username = innovatech_user
-database.default.password = SuperSecurePassword123!
-database.default.DBDriver = MySQLi
-
-# App Config
-app.baseURL = https://innovatech.com
-app.sessionDriver = files
-app.sessionSavePath = writable/session
-
-# API Backend
-api.baseURL = https://api.innovatech.com
-```
-
-### Variables de Entorno - API Node.js (.env)
-
-```bash
-# /opt/innovatech-api/.env
-
-# Environment
-NODE_ENV=production
-PORT=3000
-
-# Base de Datos MySQL Externa
-DB_HOST=192.168.1.50
-DB_PORT=3306
-DB_NAME=innovatech_db
-DB_USER=innovatech_user
-DB_PASSWORD=SuperSecurePassword123!
-
-# JWT Authentication
-JWT_SECRET=your-256-bit-secret-key-here
-JWT_EXPIRATION=24h
-
-# Factus (Facturación Electrónica)
-API_FACTUS_URL=https://api.factus.com.co
-API_FACTUS_CLIENT_ID=your-factus-client-id
-API_FACTUS_SECRET=your-factus-secret-key
-
-# PayU (Pasarela de Pagos)
-API_PAYU_URL=https://api.payulatam.com
-API_PAYU_MERCHANT_ID=your-payu-merchant-id
-API_PAYU_ACCOUNT_ID=your-payu-account-id
-API_PAYU_API_KEY=your-payu-api-key
-```
-
-### Configuración PM2 - API Node.js (ecosystem.config.js)
-
-```javascript
-// /opt/innovatech-api/ecosystem.config.js
-
-module.exports = {
-  apps: [{
-    name: 'innovatech-api',
-    script: './src/server.js',
-    instances: 2,
-    exec_mode: 'cluster',
-    watch: false,
-    max_memory_restart: '500M',
-    env: {
-      NODE_ENV: 'production',
-      PORT: 3000
-    },
-    error_file: './logs/pm2-error.log',
-    out_file: './logs/pm2-out.log',
-    log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
-    merge_logs: true,
-    autorestart: true,
-    max_restarts: 10,
-    min_uptime: '10s'
-  }]
-};
-```
-
-### Comandos de Despliegue
-
-```bash
-# === APLICACIÓN WEB (CodeIgniter 4) ===
-
-# 1. Clonar repositorio
-cd /var/www
-sudo git clone https://github.com/innovatech/web.git innovatech-web
-cd innovatech-web
-
-# 2. Instalar dependencias
-sudo composer install --no-dev --optimize-autoloader
-
-# 3. Configurar permisos
-sudo chown -R www-data:www-data writable/
-sudo chmod -R 775 writable/
-
-# 4. Copiar y configurar variables de entorno
-sudo cp env.example .env
-sudo nano .env
-
-# 5. Configurar Virtual Host Apache (ver sección siguiente)
-
-# === API NODE.JS ===
-
-# 1. Clonar repositorio
-cd /opt
-sudo git clone https://github.com/innovatech/api.git innovatech-api
-cd innovatech-api
-
-# 2. Instalar dependencias
-sudo npm ci --only=production
-
-# 3. Copiar y configurar variables de entorno
-sudo cp .env.example .env
-sudo nano .env
-
-# 4. Instalar PM2 globalmente
-sudo npm install -g pm2
-
-# 5. Iniciar API con PM2
-pm2 start ecosystem.config.js
-pm2 save
-pm2 startup systemd
-
-# 6. Verificar estado
-pm2 status
-pm2 logs innovatech-api
-```
-
-### Apache Virtual Host - Aplicación Web
-
-```apache
-# /etc/apache2/sites-available/innovatech-web.conf
-
-<VirtualHost *:80>
-    ServerName innovatech.local
-    ServerAdmin admin@innovatech.com
-    DocumentRoot /var/www/innovatech-web/public
-
-    <Directory /var/www/innovatech-web/public>
-        Options -Indexes +FollowSymLinks
-        AllowOverride All
-        Require all granted
-    </Directory>
-
-    <Directory /var/www/innovatech-web/writable>
-        Require all denied
-    </Directory>
-
-    ErrorLog ${APACHE_LOG_DIR}/innovatech-web-error.log
-    CustomLog ${APACHE_LOG_DIR}/innovatech-web-access.log combined
-</VirtualHost>
-```
-
-```bash
-# Activar sitio y módulos necesarios
-sudo a2enmod rewrite
-sudo a2ensite innovatech-web.conf
-sudo systemctl reload apache2
-```
-
-**Nota:** Apache está configurado para escuchar en el puerto 8080 localmente, 
-mientras que Nginx actúa como reverse proxy en los puertos 80/443 expuestos públicamente.
-
-Para configurar Apache en puerto 8080, editar:
-```bash
-# /etc/apache2/ports.conf
-Listen 8080
-
-# /etc/apache2/sites-available/innovatech-web.conf
-<VirtualHost *:8080>
-```
-
-
----
-
-## Nginx - Configuración Reverse Proxy```
-
----
-
-## Nginx - Configuración Reverse Proxy
-
-### Archivo /etc/nginx/sites-available/innovatech
-
-```nginx
-# Backend para aplicación web Apache
-upstream innovatech_web {
-    server 127.0.0.1:8080;
-}
-
-# Backend para API Node.js (PM2)
-upstream innovatech_api {
-    server 127.0.0.1:3000;
-}
-
-# Redirección HTTP → HTTPS
-server {
-    listen 80;
-    server_name innovatech.com www.innovatech.com;
-    return 301 https://$server_name$request_uri;
-}
-
-# Servidor Principal HTTPS (Aplicación Web)
-server {
-    listen 443 ssl http2;
-    server_name innovatech.com www.innovatech.com;
-
-    # Certificados SSL/TLS
-    ssl_certificate /etc/letsencrypt/live/innovatech.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/innovatech.com/privkey.pem;
-    ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_ciphers HIGH:!aNULL:!MD5;
-    ssl_prefer_server_ciphers on;
-
-    # Headers de Seguridad
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-
-    # Logs
-    access_log /var/log/nginx/innovatech-web-access.log;
-    error_log /var/log/nginx/innovatech-web-error.log;
-
-    # Proxy a aplicación web CodeIgniter 4 (Apache:8080)
-    location / {
-        proxy_pass http://innovatech_web;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_redirect off;
-    }
-
-    # Archivos estáticos
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2)$ {
-        proxy_pass http://innovatech_web;
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-}
-
-# Servidor API HTTPS
-server {
-    listen 443 ssl http2;
-    server_name api.innovatech.com;
-
-    # Certificados SSL/TLS
-    ssl_certificate /etc/letsencrypt/live/api.innovatech.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/api.innovatech.com/privkey.pem;
-    ssl_protocols TLSv1.2 TLSv1.3;
-    ssl_ciphers HIGH:!aNULL:!MD5;
-
-    # Headers de Seguridad
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-    add_header X-Content-Type-Options "nosniff" always;
-
-    # Logs
-    access_log /var/log/nginx/innovatech-api-access.log;
-    error_log /var/log/nginx/innovatech-api-error.log;
-
-    # Proxy a API Node.js (PM2:3000)
-    location / {
-        proxy_pass http://innovatech_api;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-
-    # Rate limiting para API
-    limit_req_zone $binary_remote_addr zone=api_limit:10m rate=100r/m;
-    limit_req zone=api_limit burst=20 nodelay;
-}
-```
-
----
-
-## Seguridad en Despliegue
-
-### Configuración de Firewall UFW en Debian
-
-```bash
-# Política por defecto
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-
-# Permitir SSH (solo desde IPs administrativas)
-sudo ufw allow from 203.0.113.0/24 to any port 22 comment 'SSH Admin Access'
-
-# Permitir HTTP/HTTPS
-sudo ufw allow 80/tcp comment 'HTTP'
-sudo ufw allow 443/tcp comment 'HTTPS'
-
-# Denegar acceso directo a puertos Docker desde internet
-sudo ufw deny 8080/tcp comment 'Block direct access to web container'
-sudo ufw deny 3000/tcp comment 'Block direct access to API container'
-
-# Permitir conexión MySQL desde servidor Debian a servidor MySQL externo
-# (Esto se configura en el servidor MySQL, no en Debian)
-
-# Activar firewall
-sudo ufw enable
-sudo ufw status numbered
-```
-
-### Hardening de Seguridad
-
 **1. Seguridad a Nivel de Sistema Operativo (Debian):**
 - Deshabilitar login root por SSH
 - Usar claves SSH RSA de 4096 bits
@@ -839,14 +455,7 @@ sudo ufw status numbered
 - Usar variables de entorno para credenciales sensibles
 - Restringir permisos de archivos (.env solo lectura para propietario)
 
-**3. Seguridad de MySQL Externo:**
-- Configurar bind-address solo para IP del servidor Debian
-- Usar usuarios con privilegios mínimos (GRANT específicos)
-- Encriptar conexiones MySQL con SSL/TLS
-- Cambiar puerto por defecto (3306 → otro)
-- Configurar fail2ban para intentos fallidos de login
-
-**4. Seguridad de Aplicación:**
+**3. Seguridad de Aplicación:**
 
 **CodeIgniter 4:**
 - CSRF Protection habilitado
@@ -856,13 +465,10 @@ sudo ufw status numbered
 - Validación exhaustiva de inputs
 
 **Node.js API:**
-- Helmet.js para headers seguros
-- express-validator para validación de entradas
-- Rate limiting (express-rate-limit)
 - CORS configurado solo para dominios autorizados
 - JWT con expiración corta (24h) y refresh tokens
 
-**5. Logs y Auditoría:**
+**4. Logs y Auditoría:**
 - Centralización de logs (syslog o ELK stack)
 - Logs de autenticación de usuarios
 - Logs de transacciones financieras
@@ -903,16 +509,16 @@ sudo ufw status numbered
 
 | Rol | Nombre | Responsabilidad | Dedicación | Reporta a |
 |-----|--------|-----------------|-----------|-----------|
-| **Gerente de Proyecto** | [Nombre] | Coordinación general, seguimiento, reportes | 100% | Dirección General |
-| **Arquitecto de Software** | [Nombre] | Decisiones técnicas, validaciones arquitectónicas | 80% | Gerente Proyecto |
-| **DBA Senior** | [Nombre] | Configuración MySQL externo, migración datos, backups | 100% | Gerente Proyecto |
-| **Desarrollador Backend** | [Nombre] | Desarrollo Dockerfiles, despliegue CodeIgniter y Node.js | 100% | Arquitecto Software |
-| **Desarrollador Frontend** | [Nombre] | Despliegue aplicación móvil Flutter | 100% | Arquitecto Software |
-| **DevOps/IT** | [Nombre] | Configuración Debian, Docker, Nginx, firewall, SSL | 100% | Gerente Proyecto |
-| **Especialista QA** | [Nombre] | Pruebas funcionales, UAT, validaciones | 100% | Gerente Proyecto |
-| **Capacitador** | [Nombre] | Manuales, sesiones de capacitación | 50% | Gerente Proyecto |
-| **Consultor Funcional** | [Nombre] | Requerimientos, integraciones, validaciones negocio | 100% | Gerente Proyecto |
-| **Usuarios Clave (Clientes Internos)** | [Nombres x 5] | Validación de funcionalidades, UAT | 30% | Departamento |
+| **Gerente de Proyecto** |  | Coordinación general, seguimiento, reportes | 100% | Dirección General |
+| **Arquitecto de Software** |  | Decisiones técnicas, validaciones arquitectónicas | 80% | Gerente Proyecto |
+| **DBA Senior** |  | Configuración MySQL externo, migración datos, backups | 100% | Gerente Proyecto |
+| **Desarrollador Backend** | | Desarrollo Dockerfiles, despliegue CodeIgniter y Node.js | 100% | Arquitecto Software |
+| **Desarrollador Frontend** | | Despliegue aplicación móvil Flutter | 100% | Arquitecto Software |
+| **DevOps/IT** |  | Configuración Debian, Docker, Nginx, firewall, SSL | 100% | Gerente Proyecto |
+| **Especialista QA** |  | Pruebas funcionales, UAT, validaciones | 100% | Gerente Proyecto |
+| **Capacitador** |  | Manuales, sesiones de capacitación | 50% | Gerente Proyecto |
+| **Consultor Funcional** |  | Requerimientos, integraciones, validaciones negocio | 100% | Gerente Proyecto |
+| **Usuarios Clave (Clientes Internos)** | | Validación de funcionalidades, UAT | 30% | Departamento |
 
 **Total de Recursos:** 10-11 personas
 
@@ -987,94 +593,7 @@ El proyecto se considerará **exitoso** cuando:
 
 ## Plan de Rollback
 
-### Escenarios que Activan Rollback
-
-| Escenario | Probabilidad | Acción |
-|-----------|-------------|--------|
-| **Aplicaciones no inician o fallan constantemente** | Media | Rollback a commit anterior en Git, análisis de logs |
-| **Pérdida de conexión con MySQL externo irrecuperable** | Muy Baja | Rollback a sistema legacy, recuperación de MySQL |
-| **Pérdida masiva de datos durante migración** | Muy Baja | Rollback INMEDIATO a backup pre-go-live |
-| **Integración Factus totalmente no funcional en producción** | Baja | Rollback a sistema legacy, análisis, reprogramar |
-| **Integración PayU rechaza 100% de transacciones** | Baja | Rollback a sistema legacy, análisis, reprogramar |
-| **Nginx reverse proxy caído > 4 horas** | Muy Baja | Rollback a configuración anterior |
-| **Base de datos MySQL corrompida** | Muy Baja | Rollback a último backup validado |
-
-### Procedimiento de Rollback (Paso a Paso)
-
-**Fase 1: Decisión (0-30 minutos)**
-
-1. Gerente de Proyecto evalúa severidad del problema
-2. Convoca sesión de emergencia: Gerente Proyecto, Arquitecto, DBA, DevOps
-3. Analiza: ¿Es recuperable el problema sin rollback?
-4. Si respuesta es NO → Aprueba rollback
-5. Notifica a todos los stakeholders
-
-**Fase 2: Preparación (30-60 minutos)**
-
-1. DBA valida integridad del último backup preproducción
-2. DevOps prepara procedimiento de restauración
-3. IT notifica a usuarios: "Sistema entrando en mantenimiento"
-4. Se abre canal de comunicación de crisis
-
-**Fase 3: Ejecución (60-120 minutos)**
-
-1. Backup del estado fallido (para análisis posterior)
-2. Detener servicios:
-   ```bash
-   # Detener API
-   pm2 stop innovatech-api
-
-   # Detener Apache
-   sudo systemctl stop apache2
-   ```
-3. Restauración de backup MySQL preproducción (1-2 horas)
-4. Rollback a commit anterior en repositorios Git:
-   ```bash
-   # Web
-   cd /var/www/innovatech-web
-   git checkout <commit-anterior>
-   composer install --no-dev
-
-   # API
-   cd /opt/innovatech-api
-   git checkout <commit-anterior>
-   npm ci --only=production
-   ```
-5. Reiniciar servicios:
-   ```bash
-   sudo systemctl start apache2
-   pm2 restart innovatech-api
-   ```
-6. Validación de integridad de datos restaurados
-7. Cambio de DNS apuntando a sistema legacy (si aplica)
-8. Verificación de que sistema legacy está operativo
-
-**Fase 4: Validación (120-180 minutos)**
-
-1. Usuarios seleccionados acceden y validan operación
-2. Spot checks en módulos críticos
-3. Verificación de logs de auditoría
-
-**Fase 5: Comunicación (180+ minutos)**
-
-1. Notificación oficial a usuarios: "Sistema restaurado"
-2. Comunicado a Comité Directivo con causa raíz
-3. Sesión de análisis de lo ocurrido (post-mortem)
-4. Rescheduling de nuevo intento de go-live
-
-### Criterios de Restauración (Post-Rollback)
-
-Antes de reintentar go-live después de rollback:
-
-- [ ] Causa raíz identificada y documentada
-- [ ] Corrección validada en ambiente de staging
-- [ ] Código corregido, commiteado y pusheado a Git
-- [ ] Caso de prueba agregado a batería de UAT
-- [ ] Revisión de seguridad completada
-- [ ] Aprobación del Comité de Change Management
-- [ ] Backup validado previo a nuevo go-live
-- [ ] Equipo descansado (mínimo 24 horas post-rollback)
-
+https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/PLAN-DE-ROLLBACK
 ---
 
 ## Checklist de Go-Live
@@ -1102,43 +621,22 @@ Antes de reintentar go-live después de rollback:
 ### 1 Día Antes
 
 - [ ] Sincronización final de datos (delta 24 horas)
-- [ ] Validación de que sistema legacy seguirá en standby
 - [ ] Confirmación de equipo de soporte disponible
 - [ ] Validación de certificados SSL/TLS (no expirados)
 - [ ] Prueba de restauración de backup realizada
-- [ ] docker-compose.yml de producción revisado
 - [ ] Ventana de mantenimiento confirmada (horario bajo-demanda)
 
 ### Día del Go-Live (3 Horas Antes)
 
-- [ ] Cierre de operaciones en sistema legacy
+- [ ] Cierre de operaciones en sistema
 - [ ] Último backup completo realizado (MySQL + archivos)
 - [ ] Equipo de monitoreo en alerta (red team)
 - [ ] Usuarios notificados: "Sistema entrará en mantenimiento en X minutos"
 - [ ] Todos los servicios en standby listos
 - [ ] Versiones en Git descargadas en servidor Debian
 
-### Durante Go-Live
-
-- [ ] [T-00:00] Suspensión de acceso a sistema legacy
-- [ ] [T+00:15] Pull de última versión desde Git:
-  ```bash
-  cd /var/www/innovatech-web && git pull origin main
-  cd /opt/innovatech-api && git pull origin main
-  ```
-- [ ] [T+00:30] Inicio de servicios:
-  ```bash
-  sudo systemctl start apache2
-  pm2 start innovatech-api
-  ```
-- [ ] [T+00:45] Verificación de que servicios están corriendo:
-  ```bash
-  systemctl status apache2
-  pm2 status
-  ```
 - [ ] [T+01:00] Validación de conectividad con MySQL externo
 - [ ] [T+01:30] DNS actualizado a servidor Debian producción
-- [ ] [T+02:00] Validación de Nginx reverse proxy funcionando
 - [ ] [T+02:30] Validación de Factus generando facturas
 - [ ] [T+03:00] Validación de PayU procesando transacciones
 - [ ] [T+03:30] Confirmación de que sistema está 100% operativo
@@ -1146,139 +644,23 @@ Antes de reintentar go-live después de rollback:
 
 ### Post Go-Live (Primeras 24 Horas)
 
-- [ ] Monitoreo continuo de Apache y Node.js/PM2 (CPU, memoria, logs)
+- [ ] Monitoreo continuo de Apache y Node.js (CPU, memoria, logs)
 - [ ] Soporte de 24/7 en modo alerta
 - [ ] Recolección de feedback de usuarios
 - [ ] Documentación de incidencias encontradas
 - [ ] Comunicado de estado cada 4 horas a Comité Directivo
 - [ ] Validación de que no hay pérdida de datos
-- [ ] Verificación de logs de aplicación y Nginx
 
 ### Post Go-Live (Primeros 7 Días)
 
 - [ ] Operación estable del sistema
-- [ ] Servicios Apache y PM2 sin reinicios inesperados
+- [ ] Servicios Apache
 - [ ] Menos de 5 defectos no críticos reportados
 - [ ] Usuarios operan sin mayor fricción
 - [ ] Métricas de rendimiento dentro de especificaciones
 - [ ] Autorización para "estabilización completada"
 
 ---
-
-## Comandos de Soporte y Troubleshooting
-
-### Comandos de Gestión de Servicios
-
-```bash
-# === APACHE (Aplicación Web) ===
-
-# Ver estado
-sudo systemctl status apache2
-
-# Iniciar/Detener/Reiniciar
-sudo systemctl start apache2
-sudo systemctl stop apache2
-sudo systemctl restart apache2
-sudo systemctl reload apache2
-
-# Ver logs
-sudo tail -f /var/log/apache2/innovatech-web-error.log
-sudo tail -f /var/log/apache2/innovatech-web-access.log
-
-# Verificar configuración
-sudo apache2ctl configtest
-
-# === PM2 (API Node.js) ===
-
-# Ver estado de procesos
-pm2 status
-pm2 list
-
-# Ver logs en tiempo real
-pm2 logs innovatech-api
-pm2 logs innovatech-api --lines 100
-
-# Reiniciar API
-pm2 restart innovatech-api
-
-# Detener/Iniciar API
-pm2 stop innovatech-api
-pm2 start innovatech-api
-
-# Ver uso de recursos
-pm2 monit
-
-# Recargar sin downtime
-pm2 reload innovatech-api
-
-# Ver información detallada
-pm2 describe innovatech-api
-
-# Limpiar logs antiguos
-pm2 flush
-
-# === GIT ===
-
-# Ver estado del repositorio
-cd /var/www/innovatech-web
-git status
-git log --oneline -10
-
-cd /opt/innovatech-api
-git status
-git log --oneline -10
-
-# Actualizar desde repositorio remoto
-git pull origin main
-
-# Rollback a commit anterior
-git checkout <commit-hash>
-
-# Ver diferencias
-git diff
-
-# === COMPOSER (PHP) ===
-
-# Actualizar dependencias
-cd /var/www/innovatech-web
-composer update
-composer install --no-dev --optimize-autoloader
-
-# === NPM (Node.js) ===
-
-# Actualizar dependencias
-cd /opt/innovatech-api
-npm update
-npm ci --only=production
-```
-
-### Comandos de Monitoreo
-
-```bash
-# Ver espacio en disco
-df -h
-
-# Ver uso de memoria
-free -h
-
-# Ver procesos
-top
-htop
-
-# Ver logs de Nginx
-tail -f /var/log/nginx/innovatech-web-access.log
-tail -f /var/log/nginx/innovatech-api-access.log
-
-# Ver estado de firewall
-sudo ufw status numbered
-
-# Ver conexiones activas
-netstat -tulpn
-ss -tulpn
-```
-
----
-
 ## Autorización
 
 | Rol | Nombre | Firma | Fecha |
@@ -1303,104 +685,6 @@ https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zv
 https://docs.google.com/spreadsheets/d/18q1IOOdmkU9QYL3kHKjoGsC1wlqUFi4KyY6dD8zvmGw/edit?usp=sharing
 
 ### C. Configuración de Repositorios Git
-
-**Estructura de Ramas**
-
-```bash
-# Aplicación Web (CodeIgniter 4)
-main/master         → Producción
-staging             → Ambiente de pruebas
-develop             → Desarrollo activo
-feature/*           → Nuevas funcionalidades
-
-# API Backend (Node.js)
-main/master         → Producción
-staging             → Ambiente de pruebas
-develop             → Desarrollo activo
-feature/*           → Nuevas funcionalidades
-```
-
-**Workflow de Despliegue con Git**
-
-```bash
-# === DESPLIEGUE INICIAL ===
-
-# 1. Clonar repositorios en servidor
-cd /var/www
-sudo git clone -b main https://github.com/innovatech/web.git innovatech-web
-
-cd /opt
-sudo git clone -b main https://github.com/innovatech/api.git innovatech-api
-
-# 2. Configurar Git para pull automático sin merge commits
-cd /var/www/innovatech-web
-git config pull.rebase true
-
-cd /opt/innovatech-api
-git config pull.rebase true
-
-# === ACTUALIZACIONES POSTERIORES ===
-
-# Aplicación Web
-cd /var/www/innovatech-web
-sudo git pull origin main
-sudo composer install --no-dev --optimize-autoloader
-sudo chown -R www-data:www-data writable/
-sudo systemctl reload apache2
-
-# API Node.js
-cd /opt/innovatech-api
-sudo git pull origin main
-sudo npm ci --only=production
-pm2 reload innovatech-api
-
-# === ROLLBACK ===
-
-# Ver historial de commits
-git log --oneline -20
-
-# Volver a commit específico
-git checkout <commit-hash>
-
-# Volver a último commit en main
-git checkout main
-git pull
-```
-
-**Archivo .gitignore Recomendado**
-
-```gitignore
-# CodeIgniter 4 (.gitignore para /var/www/innovatech-web)
-/vendor/
-/writable/logs/*
-/writable/cache/*
-/writable/session/*
-/writable/uploads/*
-.env
-.env.production
-*.log
-
-# Node.js (.gitignore para /opt/innovatech-api)
-node_modules/
-/logs/*
-/uploads/*
-.env
-.env.production
-npm-debug.log
-*.log
-```
-
-### D. Contactos de Emergencia
-
-- **Gerente de Proyecto:** [Teléfono/Email]
-- **Arquitecto de Software:** [Teléfono/Email]
-- **DBA Senior:** [Teléfono/Email]
-- **DevOps/IT:** [Teléfono/Email]
-- **Soporte Factus:** +57 [Número]
-- **Soporte PayU:** +57 [Número]
-- **Proveedor Cloud (si aplica):** [Número]
-
----
 
 **Versión 1.1 | Noviembre 2025**
 
