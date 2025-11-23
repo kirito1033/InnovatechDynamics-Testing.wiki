@@ -59,7 +59,7 @@ El objetivo general del sistema es proporcionar un entorno digital intuitivo y s
 
 ### Acceso Web (Administrativos y Auxiliares)
 
-- Visita la URL oficial: [https://rosybrown-ape-589569.hostingersite.com/](https://rosybrown-ape-589569.hostingersite.com/)  
+- Visita la URL oficial: [https://innovatech-mvc-v-2-0.onrender.com/)  
 - Ingresa usuario/correo y contraseña.  
 - Autenticación mediante token y redirección según rol.  
 - Solicita creación de cuenta al área administrativa si eres nuevo.  
@@ -90,11 +90,14 @@ El objetivo general del sistema es proporcionar un entorno digital intuitivo y s
 - **Panel Central:** Promociones, lanzamientos y productos destacados.  
 - **Pie de página:** Términos, soporte, cuenta de usuario y FAQ.
 
-<img width="1272" height="557" alt="1" src="https://github.com/user-attachments/assets/79f46670-5a60-4a0d-aa8e-31fd4c8c5c85" />
+<img width="1896" height="882" alt="1" src="https://github.com/user-attachments/assets/be60dfd7-45d2-4810-8148-869690516946" />
+<img width="1901" height="836" alt="2" src="https://github.com/user-attachments/assets/732b5399-1278-4c19-b8f1-2af7b8a813c5" />
+<img width="926" height="676" alt="3" src="https://github.com/user-attachments/assets/5c187a21-30c5-4986-8b19-d3c7d8f3ded0" />
+<img width="1895" height="831" alt="8" src="https://github.com/user-attachments/assets/50fee1ad-13f3-4076-b8fa-f776c001fab7" />
+<img width="1895" height="828" alt="9" src="https://github.com/user-attachments/assets/98cc867c-0008-4d9d-806c-398aaf225ef1" />
+<img width="1892" height="830" alt="10" src="https://github.com/user-attachments/assets/da172daf-4404-4754-b8e6-cc7ece0f638c" />
+<img width="1897" height="892" alt="11" src="https://github.com/user-attachments/assets/af62c363-8842-4d5a-9718-46fa5565e8a9" />
 
-<img width="757" height="750" alt="2" src="https://github.com/user-attachments/assets/7cb671fb-6ec6-4a14-9074-dc1dd2d7bfba" />
-
-<img width="926" height="676" alt="3" src="https://github.com/user-attachments/assets/7f5e0c86-c700-46c1-88e2-267afd45a338" />
 
 
 ## Estructura de la Interfaz Web — Dashboard Administrativo
@@ -163,13 +166,14 @@ La pantalla de **dashboard** o panel principal administrativo de Innovatech est�
 Cada panel está organizado por secciones visuales diferenciadas, para facilitar el análisis rápido y la toma de decisiones.  
 La información se presenta mediante barras, gráficos circulares y tablas que agrupan y clasifican los datos de manera intuitiva.
 
-<img width="1293" height="676" alt="4" src="https://github.com/user-attachments/assets/30577a16-61e0-47f2-8c56-ea0b524c19e1" />
 
-<img width="1295" height="658" alt="5" src="https://github.com/user-attachments/assets/10333328-d32f-4c20-b491-57cd854061c0" />
+<img width="1650" height="908" alt="4" src="https://github.com/user-attachments/assets/fb1cf8bd-2bc4-4700-a938-2020347761d7" />
 
-<img width="1296" height="792" alt="6" src="https://github.com/user-attachments/assets/e07bdb2b-7361-424b-9e69-e70c28e416d4" />
+<img width="1638" height="897" alt="5" src="https://github.com/user-attachments/assets/437802d1-4f11-4ba6-8a56-68e6cbfa3bd0" />
 
-<img width="1293" height="771" alt="7" src="https://github.com/user-attachments/assets/4eb24235-583d-42b4-b2e1-64a96b773bba" />
+<img width="1632" height="902" alt="6" src="https://github.com/user-attachments/assets/334e02fa-f1df-4a19-b5bd-038c2198b840" />
+
+<img width="1633" height="900" alt="7" src="https://github.com/user-attachments/assets/612d820e-0a42-4d3e-94d5-d977c3456ceb" />
 
 
 ---
