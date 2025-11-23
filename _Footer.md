@@ -20,10 +20,10 @@ Esta Wiki ha sido creada para:
 
 La documentación está organizada en las siguientes categorías:
 
-### 🔹 Inicio
+###  Inicio
 - **[Overview](./Overview)**: Visión general del proyecto y sus componentes principales
 
-### 🔹 Planes de Proyecto
+###  Planes de Proyecto
 - **[Plan de Implantación Docker](./PLAN-DE-IMPLANTACIÓN-DOCKER)**: Estrategia de despliegue utilizando contenedores
 - **[Plan de Implantación y Despliegue](./PLAN-DE-IMPLANTACIÓN-Y-DESPLIEGUE-EN-SERVIDOR-CON-DOCKER)**: Implementación en servidor con Docker
 - **[Plan de Migración de Datos](./PLAN-DE-MIGRACIÓN-DE-DATOS)**: Proceso de transferencia y migración de información
