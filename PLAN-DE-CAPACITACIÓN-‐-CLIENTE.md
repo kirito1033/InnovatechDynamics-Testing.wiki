@@ -113,3 +113,22 @@ Nivel de capacitación: Básico.
 ---
 
 Para instrucciones detalladas sobre cada funcionalidad, remítase al [Manual de Usuario](ManualUsuario.md) adjunto.
+
+# Listado de Asistencia – Capacitación Innovatech
+
+| N° | Nombre Completo         | Cargo/Área         | Firma              | Hora de Entrada | Hora de Salida |
+|----|------------------------|--------------------|--------------------|-----------------|---------------|
+| 1  |                        |                    |                    |                 |               |
+| 2  |                        |                    |                    |                 |               |
+| 3  |                        |                    |                    |                 |               |
+| 4  |                        |                    |                    |                 |               |
+| 5  |                        |                    |                    |                 |               |
+| 6  |                        |                    |                    |                 |               |
+| 7  |                        |                    |                    |                 |               |
+| 8  |                        |                    |                    |                 |               |
+| 9  |                        |                    |                    |                 |               |
+| 10 |                        |                    |                    |                 |               |
+
+**Fecha de la capacitación:** ___________________   
+**Instructor/a:** ___________________
+
