@@ -112,7 +112,8 @@ Nivel de capacitación: Básico.
 
 ---
 
-Para instrucciones detalladas sobre cada funcionalidad, remítase al [Manual de Usuario](ManualUsuario.md) adjunto.
+> Para instrucciones detalladas sobre cada funcionalidad, remítase al Manual de Usuario adjunto.
+[Manual de Usuario](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/MANUAL-DE-USUARIO)
 
 # Listado de Asistencia – Capacitación Innovatech
 
