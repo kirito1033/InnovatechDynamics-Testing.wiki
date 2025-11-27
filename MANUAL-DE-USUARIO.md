@@ -199,7 +199,7 @@ La información se presenta mediante barras, gráficos circulares y tablas que a
 - Envío: [https://ior.ad/b7tI](https://ior.ad/b7tI)  
 
 ### Funcionalidades Móvil
-*(Pendiente de completar)*
+https://ior.ad/b8hF?iframeHash=trysteps-1
 
 ---
 
