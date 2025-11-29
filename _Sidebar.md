@@ -15,7 +15,6 @@ La documentación está organizada en las siguientes categorías:
 
 #### Informes de Pruebas
 - **[Informe de Pruebas Automatizadas](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Pruebas-Automatizadas)**: Resultados de la automatización.
-- **[Informe de Pruebas Automatizadas - Extenso](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Pruebas-Automatizadas---Reporte-de-Ciclo)**: Reporte detallado por ciclo de pruebas.
 - **[Informe de Testing Detallado - Errores](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-Detallado-%E2%80%93-Errores-Detectados)**: Documentación de errores encontrados y sus soluciones.
 - **[Informe de Testing - Innovatech v1.0](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Informe-de-Testing-%E2%80%90-Innovatech-v1.0)**: Informe final de testing de la versión 1.0.
 
