@@ -46,7 +46,7 @@ La documentación está organizada en las siguientes categorías:
 - **[Manual de Usuario](./MANUAL-DE-USUARIO)**: Guía de uso de la plataforma para usuarios finales
 
 ###  Documentación Técnica
-- **[Documento de Arquitectura del Sistema](./Documento-de-Arquitectura-del-Sistema---Innovatech-Dynamics)**: Especificaciones de arquitectura
+- **[Documento de Arquitectura del Sistema](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Documento-de-Arquitectura-del-Sistema-(DAS))**: Especificaciones de arquitectura
 - **[Prueba Máquina Virtual Debian - Plataforma Web](./Prueba-Máquina-Virtual-Debian---Plataforma-Web)**: Documentación de pruebas en Debian
 
 ###  Matrices y Validaciones
