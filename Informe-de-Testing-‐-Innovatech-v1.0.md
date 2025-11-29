@@ -11,7 +11,7 @@
 <h2>Resumen Ejecutivo</h2>
 <ul>
   <li><strong>Período cubierto:</strong> 28/09/2025 - 03/01/2025</li>
-  <li><strong>Estado general:</strong> ⚠️ Condicional</li>
+  <li><strong>Estado general:</strong>Condicional</li>
   <li><strong>Recomendación:</strong> Implementar correcciones antes del despliegue completo</li>
 </ul>
 </div>
