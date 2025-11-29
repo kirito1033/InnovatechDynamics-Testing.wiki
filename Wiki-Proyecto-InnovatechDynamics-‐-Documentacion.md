@@ -49,7 +49,7 @@ La documentación está organizada en las siguientes categorías:
 - **[Manual de Instalación - Innovatech App Móvil](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Manual-de-Instalaci%C3%B3n-%E2%80%90-Innovatech-App-M%C3%B3vil)**: Guía para instalación en Android.
 - **[Manual de Usuario](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/MANUAL-DE-USUARIO)**: Guía de uso de la plataforma para usuarios finales.
 
-### 🛠️ Documentación Técnica
+### Documentación Técnica
 - **[Documento de Arquitectura del Sistema (DAS)](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Documento-de-Arquitectura-del-Sistema-(DAS))**: Especificaciones de arquitectura.
 - **[Prueba Máquina Virtual Debian](https://github.com/kirito1033/InnovatechDynamics-Testing/wiki/Prueba-M%C3%A1quina-Virtual-Debian-%E2%80%90-Plan-de-Implantaci%C3%B3n)**: Documentación de pruebas de implantación en Debian.
 
