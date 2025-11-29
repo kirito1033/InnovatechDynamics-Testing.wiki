@@ -1,19 +1,3 @@
-Bienvenido a la **Wiki del Proyecto InnovatechDynamics Testing**. Esta es la documentación técnica centralizada del proyecto, donde se encuentran todos los documentos, manuales, informes, reportes y planes relacionados con el desarrollo, pruebas, implementación y gestión del sistema Innovatech Dynamics.
-
----
-
-## Propósito de esta Wiki
-
-Esta Wiki ha sido creada para:
-
--  **Centralizar** toda la documentación del proyecto en un solo lugar
--  **Facilitar** el acceso a información técnica y operativa
--  **Documentar** procesos de testing, implementación y mantenimiento
--  **Proveer** guías y manuales para usuarios y desarrolladores
--  **Registrar** resultados de pruebas y validaciones realizadas
-
----
-
 ## Contenido de la Documentación
 
 La documentación está organizada en las siguientes categorías:
