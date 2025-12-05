@@ -172,17 +172,17 @@ CMD ["apache2-foreground"]
 
 **Explicación del Dockerfile:**
 
-- **FROM php:8.1-apache** - Usa imagen oficial de PHP 8.1 con Apache preinstalado
-- **RUN apt-get update** - Instala dependencias del sistema necesarias
-- **docker-php-ext-install** - Instala extensiones PHP requeridas (PDO, MySQL, etc.)
-- **a2enmod rewrite** - Habilita módulo de reescritura de URLs de Apache
-- **WORKDIR** - Define directorio de trabajo dentro del contenedor
-- **COPY** - Copia archivos del proyecto al contenedor
-- **composer install** - Instala dependencias PHP definidas en composer.json
-- **chown/chmod** - Ajusta permisos para que Apache pueda escribir en directorios
-- **VirtualHost** - Configura Apache para servir CodeIgniter correctamente
-- **EXPOSE 80** - Expone puerto 80 (HTTP)
-- **CMD** - Inicia Apache cuando se ejecuta el contenedor
+- **FROM php:8.1-apache** - Usa imagen oficial de PHP 8.1 con Apache preinstalado.
+- **apt-get install + docker-php-ext-install** - Instala dependencias del sistema y extensiones PHP necesarias.
+- **a2enmod rewrite** - Habilita el módulo de reescritura de Apache para soportar rutas limpias de CodeIgniter.
+- **COPY --from=composer:2** - Copia el ejecutable de Composer desde su imagen oficial.
+- **COPY . /var/www/html** - Copia el proyecto CodeIgniter dentro del contenedor.
+- **WORKDIR /var/www/html** - Define el directorio de trabajo.
+- **composer install** - Instala dependencias del proyecto en modo producción.
+- **chown/chmod** - Ajusta permisos para que Apache pueda acceder y escribir correctamente.
+- **VirtualHost** - Sobrescribe la configuración de Apache para servir la app correctamente.
+- **EXPOSE 80** - Expone puerto 80 (HTTP).
+- **CMD apache2-foreground** - Inicia Apache cuando el contenedor arranca.
 
 #### Crear archivo .dockerignore
 
@@ -208,13 +208,17 @@ vendor/
 
 ```apache
 # .htaccess
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ public/index.php/$1 [L]
-</IfModule>
+# Encender el motor de reescritura
+RewriteEngine On
+
+# Establece la base del proyecto si es necesario (puede omitirse si no hay subcarpetas)
+RewriteBase /
+
+# Redirige la raíz directamente a /public/
+RewriteRule ^$ public/ [L]
+
+# Redirige cualquier otra ruta a /public/ manteniendo la estructura
+RewriteRule (.*) public/$1 [L]
 ```
 
 ### 3.2 Preparación del Repositorio API (Node.js)
@@ -238,6 +242,10 @@ Debe contener:
     "start": "node index.js",
     "dev": "npx nodemon src/index.js"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
   "dependencies": {
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
@@ -253,10 +261,14 @@ Debe contener:
   "devDependencies": {
     "nodemon": "^3.1.9"
   },
-  "engines": {
-    "node": "18.x",
-    "npm": "9.x"
-  }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Valery1029/Innovatech-API-NodeJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Valery1029/Innovatech-API-NodeJS/issues"
+  },
+  "homepage": "https://github.com/Valery1029/Innovatech-API-NodeJS#readme"
 }
 ```
 
