@@ -131,29 +131,53 @@ Verificar que contiene (ejemplo):
 
 ```json
 {
-  "name": "innovatech/web",
-  "description": "Innovatech Web Application - CodeIgniter 4",
-  "require": {
-    "php": ">=8.1",
-    "codeigniter4/framework": "^4"
-  },
-  "require-dev": {
-    "mikey179/vfsstream": "^1.6",
-    "phpunit/phpunit": "^9.1"
-  },
-  "autoload": {
-    "psr-4": {
-      "Config\\": "app/Config/",
-      "App\\": "app/"
+    "name": "codeigniter4/appstarter",
+    "description": "CodeIgniter4 starter app",
+    "license": "MIT",
+    "type": "project",
+    "homepage": "https://codeigniter.com",
+    "support": {
+        "forum": "https://forum.codeigniter.com/",
+        "source": "https://github.com/codeigniter4/CodeIgniter4",
+        "slack": "https://codeigniterchat.slack.com"
+    },
+    "require": {
+        "php": "^8.1",
+        "codeigniter4/framework": "^4.0",
+        "dompdf/dompdf": "^3.1",
+        "firebase/php-jwt": "^6.11"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9",
+        "mikey179/vfsstream": "^1.6",
+        "phpunit/phpunit": "^10.5.16"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Config\\": "app/Config/"
+        },
+        "exclude-from-classmap": [
+            "**/Database/Migrations/**"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Support\\": "tests/_support"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
     }
-  },
-  "scripts": {
-    "post-install-cmd": "php spark migrate"
-  }
 }
 ```
 
-### 3.3 Archivo .env.example
+### 3.3 Archivo .env
 
 Debe contener (crear si no existe):
 
@@ -432,7 +456,7 @@ Durante el despliegue, Render mostrará:
 2. **Deployment Phase:**
    ```
    Starting server...
-   Server is live at https://innovatech-web.onrender.com
+   Server is live at https://innovatech-mvc-v-2-0.onrender.com
    ```
 
 ### 6.2 Ver Logs en Tiempo Real
@@ -461,14 +485,14 @@ Logs esperados:
 
 ```bash
 # Prueba 1: Conectar a la URL
-curl -I https://innovatech-web.onrender.com
+curl -I https://innovatech-mvc-v-2-0.onrender.com
 
 # Respuesta esperada:
 # HTTP/1.1 200 OK
 # Content-Type: text/html; charset=UTF-8
 
 # Prueba 2: Ver página de inicio
-curl https://innovatech-web.onrender.com
+curl https://innovatech-mvc-v-2-0.onrender.com
 
 # Debería mostrar HTML de la página de login o inicio
 
@@ -646,7 +670,7 @@ En `app/Config/App.php`:
 
 ```php
 public $indexPage = '';
-public $baseURL = 'https://innovatech-web.onrender.com/';
+public $baseURL = 'https://innovatech-mvc-v-2-0.onrender.com/';
 ```
 
 Verificar que `.htaccess` existe (si usa Apache):
@@ -683,7 +707,7 @@ Si integras con API Node.js, en API agregar:
 
 ```javascript
 app.use(cors({
-  origin: 'https://innovatech-web.onrender.com',
+  origin: 'https://innovatech-mvc-v-2-0.onrender.com',
   credentials: true
 }));
 ```
@@ -708,7 +732,7 @@ app.use(cors({
 - [ ] Repositorio conectado a Render
 - [ ] Web Service creado
 - [ ] Build completado exitosamente
-- [ ] Aplicación en vivo (https://innovatech-web.onrender.com)
+- [ ] Aplicación en vivo (https://innovatech-mvc-v-2-0.onrender.com)
 
 ### Post-Despliegue ✓
 
