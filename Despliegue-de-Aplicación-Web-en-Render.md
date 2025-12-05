@@ -1,6 +1,6 @@
 **Versión:** 1.0  
 **Fecha:** Diciembre 05, 2025  
-**Plataforma:** Render.com
+**Plataforma:** Render.com 
 **Repositorio:** https://github.com/kirito1033/Innovatech---MVC-V.2.0
 
 ---
