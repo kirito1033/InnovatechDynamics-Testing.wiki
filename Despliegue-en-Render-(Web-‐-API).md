@@ -1,4 +1,4 @@
-**Versión:** 1.0  
+**Versión:** 1.1  
 **Fecha:** Diciembre 05, 2025  
 **Plataforma:** Render.com  
 **Clasificación:** Documentación Técnica
@@ -13,7 +13,7 @@
 4. [Configuración en Render](#configuración-en-render)
 5. [Despliegue de Aplicación Web](#despliegue-de-aplicación-web)
 6. [Despliegue de API Backend](#despliegue-de-api-backend)
-7. [Configuración de Base de Datos](#configuración-de-base-de-datos)
+7. [Configuración de Base de Datos Clever Cloud](#configuración-de-base-de-datos-clever-cloud)
 8. [Configuración de Dominios](#configuración-de-dominios)
 9. [Variables de Entorno](#variables-de-entorno)
 10. [Monitoreo y Logs](#monitoreo-y-logs)
@@ -24,24 +24,25 @@
 
 ## 1. Introducción
 
-Este documento proporciona una guía completa para desplegar simultáneamente la aplicación web CodeIgniter 4 y la API Node.js del proyecto Innovatech Dynamics en la plataforma **Render.com**.
+Este documento proporciona una guía completa para desplegar simultáneamente la aplicación web CodeIgniter 4 y la API Node.js del proyecto Innovatech Dynamics en la plataforma **Render.com**, con base de datos alojada en **Clever Cloud**.
 
 ### Componentes a Desplegar
 
 | Componente | Repositorio | Runtime | URL |
 |-----------|------------|---------|-----|
-| **Web** | kirito1033/Innovatech---MVC-V.2.0 | PHP 8.1+ | https://innovatech-web.onrender.com |
+| **Web** | kirito1033/Innovatech---MVC-V.2.0 | Docker (PHP 8.1+) | https://innovatech-mvc-v-2-0.onrender.com |
 | **API** | Valery1029/Innovatech-API-NodeJS | Node.js 18 | https://innovatech-api.onrender.com |
-| **Base de Datos** | Clever Cloud | MySQL 8.0+ | [Configurar externamente] |
+| **Base de Datos** | Clever Cloud | MySQL 8.0+ | [Configurar en Clever Cloud] |
 
-### Ventajas de Render
+### Ventajas de esta Arquitectura
 
-- Despliegue automático desde GitHub  
+- Web desplegado con Docker para máxima compatibilidad  
+- API Node.js nativa con despliegue automático  
+- Base de datos dedicada en Clever Cloud  
 - SSL/TLS incluido (HTTPS automático)  
 - Escalabilidad horizontal  
 - Monitoreo y logs en tiempo real  
 - Variables de entorno seguras  
-- Plan gratuito disponible (con limitaciones)  
 
 ---
 
@@ -57,14 +58,16 @@ Este documento proporciona una guía completa para desplegar simultáneamente la
    - Acceso a: https://render.com
    - Dashboard: https://dashboard.render.com
 
-3. **Base de datos alojada externamente:**
-   - Clever Cloud (incluye BD)
+3. **Cuenta Clever Cloud** (para base de datos)
+   - Acceso a: https://clever-cloud.com
+   - Console: https://console.clever-cloud.com
 
 4. **Conocimientos básicos de:**
    - Git y GitHub
    - Variables de entorno
    - API RESTful
    - CodeIgniter 4
+   - Docker (conceptos básicos)
 
 ### Verificación de Repositorios
 
@@ -86,7 +89,7 @@ ls -la
 
 ## 3. Preparación de Repositorios
 
-### 3.1 Preparación del Repositorio Web (CodeIgniter 4)
+### 3.1 Preparación del Repositorio Web (CodeIgniter 4 con Docker)
 
 El repositorio debe estar en la rama `main` o `master` con la estructura correcta.
 
@@ -119,7 +122,119 @@ cp .env.example .env.production
 # Editar .env.production (se configurará en Render)
 ```
 
-#### Crear archivo .htaccess (si usa Apache)
+#### Crear archivo Dockerfile
+
+En la **raíz del proyecto web**, crear archivo `Dockerfile` (sin extensión):
+
+```dockerfile
+# Dockerfile - Aplicación Web CodeIgniter 4
+FROM php:8.1-apache
+
+# Instalar extensiones PHP necesarias
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    libonig-dev \
+    libxml2-dev \
+    zip \
+    unzip \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalar extensiones PHP requeridas
+RUN docker-php-ext-install \
+    pdo \
+    pdo_mysql \
+    mbstring \
+    xml \
+    curl \
+    json
+
+# Habilitar módulo rewrite de Apache
+RUN a2enmod rewrite
+
+# Establecer directorio de trabajo
+WORKDIR /var/www/html
+
+# Copiar archivos del proyecto
+COPY . /var/www/html/
+
+# Instalar Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# Instalar dependencias de PHP
+RUN composer install --no-dev --optimize-autoloader
+
+# Configurar permisos
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 /var/www/html \
+    && chmod -R 777 /var/www/html/writable
+
+# Configurar VirtualHost de Apache
+RUN cat > /etc/apache2/sites-available/000-default.conf <<'EOF'
+<VirtualHost *:80>
+    ServerName localhost
+    DocumentRoot /var/www/html/public
+    
+    <Directory /var/www/html/public>
+        AllowOverride All
+        Require all granted
+        
+        <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteCond %{REQUEST_FILENAME} !-f
+            RewriteCond %{REQUEST_FILENAME} !-d
+            RewriteRule ^(.*)$ index.php/$1 [L]
+        </IfModule>
+    </Directory>
+    
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+EOF
+
+# Puerto expuesto
+EXPOSE 80
+
+# Comando de inicio
+CMD ["apache2-foreground"]
+```
+
+**Explicación del Dockerfile:**
+
+- **FROM php:8.1-apache** - Usa imagen oficial de PHP 8.1 con Apache preinstalado
+- **RUN apt-get update** - Instala dependencias del sistema necesarias
+- **docker-php-ext-install** - Instala extensiones PHP requeridas (PDO, MySQL, etc.)
+- **a2enmod rewrite** - Habilita módulo de reescritura de URLs de Apache
+- **WORKDIR** - Define directorio de trabajo dentro del contenedor
+- **COPY** - Copia archivos del proyecto al contenedor
+- **composer install** - Instala dependencias PHP definidas en composer.json
+- **chown/chmod** - Ajusta permisos para que Apache pueda escribir en directorios
+- **VirtualHost** - Configura Apache para servir CodeIgniter correctamente
+- **EXPOSE 80** - Expone puerto 80 (HTTP)
+- **CMD** - Inicia Apache cuando se ejecuta el contenedor
+
+#### Crear archivo .dockerignore
+
+En la raíz del proyecto web, crear `.dockerignore` (similar a .gitignore, pero para Docker):
+
+```
+.git
+.gitignore
+.env
+.env.*.php
+writable/logs/*
+writable/cache/*
+node_modules/
+npm-debug.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+vendor/
+```
+
+#### Crear archivo .htaccess (si no existe)
 
 ```apache
 # .htaccess
@@ -132,20 +247,6 @@ cp .env.example .env.production
 </IfModule>
 ```
 
-#### Crear archivo Procfile (para Render)
-
-```
-# Procfile (en la raíz del proyecto web)
-web: composer install && vendor/bin/spark serve --host 0.0.0.0 --port $PORT
-```
-
-O más recomendado, usar Apache/Nginx:
-
-```
-# Para PHP con Apache en Render
-web: php -S 0.0.0.0:$PORT -t public
-```
-
 ### 3.2 Preparación del Repositorio API (Node.js)
 
 #### Verificar archivo package.json
@@ -155,7 +256,7 @@ cd Innovatech-API-NodeJS
 cat package.json
 ```
 
-Debe contener (ejemplo):
+Debe contener:
 
 ```json
 {
@@ -167,10 +268,6 @@ Debe contener (ejemplo):
     "start": "node index.js",
     "dev": "npx nodemon src/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
@@ -186,14 +283,10 @@ Debe contener (ejemplo):
   "devDependencies": {
     "nodemon": "^3.1.9"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Valery1029/Innovatech-API-NodeJS.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Valery1029/Innovatech-API-NodeJS/issues"
-  },
-  "homepage": "https://github.com/Valery1029/Innovatech-API-NodeJS#readme"
+  "engines": {
+    "node": "18.x",
+    "npm": "9.x"
+  }
 }
 ```
 
@@ -210,8 +303,8 @@ NODE_ENV=production
 PORT=3000
 LOG_LEVEL=info
 
-# Base de Datos (se configurará en Render)
-DB_HOST=tu_host_base_de_datos.rds.amazonaws.com
+# Base de Datos (se configurará con Clever Cloud)
+DB_HOST=tu_host_mysql.rds.amazonaws.com
 DB_PORT=3306
 DB_NAME=innovatech_prod
 DB_USER=root
@@ -222,7 +315,7 @@ JWT_SECRET=tu_clave_jwt_muy_segura_y_larga_aqui
 
 # URLs
 API_URL=https://innovatech-api.onrender.com
-WEB_URL=https://innovatech-web.onrender.com
+WEB_URL=https://innovatech-mvc-v-2-0.onrender.com
 
 # APIs Externas
 FACTUS_API_KEY=tu_api_key_factus
@@ -245,7 +338,7 @@ web: npm install && npm start
 ```bash
 # Desde el directorio del proyecto web
 git add .
-git commit -m "Configuración para despliegue en Render"
+git commit -m "Configurar despliegue Docker en Render"
 git push origin main
 
 # Desde el directorio del proyecto API
@@ -278,22 +371,22 @@ git push origin main
 
 ```
 Dashboard Render
-├── innovatech-web (Web Service)
+├── innovatech-web (Web Service con Docker)
 │   ├── Status: Deployed
-│   ├── URL: https://innovatech-web.onrender.com
-│   └── Variables de Entorno: [Configuradas]
+│   ├── URL: https://innovatech-mvc-v-2-0.onrender.com
+│   └── Runtime: Docker
 │
-└── innovatech-api (Web Service)
+└── innovatech-api (Web Service Node.js)
     ├── Status: Deployed
     ├── URL: https://innovatech-api.onrender.com
-    └── Variables de Entorno: [Configuradas]
+    └── Runtime: Node 18
 ```
 
 ---
 
 ## 5. Despliegue de Aplicación Web
 
-### 5.1 Crear Nuevo Web Service
+### 5.1 Crear Nuevo Web Service con Docker
 
 **Paso 1: Ir a Dashboard**
 - Dashboard → Click en "New +"
@@ -303,13 +396,15 @@ Dashboard Render
 - Seleccionar: `kirito1033/Innovatech---MVC-V.2.0`
 - Branch: `main` (o la rama de producción)
 
-**Paso 3: Configurar Web Service**
+**Paso 3: Configurar Web Service para Docker**
+
+Render debería detectar automáticamente el Dockerfile. Si no:
 
 ```
 Nombre del Servicio: innovatech-web
-Entorno: PHP
-Build Command: composer install
-Start Command: php -S 0.0.0.0:$PORT -t public
+Entorno: Docker (debería detectarse automáticamente)
+Build Command: (dejar vacío - Render usa Dockerfile)
+Start Command: (dejar vacío - Render usa CMD del Dockerfile)
 Plan: Free (o Starter según necesidad)
 Región: Ohio (o más cercana a tus usuarios)
 ```
@@ -318,12 +413,12 @@ Región: Ohio (o más cercana a tus usuarios)
 
 ```
 CI_ENVIRONMENT = production
-app.baseURL = https://innovatech-web.onrender.com/
+app.baseURL = https://innovatech-mvc-v-2-0.onrender.com/
 app.CSRFProtection = true
 app.forceGlobalSecureRequests = true
 
-# Base de Datos (Producción)
-database.default.hostname = tu_host_mysql.rds.amazonaws.com
+# Base de Datos (Clever Cloud)
+database.default.hostname = tu_host_cleverclouud.eu
 database.default.database = innovatech_prod
 database.default.username = innovatech_user
 database.default.password = [tu_contraseña_segura]
@@ -338,26 +433,30 @@ log.path = /var/tmp/
 
 **Paso 5: Desplegar**
 - Click en "Deploy"
-- Esperar a que complete (5-10 minutos)
-- Render mostrará URL asignada
+- Docker construirá la imagen (5-15 minutos)
+- Render mostrará URL: https://innovatech-mvc-v-2-0.onrender.com
 
 ### 5.2 Monitorear Despliegue
 
 ```
 Sección "Logs" en dashboard:
 - Watch logs in real-time
-- Buscar errores o advertencias
-- Esperar mensaje: "Service is live at https://innovatech-mvc-v-2-0.onrender.com"
+- Fases esperadas:
+  1. Building Docker image...
+  2. Installing dependencies...
+  3. Starting Apache server...
+  4. Service is live at https://innovatech-mvc-v-2-0.onrender.com
 ```
 
 **Errores Comunes en Despliegue:**
 
 | Error | Solución |
 |-------|----------|
-| `composer.json not found` | Verificar estructura del repositorio |
-| `Fatal error: Class not found` | Ejecutar `composer install` |
-| `Cannot write to log file` | Crear carpeta `writable` con permisos |
-| `Database connection failed` | Verificar credenciales de BD en variables |
+| `Dockerfile not found` | Verificar que Dockerfile está en raíz del repo |
+| `composer install failed` | Verificar que composer.json existe y es válido |
+| `Fatal error: Class not found` | Instalar dependencias: `composer install` |
+| `Cannot write to log file` | Permisos en carpeta writable: `chmod 777 writable/` |
+| `Database connection failed` | Verificar credenciales de Clever Cloud en variables |
 
 ### 5.3 Prueba de Accesibilidad
 
@@ -368,6 +467,9 @@ curl -I https://innovatech-mvc-v-2-0.onrender.com
 # Response esperado:
 # HTTP/1.1 200 OK
 # Content-Type: text/html; charset=UTF-8
+
+# Acceder a la app
+curl https://innovatech-mvc-v-2-0.onrender.com
 ```
 
 ---
@@ -387,7 +489,7 @@ curl -I https://innovatech-mvc-v-2-0.onrender.com
 ```
 Nombre del Servicio: innovatech-api
 Entorno: Node
-Build Command: npm ci && npm run build (o solo npm ci)
+Build Command: npm ci
 Start Command: npm start
 Plan: Free (o Starter)
 Región: Ohio (misma que web)
@@ -400,8 +502,8 @@ NODE_ENV = production
 PORT = 3000
 LOG_LEVEL = info
 
-# Base de Datos
-DB_HOST = tu_host_mysql.rds.amazonaws.com
+# Base de Datos (Clever Cloud)
+DB_HOST = tu_host_cleverclouud.eu
 DB_PORT = 3306
 DB_NAME = innovatech_prod
 DB_USER = innovatech_user
@@ -465,56 +567,174 @@ curl -X POST https://innovatech-api.onrender.com/api/auth/login \
 
 ---
 
-## 7. Configuración de Base de Datos
+## 7. Configuración de Base de Datos Clever Cloud
 
-### 7.2 Opción B: Clever Cloud (Incluye BD)
+### 7.1 Crear Instancia MySQL en Clever Cloud
 
-**Crear Clever Cloud MySQL:**
+**Paso 1: Acceder a Clever Cloud**
 
-1. Acceder a: https://console.clever-cloud.com
-2. Crear aplicación MySQL
-3. Obtener URL de conexión:
+1. Navegar a: https://console.clever-cloud.com
+2. Iniciar sesión o crear cuenta
+3. Dashboard: https://console.clever-cloud.com/dashboard
+
+**Paso 2: Crear Nueva Aplicación**
+
+- Click en "Create"
+- Seleccionar "MySQL"
+- Rellenar datos:
 
 ```
-mysql://innovatech_user:password@host:port/innovatech_prod
+Nombre de la aplicación: innovatech-mysql
+Plan: Starter (gratuito para desarrollo) o Plan de pago para producción
+Versión: MySQL 8.0.x (última disponible)
+Región: Europa (EU) o más cercana a tus usuarios
 ```
 
-### 7.3 Configurar BD en Aplicaciones
+**Paso 3: Configurar Acceso**
 
-**Desde Dashboard Render:**
+Clever Cloud generará automáticamente:
+- **Host:** `tu_host.databases.clever-cloud.com`
+- **Puerto:** `3306`
+- **Base de datos:** `innovatech_prod` (crear manualmente)
+- **Usuario:** `uhxxxxxxxxxx` (username automático)
+- **Contraseña:** `pxxxxxxxxxx` (password automático)
 
-1. **Web Service (innovatech-web):**
-   - Settings → Environment Variables
-   - Agregar credenciales de BD
+### 7.2 Obtener Credenciales de Conexión
 
-2. **API Service (innovatech-api):**
-   - Settings → Environment Variables
-   - Agregar credenciales de BD
+**Desde Console de Clever Cloud:**
 
-### 7.4 Crear Tablas en BD
+1. Ir a tu aplicación MySQL
+2. Sección "Information" o "Connection"
+3. Copiar detalles de conexión:
 
-**Opción 1: Desde herramienta local (MySQL Workbench)**
+```
+Connection String:
+mysql://uhxxxxxxxxxx:pxxxxxxxxxx@tu_host.databases.clever-cloud.com:3306/innovatech_prod
+
+O por separado:
+Host: tu_host.databases.clever-cloud.com
+Puerto: 3306
+Usuario: uhxxxxxxxxxx
+Contraseña: pxxxxxxxxxx
+```
+
+### 7.3 Crear Base de Datos en Clever Cloud
+
+**Opción 1: Desde MySQL Workbench (recomendado)**
 
 ```bash
-# Conectarse a BD remota
-mysql -h innovatech-db.xxxxx.rds.amazonaws.com \
-  -u innovatech_user -p
-  
-# Ingresa contraseña y ejecuta:
-mysql> source schema.sql;
+# Conectarse a Clever Cloud
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p
+
+# Ingresa la contraseña
+
+# Crear base de datos
+mysql> CREATE DATABASE innovatech_prod 
+       CHARACTER SET utf8mb4 
+       COLLATE utf8mb4_unicode_ci;
+
+# Verificar
+mysql> SHOW DATABASES;
 ```
 
-**Opción 2: Mediante script en aplicación**
-
-CodeIgniter 4 incluye sistema de migraciones:
+**Opción 2: Desde línea de comandos local**
 
 ```bash
-# En archivo .env añadir
-CI_ENVIRONMENT = production
+# Crear BD directamente
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p \
+  -e "CREATE DATABASE innovatech_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
 
-# Ejecutar migraciones (localmente primero)
+### 7.4 Configurar BD en Aplicaciones Render
+
+**Para la Web (CodeIgniter 4):**
+
+En Dashboard Render → innovatech-web → Settings → Environment:
+
+```
+database.default.hostname = tu_host.databases.clever-cloud.com
+database.default.port = 3306
+database.default.database = innovatech_prod
+database.default.username = uhxxxxxxxxxx
+database.default.password = pxxxxxxxxxx
+database.default.DBDriver = MySQLi
+```
+
+**Para la API (Node.js):**
+
+En Dashboard Render → innovatech-api → Settings → Environment:
+
+```
+DB_HOST = tu_host.databases.clever-cloud.com
+DB_PORT = 3306
+DB_NAME = innovatech_prod
+DB_USER = uhxxxxxxxxxx
+DB_PASSWORD = pxxxxxxxxxx
+```
+
+### 7.5 Crear Tablas en BD
+
+**Opción 1: Ejecutar migraciones CodeIgniter**
+
+```bash
+# Conectar a la BD remota con credenciales Clever Cloud
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p innovatech_prod < schema.sql
+```
+
+**Opción 2: Usar migraciones CodeIgniter 4**
+
+```bash
+# Localmente, actualizar .env con credenciales Clever Cloud
+# Luego ejecutar
 php spark migrate
 ```
+
+**Opción 3: Script SQL manual**
+
+```bash
+# Crear archivo migration.sql con estructura de tablas
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p innovatech_prod < migration.sql
+```
+
+### 7.6 Verificar Conectividad
+
+**Desde terminal local:**
+
+```bash
+# Test de conexión
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p \
+  -e "SELECT 1"
+
+# Debería retornar:
+# +---+
+# | 1 |
+# +---+
+```
+
+**Desde Render (logs de la app):**
+
+```bash
+# Revisar en Dashboard → Logs
+# Buscar mensajes como:
+# "Successfully connected to database"
+# "Database connection established"
+```
+
+### 7.7 Backups Automáticos en Clever Cloud
+
+Clever Cloud incluye backups automáticos. Para configurarlos:
+
+1. Console.clever-cloud.com → Tu aplicación MySQL
+2. Sección "Backups"
+3. Configurar:
+   - Frecuencia: Diaria (recomendado)
+   - Retención: 30 días
+   - Ubicación: Por defecto
 
 ---
 
@@ -531,8 +751,7 @@ Si tienes dominio (ej: innovatech.com):
 
 **Paso 2: Ingresar Dominio**
 ```
-Domain: innovatech.com
-(o subdominios: web.innovatech.com, api.innovatech.com)
+Domain: innovatech-mvc-v-2-0.onrender.com (o tu dominio personalizado)
 ```
 
 **Paso 3: Configurar DNS**
@@ -540,30 +759,15 @@ Domain: innovatech.com
 Render generará registros CNAME. En tu proveedor de DNS:
 
 ```
-Registros CNAME necesarios:
-
 Para Web (innovatech.com):
   Nombre: (root)
   Tipo: ALIAS/ANAME
-  Valor: innovatech-web.onrender.com
+  Valor: innovatech-mvc-v-2-0.onrender.com
 
 Para API (api.innovatech.com):
   Nombre: api
   Tipo: CNAME
   Valor: innovatech-api.onrender.com
-
-Para ambos (www):
-  Nombre: www
-  Tipo: CNAME
-  Valor: innovatech-web.onrender.com
-```
-
-**Paso 4: Verificar**
-
-```bash
-# Después de 5-10 minutos de propagación DNS:
-nslookup innovatech.com
-# Debería resolver a Render
 ```
 
 ### 8.2 SSL/TLS Automático
@@ -586,16 +790,16 @@ Render incluye certificados Let's Encrypt gratuitos:
 CI_ENVIRONMENT = production
 
 # URLs
-app.baseURL = https://innovatech-web.onrender.com/
+app.baseURL = https://innovatech-mvc-v-2-0.onrender.com/
 app.CSRFProtection = true
 app.forceGlobalSecureRequests = true
 
-# Base de Datos
-database.default.hostname = innovatech-db.xxxxx.rds.amazonaws.com
+# Base de Datos (Clever Cloud)
+database.default.hostname = tu_host.databases.clever-cloud.com
 database.default.port = 3306
 database.default.database = innovatech_prod
-database.default.username = innovatech_user
-database.default.password = [contraseña_muy_segura]
+database.default.username = uhxxxxxxxxxx
+database.default.password = pxxxxxxxxxx
 database.default.DBDriver = MySQLi
 
 # API Externa
@@ -613,12 +817,12 @@ log.path = /tmp/
 NODE_ENV = production
 PORT = 3000
 
-# Base de Datos
-DB_HOST = innovatech-db.xxxxx.rds.amazonaws.com
+# Base de Datos (Clever Cloud)
+DB_HOST = tu_host.databases.clever-cloud.com
 DB_PORT = 3306
 DB_NAME = innovatech_prod
-DB_USER = innovatech_user
-DB_PASSWORD = [contraseña_muy_segura]
+DB_USER = uhxxxxxxxxxx
+DB_PASSWORD = pxxxxxxxxxx
 
 # JWT
 JWT_SECRET = [clave_aleatoria_min_32_caracteres]
@@ -626,7 +830,7 @@ JWT_EXPIRATION = 24h
 
 # URLs
 API_URL = https://innovatech-api.onrender.com
-WEB_URL = https://innovatech-web.onrender.com
+WEB_URL = https://innovatech-mvc-v-2-0.onrender.com
 
 # Factus
 FACTUS_API_KEY = [tu_api_key]
@@ -647,10 +851,6 @@ PAYU_API_KEY = [tu_payu_api_key]
 3. Click en "Save"
 4. Render reiniciará automáticamente
 
-**Para variables sensibles:**
-- Usar "Scope: Project" para compartir entre servicios
-- O ingresar manualmente en cada servicio
-
 ---
 
 ## 10. Monitoreo y Logs
@@ -662,10 +862,11 @@ PAYU_API_KEY = [tu_payu_api_key]
 ```
 Ejemplo de logs esperados:
 
-2025-12-05T10:30:45Z Server listening on port 3000
-2025-12-05T10:30:46Z Connected to database
-2025-12-05T10:30:47Z GET /api/products 200 45ms
-2025-12-05T10:31:02Z POST /api/auth/login 200 120ms
+2025-12-05T10:30:45Z Building Docker image...
+2025-12-05T10:30:50Z Installing dependencies...
+2025-12-05T10:31:00Z Starting Apache server...
+2025-12-05T10:31:02Z Apache is running
+2025-12-05T10:31:05Z GET /api/health 200 5ms
 ```
 
 ### 10.2 Configurar Alertas
@@ -687,21 +888,19 @@ Render proporciona:
 
 ## 11. Troubleshooting
 
-### Problema: "Build Failed"
+### Problema: "Build Failed" en Docker
 
 **Solución:**
 
 ```bash
-# Verificar que package.json o composer.json existe
-ls -la package.json composer.json
+# Verificar Dockerfile
+cat Dockerfile
 
-# Ejecutar localmente
-npm install  # Para Node.js
-composer install  # Para PHP
+# Ejecutar Docker localmente (si tienes Docker instalado)
+docker build -t innovatech-web .
 
-# Verificar dependencias
-npm list --depth=0
-composer show
+# Ver logs de construcción
+docker build -t innovatech-web . --progress=plain
 ```
 
 ### Problema: "Service failed to start"
@@ -709,17 +908,18 @@ composer show
 **Verificar logs:**
 - Ir a Logs → Buscar "Error"
 - Errores comunes:
-  - Base de datos no conecta → Verificar DB_HOST, credenciales
+  - Base de datos no conecta → Verificar credenciales Clever Cloud
   - Puerto incorrecto → Debe usar $PORT
   - Variables de entorno faltantes → Revisar config
 
-### Problema: "Connection refused" a BD
+### Problema: "Connection refused" a Clever Cloud
 
 ```bash
 # Verificar credenciales
-mysql -h $DB_HOST -u $DB_USER -p$DB_PASSWORD
+mysql -h tu_host.databases.clever-cloud.com \
+  -u uhxxxxxxxxxx -p
 
-# Si falla, revisar:
+# Si falla, revisar en Clever Cloud:
 1. Host correcto
 2. Puerto 3306 abierto
 3. Usuario y contraseña
@@ -727,7 +927,6 @@ mysql -h $DB_HOST -u $DB_USER -p$DB_PASSWORD
 
 # Crear BD si no existe:
 mysql> CREATE DATABASE innovatech_prod;
-mysql> GRANT ALL ON innovatech_prod.* TO 'innovatech_user'@'%';
 ```
 
 ### Problema: "CORS errors"
@@ -740,7 +939,7 @@ const cors = require('cors');
 
 app.use(cors({
   origin: [
-    'https://innovatech-web.onrender.com',
+    'https://innovatech-mvc-v-2-0.onrender.com',
     'https://innovatech.com',
     'http://localhost:3000'
   ],
@@ -764,34 +963,36 @@ app.use(cors({
 ### Pre-Despliegue ✓
 
 - [ ] Verificar estructura de ambos repositorios
-- [ ] Agregar Procfile a cada proyecto
-- [ ] Crear .env.production con todas variables
-- [ ] Base de datos creada y accesible
+- [ ] Dockerfile creado para proyecto web
+- [ ] .dockerignore creado para proyecto web
+- [ ] .env.production con variables básicas
+- [ ] Clever Cloud MySQL creado
+- [ ] Base de datos `innovatech_prod` creada
 - [ ] Compromisos (commits) en GitHub
 - [ ] Cuenta Render activa
 
 ### Despliegue ✓
 
-- [ ] Web Service creado y deployed
-- [ ] API Service creado y deployed
+- [ ] Web Service (Docker) creado y deployed
+- [ ] API Service (Node.js) creado y deployed
 - [ ] Variables de entorno configuradas
 - [ ] Certificados SSL activos
 - [ ] Dominios personalizados configurados (opcional)
 
 ### Post-Despliegue ✓
 
-- [ ] Web accesible en https://innovatech-web.onrender.com
+- [ ] Web accesible en https://innovatech-mvc-v-2-0.onrender.com
 - [ ] API accesible en https://innovatech-api.onrender.com
 - [ ] Pruebas de endpoints exitosas
 - [ ] Logs sin errores críticos
-- [ ] Base de datos conecta correctamente
+- [ ] Clever Cloud BD conecta correctamente
 - [ ] CORS configurado correctamente
 
 ### Monitoreo ✓
 
-- [ ] Alertas configuradas
+- [ ] Alertas configuradas en Render
+- [ ] Backups automáticos en Clever Cloud
 - [ ] Logs monitoreados
-- [ ] Backups de BD programados
 - [ ] Plan de escalabilidad definido
 - [ ] Documentación completada
 
@@ -802,21 +1003,23 @@ app.use(cors({
 ### Enlaces Útiles
 
 - **Render Documentation:** https://render.com/docs
+- **Clever Cloud Documentation:** https://www.clever-cloud.com/doc/
 - **CodeIgniter 4 Deployment:** https://codeigniter.com/user_guide/installation/deployment.html
-- **Node.js Deployment:** https://nodejs.org/en/docs/guides/nodejs-docker-webapp/
-- **MySQL Best Practices:** https://dev.mysql.com/doc/refman/8.0/en/optimization.html
+- **Docker Reference:** https://docs.docker.com/reference/
+- **Node.js Deployment:** https://nodejs.org/en/docs/guides/
 
 ### Contacto y Soporte
 
 | Componente | Soporte |
-|-----------|---------|
+|-----------|---------| 
 | Render | https://render.com/support |
+| Clever Cloud | https://www.clever-cloud.com/support/ |
 | CodeIgniter | https://github.com/codeigniter4/CodeIgniter4/issues |
 | Node.js | https://nodejs.org/en/docs/ |
 
 ---
 
 **Documento Completado:** Diciembre 05, 2025  
-**Versión:** 1.0  
+**Versión:** 1.1  
 **Última Revisión:** Diciembre 05, 2025
 
