@@ -32,16 +32,16 @@ Este documento proporciona una guía completa para desplegar simultáneamente la
 |-----------|------------|---------|-----|
 | **Web** | kirito1033/Innovatech---MVC-V.2.0 | PHP 8.1+ | https://innovatech-web.onrender.com |
 | **API** | Valery1029/Innovatech-API-NodeJS | Node.js 18 | https://innovatech-api.onrender.com |
-| **Base de Datos** | Clever Cloud / AWS RDS | MySQL 8.0+ | [Configurar externamente] |
+| **Base de Datos** | Clever Cloud | MySQL 8.0+ | [Configurar externamente] |
 
 ### Ventajas de Render
 
-✅ Despliegue automático desde GitHub  
-✅ SSL/TLS incluido (HTTPS automático)  
-✅ Escalabilidad horizontal  
-✅ Monitoreo y logs en tiempo real  
-✅ Variables de entorno seguras  
-✅ Plan gratuito disponible (con limitaciones)  
+- Despliegue automático desde GitHub  
+- SSL/TLS incluido (HTTPS automático)  
+- Escalabilidad horizontal  
+- Monitoreo y logs en tiempo real  
+- Variables de entorno seguras  
+- Plan gratuito disponible (con limitaciones)  
 
 ---
 
@@ -58,10 +58,7 @@ Este documento proporciona una guía completa para desplegar simultáneamente la
    - Dashboard: https://dashboard.render.com
 
 3. **Base de datos alojada externamente:**
-   - AWS RDS (recomendado)
    - Clever Cloud (incluye BD)
-   - DigitalOcean Managed Database
-   - Google Cloud SQL
 
 4. **Conocimientos básicos de:**
    - Git y GitHub
@@ -162,27 +159,41 @@ Debe contener (ejemplo):
 
 ```json
 {
-  "name": "innovatech-api",
+  "name": "innovatech---api-nodejs",
   "version": "1.0.0",
-  "description": "API RESTful para Innovatech Dynamics",
-  "main": "src/server.js",
+  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "build": "echo 'Build complete'"
+    "start": "node index.js",
+    "dev": "npx nodemon src/index.js"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
   "dependencies": {
-    "express": "^4.18.2",
-    "mysql2": "^3.6.5",
-    "jsonwebtoken": "^9.1.2",
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "axios": "^1.6.2"
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-validator": "^7.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "md5": "^2.3.0",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.14.0",
+    "nodemailer": "^7.0.6"
   },
-  "engines": {
-    "node": "18.x"
-  }
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Valery1029/Innovatech-API-NodeJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Valery1029/Innovatech-API-NodeJS/issues"
+  },
+  "homepage": "https://github.com/Valery1029/Innovatech-API-NodeJS#readme"
 }
 ```
 
@@ -272,14 +283,10 @@ Dashboard Render
 │   ├── URL: https://innovatech-web.onrender.com
 │   └── Variables de Entorno: [Configuradas]
 │
-├── innovatech-api (Web Service)
-│   ├── Status: Deployed
-│   ├── URL: https://innovatech-api.onrender.com
-│   └── Variables de Entorno: [Configuradas]
-│
-└── innovatech-db (PostgreSQL) - Opcional
-    ├── Status: Active
-    └── Conexión: [Detalles privados]
+└── innovatech-api (Web Service)
+    ├── Status: Deployed
+    ├── URL: https://innovatech-api.onrender.com
+    └── Variables de Entorno: [Configuradas]
 ```
 
 ---
@@ -340,7 +347,7 @@ log.path = /var/tmp/
 Sección "Logs" en dashboard:
 - Watch logs in real-time
 - Buscar errores o advertencias
-- Esperar mensaje: "Service is live at https://innovatech-web.onrender.com"
+- Esperar mensaje: "Service is live at https://innovatech-mvc-v-2-0.onrender.com"
 ```
 
 **Errores Comunes en Despliegue:**
@@ -356,7 +363,7 @@ Sección "Logs" en dashboard:
 
 ```bash
 # Verificar que la app está activa
-curl -I https://innovatech-web.onrender.com
+curl -I https://innovatech-mvc-v-2-0.onrender.com
 
 # Response esperado:
 # HTTP/1.1 200 OK
@@ -405,7 +412,7 @@ JWT_SECRET = [clave_aleatoria_de_32_caracteres_minimo]
 
 # URLs
 API_URL = https://innovatech-api.onrender.com
-WEB_URL = https://innovatech-web.onrender.com
+WEB_URL = https://innovatech-mvc-v-2-0.onrender.com
 
 # APIs Externas (Factus)
 FACTUS_API_KEY = [tu_api_key]
@@ -459,36 +466,6 @@ curl -X POST https://innovatech-api.onrender.com/api/auth/login \
 ---
 
 ## 7. Configuración de Base de Datos
-
-### 7.1 Opción A: AWS RDS MySQL (Recomendado)
-
-**Crear RDS MySQL:**
-
-1. Acceder a AWS Console: https://console.aws.amazon.com
-2. RDS → Databases → Create database
-3. Configurar:
-
-```
-Database Engine: MySQL 8.0
-DB instance identifier: innovatech-db
-Master username: innovatech_user
-Master password: [Contraseña muy segura con 20+ caracteres]
-DB instance class: db.t3.micro (Free tier eligible)
-Storage: 20 GB (free tier)
-Multi-AZ: No (para desarrollo)
-VPC: default
-Public accessibility: Yes (para acceso remoto)
-Security Group: Permitir puerto 3306 desde Render
-```
-
-**Obtener credenciales:**
-
-```
-Endpoint: innovatech-db.xxxxx.rds.amazonaws.com:3306
-Username: innovatech_user
-Password: [tu_contraseña]
-Database: innovatech_prod
-```
 
 ### 7.2 Opción B: Clever Cloud (Incluye BD)
 
