@@ -128,75 +128,45 @@ En la **raíz del proyecto web**, crear archivo `Dockerfile` (sin extensión):
 
 ```dockerfile
 # Dockerfile - Aplicación Web CodeIgniter 4
-FROM php:8.1-apache
+FROM php:8.2-apache
 
 # Instalar extensiones PHP necesarias
 RUN apt-get update && apt-get install -y \
-    libpq-dev \
-    libonig-dev \
-    libxml2-dev \
-    zip \
-    unzip \
-    curl \
     git \
-    && rm -rf /var/lib/apt/lists/*
-
-# Instalar extensiones PHP requeridas
-RUN docker-php-ext-install \
-    pdo \
-    pdo_mysql \
-    mbstring \
-    xml \
-    curl \
-    json
+    unzip \
+    zip \
+    libicu-dev \
+    libxml2-dev \
+    libzip-dev \
+    libonig-dev \
+    && docker-php-ext-install intl mbstring pdo pdo_mysql mysqli xml zip
 
 # Habilitar módulo rewrite de Apache
 RUN a2enmod rewrite
 
-# Establecer directorio de trabajo
-WORKDIR /var/www/html
+# Instalar Composer (desde imagen oficial)
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Copiar archivos del proyecto
+# Copiar los archivos del proyecto al contenedor
 COPY . /var/www/html/
 
-# Instalar Composer
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+# Establecer el directorio de trabajo
+WORKDIR /var/www/html
 
-# Instalar dependencias de PHP
-RUN composer install --no-dev --optimize-autoloader
+# Instalar dependencias de Composer
+RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 
-# Configurar permisos
+# Dar permisos adecuados
 RUN chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html \
-    && chmod -R 777 /var/www/html/writable
+    && chmod -R 755 /var/www/html
 
-# Configurar VirtualHost de Apache
-RUN cat > /etc/apache2/sites-available/000-default.conf <<'EOF'
-<VirtualHost *:80>
-    ServerName localhost
-    DocumentRoot /var/www/html/public
-    
-    <Directory /var/www/html/public>
-        AllowOverride All
-        Require all granted
-        
-        <IfModule mod_rewrite.c>
-            RewriteEngine On
-            RewriteCond %{REQUEST_FILENAME} !-f
-            RewriteCond %{REQUEST_FILENAME} !-d
-            RewriteRule ^(.*)$ index.php/$1 [L]
-        </IfModule>
-    </Directory>
-    
-    ErrorLog ${APACHE_LOG_DIR}/error.log
-    CustomLog ${APACHE_LOG_DIR}/access.log combined
-</VirtualHost>
-EOF
+# Copiar configuración personalizada de Apache
+COPY ./apache-config.conf /etc/apache2/sites-available/000-default.conf
 
-# Puerto expuesto
+# Exponer el puerto 80
 EXPOSE 80
 
-# Comando de inicio
+# Iniciar Apache
 CMD ["apache2-foreground"]
 ```
 
