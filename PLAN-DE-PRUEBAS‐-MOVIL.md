@@ -1,5 +1,3 @@
-# PLAN DE PRUEBAS (Versión móvil)
-
 **Propósito:** Verificar la funcionalidad, seguridad, usabilidad y desempeño de la aplicación móvil Innovatech Dynamics, asegurando que cumpla los requerimientos funcionales y no funcionales, garantizando una experiencia de usuario óptima.  
 **Proyecto:** Innovatech Dynamics  
 **Versión del Software a Probar:** 1.0  
