@@ -6,7 +6,6 @@
 <body>
 
 <div class="section">
-<h1>Informe de Testing - Plataforma Web v1.0</h1>
 
 <h2>Resumen Ejecutivo</h2>
 <ul>
