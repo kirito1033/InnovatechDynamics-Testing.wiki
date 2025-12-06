@@ -41,7 +41,7 @@ La documentación está organizada en las siguientes categorías:
 
 ###  Manuales y Guías
 - **[Manual Completo: Instalación y Uso](./Manual-Completo:-Instalación-y-Uso-de-Docker-en-Windows)**: Guía integral de instalación y uso
-- **[Manual de Instalación - Innovatech App](.Manual-de-Instalación-‐-Innovatech-App-Móvil)**: Guía para instalación en Android
+- **[Manual de Instalación - Innovatech App](./Manual-de-Instalación-‐-Innovatech-App-Móvil)**: Guía para instalación en Android
 - **[Manual de Usuario](./MANUAL-DE-USUARIO)**: Guía de uso de la plataforma para usuarios finales
 
 ###  Documentación Técnica
