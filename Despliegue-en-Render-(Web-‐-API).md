@@ -549,9 +549,9 @@ curl -X POST https://innovatech-api.onrender.com/api/auth/login \
 
 ---
 
-## 8. Configuración de Dominios
+## 7. Configuración de Dominios
 
-### 8.1 Conectar Dominio Personalizado
+### 7.1 Conectar Dominio Personalizado
 
 Si tienes dominio (ej: innovatech.com):
 
@@ -581,7 +581,7 @@ Para API (api.innovatech.com):
   Valor: innovatech-api.onrender.com
 ```
 
-### 8.2 SSL/TLS Automático
+### 7.2 SSL/TLS Automático
 
 Render incluye certificados Let's Encrypt gratuitos:
 - Se renovarán automáticamente
@@ -590,9 +590,9 @@ Render incluye certificados Let's Encrypt gratuitos:
 
 ---
 
-## 9. Variables de Entorno
+## 8. Variables de Entorno
 
-### 9.1 Lista Completa de Variables Necesarias
+### 8.1 Lista Completa de Variables Necesarias
 
 **Web Service (CodeIgniter 4):**
 
@@ -653,7 +653,7 @@ PAYU_ACCOUNT_ID = [tu_account_id]
 PAYU_API_KEY = [tu_payu_api_key]
 ```
 
-### 9.2 Agregar Variables en Render
+### 8.2 Agregar Variables en Render
 
 **Dashboard → Web Service → Settings → Environment:**
 
@@ -664,9 +664,9 @@ PAYU_API_KEY = [tu_payu_api_key]
 
 ---
 
-## 10. Monitoreo y Logs
+## 9. Monitoreo y Logs
 
-### 10.1 Acceder a Logs en Tiempo Real
+### 9.1 Acceder a Logs en Tiempo Real
 
 **Dashboard → Web/API Service → Logs:**
 
@@ -680,14 +680,14 @@ Ejemplo de logs esperados:
 2025-12-05T10:31:05Z GET /api/health 200 5ms
 ```
 
-### 10.2 Configurar Alertas
+### 9.2 Configurar Alertas
 
 En settings del servicio:
 - Habilitar notificaciones por correo
 - Alertas de deploy fallido
 - Alertas de error en logs
 
-### 10.3 Monitoreo de Uptime
+### 9.3 Monitoreo de Uptime
 
 Render proporciona:
 - Histórico de deployments
@@ -697,7 +697,7 @@ Render proporciona:
 
 ---
 
-## 11. Troubleshooting
+## 10. Troubleshooting
 
 ### Problema: "Build Failed" en Docker
 
@@ -769,7 +769,7 @@ app.use(cors({
 
 ---
 
-## 12. Checklist Final
+## 11. Checklist Final
 
 ### Pre-Despliegue ✓
 
