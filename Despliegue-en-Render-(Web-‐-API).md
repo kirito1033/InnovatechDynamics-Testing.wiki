@@ -31,7 +31,7 @@ Este documento proporciona una guía completa para desplegar simultáneamente la
 | Componente | Repositorio | Runtime | URL |
 |-----------|------------|---------|-----|
 | **Web** | kirito1033/Innovatech---MVC-V.2.0 | Docker (PHP 8.1+) | https://innovatech-mvc-v-2-0.onrender.com |
-| **API** | Valery1029/Innovatech-API-NodeJS | Node.js 18 | https://innovatech-api.onrender.com |
+| **API** | Valery1029/Innovatech-API-NodeJS | Node.js 18 | https://innovatech-api-nodejs.onrender.com/api_v1 |
 | **Base de Datos** | Clever Cloud | MySQL 8.0+ | https://console.clever-cloud.com/users/me/addons/addon_a5150a26-4d58-468e-ad81-f24b0f7fe21c |
 
 ### Ventajas de esta Arquitectura
@@ -296,7 +296,7 @@ DB_PASSWORD=tu_contraseña_bd
 JWT_SECRET=tu_clave_jwt_muy_segura_y_larga_aqui
 
 # URLs
-API_URL=https://innovatech-api.onrender.com
+API_URL=https://innovatech-api-nodejs.onrender.com/api_v1
 WEB_URL=https://innovatech-mvc-v-2-0.onrender.com
 
 # APIs Externas
@@ -360,7 +360,7 @@ Dashboard Render
 │
 └── innovatech-api (Web Service Node.js)
     ├── Status: Deployed
-    ├── URL: https://innovatech-api.onrender.com
+    ├── URL: https://innovatech-api-nodejs.onrender.com/api_v1
     └── Runtime: Node 18
 ```
 
@@ -406,7 +406,7 @@ database.default.username = innovatech_user
 database.default.password = [tu_contraseña_segura]
 
 # API
-app.apiURL = https://innovatech-api.onrender.com
+app.apiURL = https://innovatech-api-nodejs.onrender.com/api_v1
 
 # Logs
 log.threshold = 3
@@ -495,7 +495,7 @@ DB_PASSWORD = [tu_contraseña_segura]
 JWT_SECRET = [clave_aleatoria_de_32_caracteres_minimo]
 
 # URLs
-API_URL = https://innovatech-api.onrender.com
+API_URL = https://innovatech-api-nodejs.onrender.com/api_v1
 WEB_URL = https://innovatech-mvc-v-2-0.onrender.com
 
 # APIs Externas (Factus)
@@ -526,13 +526,13 @@ PAYU_API_KEY = [tu_payu_api_key]
 
 ```bash
 # Test de endpoint básico
-curl https://innovatech-api.onrender.com/api/health
+curl https://innovatech-api-nodejs.onrender.com/api_v1/health
 
 # Response esperado:
 # {"status": "ok", "timestamp": "2025-12-05T..."}
 
 # Test de autenticación
-curl -X POST https://innovatech-api.onrender.com/api/auth/login \
+curl -X POST https://innovatech-api-nodejs.onrender.com/api_v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "email": "admin@innovatech.com",
@@ -578,7 +578,7 @@ Para Web (innovatech.com):
 Para API (api.innovatech.com):
   Nombre: api
   Tipo: CNAME
-  Valor: innovatech-api.onrender.com
+  Valor: innovatech-api-nodejs.onrender.com
 ```
 
 ### 7.2 SSL/TLS Automático
@@ -614,7 +614,7 @@ database.default.password = pxxxxxxxxxx
 database.default.DBDriver = MySQLi
 
 # API Externa
-app.apiURL = https://innovatech-api.onrender.com
+app.apiURL = https://innovatech-api-nodejs.onrender.com/api_v1
 
 # Logging
 log.threshold = 3
@@ -640,7 +640,7 @@ JWT_SECRET = [clave_aleatoria_min_32_caracteres]
 JWT_EXPIRATION = 24h
 
 # URLs
-API_URL = https://innovatech-api.onrender.com
+API_URL = https://innovatech-api-nodejs.onrender.com/api_v1
 WEB_URL = https://innovatech-mvc-v-2-0.onrender.com
 
 # Factus
@@ -793,7 +793,7 @@ app.use(cors({
 ### Post-Despliegue ✓
 
 - [ ] Web accesible en https://innovatech-mvc-v-2-0.onrender.com
-- [ ] API accesible en https://innovatech-api.onrender.com
+- [ ] API accesible en https://innovatech-api-nodejs.onrender.com/api_v1
 - [ ] Pruebas de endpoints exitosas
 - [ ] Logs sin errores críticos
 - [ ] Clever Cloud BD conecta correctamente
