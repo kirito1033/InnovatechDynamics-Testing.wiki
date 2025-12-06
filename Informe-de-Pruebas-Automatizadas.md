@@ -10,6 +10,7 @@
 **Framework:** CodeIgniter 4 con PHPUnit  
 **PHP Version:** 8.2.12  
 **Entorno:** Testing con filtros desactivados
+**Reporte:** https://report-login.onrender.com
 
 ### Estadísticas Generales
 
