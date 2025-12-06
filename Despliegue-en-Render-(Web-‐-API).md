@@ -32,7 +32,7 @@ Este documento proporciona una guía completa para desplegar simultáneamente la
 |-----------|------------|---------|-----|
 | **Web** | kirito1033/Innovatech---MVC-V.2.0 | Docker (PHP 8.1+) | https://innovatech-mvc-v-2-0.onrender.com |
 | **API** | Valery1029/Innovatech-API-NodeJS | Node.js 18 | https://innovatech-api.onrender.com |
-| **Base de Datos** | Clever Cloud | MySQL 8.0+ | [Configurar en Clever Cloud] |
+| **Base de Datos** | Clever Cloud | MySQL 8.0+ | https://console.clever-cloud.com/users/me/addons/addon_a5150a26-4d58-468e-ad81-f24b0f7fe21c |
 
 ### Ventajas de esta Arquitectura
 
