@@ -35,17 +35,17 @@ La documentación está organizada en las siguientes categorías:
 - **[Informe de Testing - Innovatech v1.0](./Informe-de-Testing-‐-Innovatech-v1.0)**: Informe final de testing versión 1.0
 
 ###  Reportes y Métricas
-- **[Reporte Detallado de Testing Plataforma](./Reporte-detallado-de-testing-Plataforma-Innovatech-Dynamics---Ambiente-QA)**: Análisis completo en ambiente QA
+- **[Reporte Detallado de Testing Plataforma](./Reporte-detallado-de-testing-Plataforma-Web-v1.0)**: Análisis completo en ambiente QA
 - **[Dashboard de Métricas de Calidad](./Dashboard-de-Métricas-de-Calidad)**: Panel de indicadores de calidad del proyecto
-- **[Retrospectiva de Calidad - Sprint 1](./Retrospectiva-de-Calidad---Sprint-1-Innovatech-Dynamics)**: Análisis retrospectivo del primer sprint
+- **[Retrospectiva de Calidad - Sprint 1](./Retrospectiva-de-Calidad-‐-Sprint-1-Innovatech-Dynamics)**: Análisis retrospectivo del primer sprint
 
 ###  Manuales y Guías
-- **[Manual Completo: Instalación y Uso](./Manual-Completo:-Instalación-y-Uso-de-la-Plataforma-Innovatech-Dynamics)**: Guía integral de instalación y uso
-- **[Manual de Instalación - Innovatech App](./Manual-de-Instalación---Innovatech-App-(Android))**: Guía para instalación en Android
+- **[Manual Completo: Instalación y Uso](./Manual-Completo:-Instalación-y-Uso-de-Docker-en-Windows)**: Guía integral de instalación y uso
+- **[Manual de Instalación - Innovatech App](.Manual-de-Instalación-‐-Innovatech-App-Móvil)**: Guía para instalación en Android
 - **[Manual de Usuario](./MANUAL-DE-USUARIO)**: Guía de uso de la plataforma para usuarios finales
 
 ###  Documentación Técnica
-- **[Documento de Arquitectura del Sistema](./Documento-de-Arquitectura-del-Sistema---Innovatech-Dynamics)**: Especificaciones de arquitectura
+- **[Documento de Arquitectura del Sistema](./Documento-de-Arquitectura-del-Sistema-(DAS))**: Especificaciones de arquitectura
 - **[Prueba Máquina Virtual Debian - Plataforma Web](./Prueba-Máquina-Virtual-Debian---Plataforma-Web)**: Documentación de pruebas en Debian
 
 ###  Matrices y Validaciones
