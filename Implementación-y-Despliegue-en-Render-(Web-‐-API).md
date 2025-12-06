@@ -308,11 +308,29 @@ PAYU_ACCOUNT_ID=tu_account_id
 PAYU_API_KEY=tu_payu_api_key
 ```
 
-#### Crear archivo Procfile
+#### Crear archivo Dockerfile
 
 ```
-# Procfile (en la raíz del proyecto API)
-web: npm install && npm start
+# Dockerfile (en la raíz del proyecto API)
+FROM node:18-alpine
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Copiar archivos de dependencias
+COPY package*.json ./
+
+# Instalar todas las dependencias (más confiable)
+RUN npm install --production
+
+# Copiar el resto del código
+COPY . .
+
+# Exponer el puerto de la API
+EXPOSE 5040
+
+# Comando para iniciar la API
+CMD ["node", "index.js"]
 ```
 
 ### 3.3 Commit y Push a GitHub
@@ -320,12 +338,12 @@ web: npm install && npm start
 ```bash
 # Desde el directorio del proyecto web
 git add .
-git commit -m "Configurar despliegue Docker en Render"
+git commit -m "Configuración para despliegue Docker en Render"
 git push origin main
 
 # Desde el directorio del proyecto API
 git add .
-git commit -m "Configuración para despliegue en Render"
+git commit -m "Configuración para despliegue Docker en Render"
 git push origin main
 ```
 
