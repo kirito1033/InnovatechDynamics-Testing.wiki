@@ -23,17 +23,16 @@ La documentación está organizada en las siguientes categorías:
 
 ###  Planes de Proyecto
 - **[Plan de Implantación Docker](./PLAN-DE-IMPLANTACIÓN-DOCKER)**: Estrategia de despliegue utilizando contenedores
-- **[Plan de Implantación y Despliegue](./PLAN-DE-IMPLANTACIÓN-Y-DESPLIEGUE-EN-SERVIDOR-CON-DOCKER)**: Implementación en servidor con Docker
+- **[Plan de Implantación y Despliegue en Render](./Implementación-y-Despliegue-en-Render-(Web-‐-API))**: Implementación en servidor con Render
 - **[Plan de Migración de Datos](./PLAN-DE-MIGRACIÓN-DE-DATOS)**: Proceso de transferencia y migración de información
 - **[Plan de Rollback](./PLAN-DE-ROLLBACK)**: Procedimientos de reversión en caso de fallas
 - **[Plan de Pruebas Web](./PLAN-DE-PRUEBAS-WEB)**: Estrategia de testing para aplicación web
-- **[Plan de Pruebas Móvil](./PLAN-DE-PRUEBAS--MOVIL)**: Estrategia de testing para aplicación móvil
+- **[Plan de Pruebas Móvil](./PLAN-DE-PRUEBAS‐-MOVIL)**: Estrategia de testing para aplicación móvil
 
 ###  Informes de Testing
 - **[Informe de Pruebas Automatizadas](./Informe-de-Pruebas-Automatizadas)**: Resultados de pruebas automatizadas
-- **[Informe de Pruebas Automatizadas - Extenso](./Informe-de-Pruebas-Automatizadas---Reporte-de-Ciclo)**: Reporte detallado por ciclo de pruebas
-- **[Informe de Testing Detallado - Errores](./Informe-de-Testing-Detallado-–-Errores-y-Resoluciones)**: Documentación de errores encontrados y sus soluciones
-- **[Informe de Testing - Innovatech v1.0](./Informe-de-Testing---Innovatech-v1.0)**: Informe final de testing versión 1.0
+- **[Informe de Testing Detallado - Errores](./Informe-de-Testing-Detallado-–-Errores-Detectados)**: Documentación de errores encontrados y sus soluciones
+- **[Informe de Testing - Innovatech v1.0](./Informe-de-Testing-‐-Innovatech-v1.0)**: Informe final de testing versión 1.0
 
 ###  Reportes y Métricas
 - **[Reporte Detallado de Testing Plataforma](./Reporte-detallado-de-testing-Plataforma-Innovatech-Dynamics---Ambiente-QA)**: Análisis completo en ambiente QA
