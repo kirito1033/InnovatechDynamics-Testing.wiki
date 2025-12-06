@@ -1,4 +1,3 @@
-# Informe de Pruebas Automatizadas - Ejecución Final
 ## Sistema: Innovatech MVC v2.0 - Módulos Usuario y Producto
 
 ---
