@@ -1020,7 +1020,7 @@ mysql -h ... -u ... -p -e "SELECT table_schema AS 'Database',
 
 ---
 
-**Documento Completado:** Diciembre 06, 2025  
+**Documento Completado:** Diciembre 05, 2025  
 **Versión:** 1.0  
 **Clasificación:** Guía Técnica de Base de Datos  
 **Próxima Revisión:** Enero 2026
