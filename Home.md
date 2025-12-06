@@ -81,7 +81,7 @@ Para consultas, sugerencias o reportes sobre la documentación, contacta al equi
 
 ---
 
-> **Última actualización**: Noviembre 2024  
+> **Última actualización**: Noviembre 2025  
 > **Proyecto**: InnovatechDynamics Testing  
 > **Institución**: SENA - Servicio Nacional de Aprendizaje
 ---
