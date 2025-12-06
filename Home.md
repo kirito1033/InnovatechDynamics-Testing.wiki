@@ -46,7 +46,7 @@ La documentación está organizada en las siguientes categorías:
 
 ###  Documentación Técnica
 - **[Documento de Arquitectura del Sistema](./Documento-de-Arquitectura-del-Sistema-(DAS))**: Especificaciones de arquitectura
-- **[Prueba Máquina Virtual Debian - Plataforma Web](./Prueba-Máquina-Virtual-Debian---Plataforma-Web)**: Documentación de pruebas en Debian
+- **[Prueba Máquina Virtual Debian - Plataforma Web](./Plan-de-Implantación-‐-Prueba-Máquina-Virtual-Debian)**: Documentación de pruebas en Debian
 
 ###  Matrices y Validaciones
 - **[Matrices de Validación](./C.-Matrices-de-Validación)**: Matrices para validación de requisitos
@@ -55,7 +55,7 @@ La documentación está organizada en las siguientes categorías:
 
 ###  Scripts y Comandos
 - **[Scripts ETL Completos (PHP, PDO)](./B.-Scripts-ETL-Completos-(PHP,-PDO))**: Scripts de extracción, transformación y carga
-- **[Comandos de Backup Pre-Migración](./A.-Comandos-de-Backup-Pre-Migración)**: Comandos para respaldo previo a migración
+- **[Comandos de Backup Pre-Migración](./A.-Comandos-de-Backup-Pre‐Migración-)**: Comandos para respaldo previo a migración
 
 ---
 
